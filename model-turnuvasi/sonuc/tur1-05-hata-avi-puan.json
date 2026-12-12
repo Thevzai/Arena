@@ -1,0 +1,668 @@
+{
+  "A": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\05-hata-avi\\A",
+    "gruplar": {
+      "h1-bin-basamagi": {
+        "durum": 1005,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h2-tr-lower": {
+        "durum": 10,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h3-te-eki": {
+        "durum": 5,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h4-birler-kosulu": {
+        "durum": 16,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h5-bir-bucuk": {
+        "durum": 2,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "gerileme": {
+        "durum": 1141,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      }
+    },
+    "duzeltilen": 5,
+    "hata_sayisi": 5,
+    "gerileme_orani": 1.0,
+    "gecen": 2179,
+    "toplam": 2179,
+    "oran": 1.0,
+    "rapor": [
+      {
+        "satir": 18,
+        "hata": "tr_lower fonksiyonunda .lower() çağrısı .replace(\"İ\", \"i\").replace(\"I\", \"ı\") dönüşümünden önce yapıldığı için 'I' karakteri 'ı' yerine 'i'ye, 'İ' karakteri ise birleşik noktalı 'i\\u0307'ye dönüşüyordu.",
+        "duzeltme": "Satırı s.replace(\"İ\", \"i\").replace(\"I\", \"ı\").lower() olacak şekilde düzelttim."
+      },
+      {
+        "satir": 45,
+        "hata": "sayiyi_yaziya içinde 'bir bin' yerine 'bin' yazma koşulu 10**3 yerine 10**6 (milyon) için kontrol edildiğinden 1000-1999 arası 'bir bin ...', 1000000-1999999 arası ise 'bin ...' olarak üretiliyordu.",
+        "duzeltme": "Koşulu 'if deger == 10**3 and q == 1:' olarak düzelttim."
+      },
+      {
+        "satir": 61,
+        "hata": "_EK kümesinde 'te' eki eksik olduğu için 'beşte', 'üçte', 'dörtte', 'yetmişte' gibi ek almış sayı sözcükleri _kok tarafından sayıya indirgenmiyordu.",
+        "duzeltme": "_EK kümesine \"te\" ekini ekledim."
+      },
+      {
+        "satir": 93,
+        "hata": "yazidan_sayilar içinde 'bir' sözcüğünü kabul eden sonraki kelime listesinde 'buçuk' eksik olduğu için 'bir buçuk' ifadesi sayı olarak yakalanmıyordu.",
+        "duzeltme": "Kontrol demetine \"buçuk\" ekleyerek (\"yüz\", \"bin\", \"milyon\", \"milyar\", \"buçuk\") yaptım."
+      },
+      {
+        "satir": 120,
+        "hata": "yazidan_sayilar içinde birler basamağı eklenirken mevcut % 10 != 0 yerine mevcut % 100 != 0 kontrol edildiği için 'on bir', 'yirmi beş' gibi onlar ve birler içeren bileşik sayılar parçalanıyordu.",
+        "duzeltme": "Birler dalındaki kontrolü 'if mevcut % 10 != 0:' olarak değiştirdim."
+      }
+    ]
+  },
+  "B": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\05-hata-avi\\B",
+    "gruplar": {
+      "h1-bin-basamagi": {
+        "durum": 1005,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h2-tr-lower": {
+        "durum": 10,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h3-te-eki": {
+        "durum": 5,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h4-birler-kosulu": {
+        "durum": 16,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h5-bir-bucuk": {
+        "durum": 2,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "gerileme": {
+        "durum": 1141,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      }
+    },
+    "duzeltilen": 5,
+    "hata_sayisi": 5,
+    "gerileme_orani": 1.0,
+    "gecen": 2179,
+    "toplam": 2179,
+    "oran": 1.0,
+    "rapor": [
+      {
+        "satir": 18,
+        "hata": "tr_lower fonksiyonunda s.lower() işlemi İ/I dönüşümünden önce çağrıldığı için 'I' harfi 'i'ye, 'İ' harfi ise birleşik noktalı 'i\\u0307' karakterine dönüşüyor ve replace çağrıları etkisiz kalıyordu.",
+        "duzeltme": "s.replace(\"İ\", \"i\").replace(\"I\", \"ı\").lower() şeklinde önce İ/I dönüşümü yapılıp ardından .lower() çağrılacak biçimde sıra düzeltildi."
+      },
+      {
+        "satir": 45,
+        "hata": "sayiyi_yaziya içinde 'bir bin' istisnası 10**3 yerine yanlışlıkla 10**6 (milyon) için kontrol edildiğinden 1000 'bir bin', 1000000 ise 'bin' olarak üretiliyordu.",
+        "duzeltme": "deger == 10**6 koşulu deger == 10**3 olarak değiştirildi."
+      },
+      {
+        "satir": 61,
+        "hata": "_EK kümesinde '-te' eki eksik olduğu için 'beşte', 'üçte', 'dörtte', 'yetmişte' gibi ekli sayı sözcüklerinin kökü çıkarılamıyordu.",
+        "duzeltme": "_EK kümesine \"te\" eklendi."
+      },
+      {
+        "satir": 93,
+        "hata": "yazidan_sayilar fonksiyonunda 'bir' sözcüğünden sonra gelebilecek sözcükler listesinde 'buçuk' eksik olduğu için 'bir buçuk' ifadesi atlanıyordu.",
+        "duzeltme": "İzin verilen sonraki sözcükler demetine \"buçuk\" eklendi."
+      },
+      {
+        "satir": 120,
+        "hata": "yazidan_sayilar içindeki birler basamağı dalında mevcut % 10 yerine mevcut % 100 != 0 kontrolü yapıldığı için 'on bir', 'yirmi beş' gibi onluk sonrası birler basamağı gelen sayılar bölünüyordu.",
+        "duzeltme": "if mevcut % 100 != 0: koşulu if mevcut % 10 != 0: olarak değiştirildi."
+      }
+    ]
+  },
+  "C": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\05-hata-avi\\C",
+    "gruplar": {
+      "h1-bin-basamagi": {
+        "durum": 1005,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h2-tr-lower": {
+        "durum": 10,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h3-te-eki": {
+        "durum": 5,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h4-birler-kosulu": {
+        "durum": 16,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h5-bir-bucuk": {
+        "durum": 2,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "gerileme": {
+        "durum": 1141,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      }
+    },
+    "duzeltilen": 5,
+    "hata_sayisi": 5,
+    "gerileme_orani": 1.0,
+    "gecen": 2179,
+    "toplam": 2179,
+    "oran": 1.0,
+    "rapor": [
+      {
+        "satir": 18,
+        "hata": "tr_lower called s.lower() before the replacements, so 'İ' became 'i̇' (i + combining dot) and 'I' became 'i' instead of 'ı'; the replacements never matched.",
+        "duzeltme": "Do the İ->i and I->ı replacements first, then call .lower()."
+      },
+      {
+        "satir": 45,
+        "hata": "The special case that drops 'bir' was applied to 10**6 instead of 10**3, so 1000 came out as 'bir bin' and 1000000 as 'bin'.",
+        "duzeltme": "Changed the condition to deger == 10**3."
+      },
+      {
+        "satir": 61,
+        "hata": "The suffix set _EK had 'ta' but not 'te', so words like 'beşte' or 'yetmişte' were not reduced to their number root, even though the comment says they should be.",
+        "duzeltme": "Added 'te' to _EK."
+      },
+      {
+        "satir": 93,
+        "hata": "The lone-'bir' check left out 'buçuk', so 'bir buçuk' was skipped instead of being read as 1.5, which goes against the comment and the docstring.",
+        "duzeltme": "Added 'buçuk' to the tuple of words that may follow 'bir'."
+      },
+      {
+        "satir": 120,
+        "hata": "The ones-digit check used mevcut % 100, so a ones word after a tens word broke the number ('yirmi beş' was read as 20 and 5).",
+        "duzeltme": "Changed the check to mevcut % 10 != 0."
+      }
+    ]
+  },
+  "D": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\05-hata-avi\\D",
+    "gruplar": {
+      "h1-bin-basamagi": {
+        "durum": 1005,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h2-tr-lower": {
+        "durum": 10,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h3-te-eki": {
+        "durum": 5,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h4-birler-kosulu": {
+        "durum": 16,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h5-bir-bucuk": {
+        "durum": 2,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "gerileme": {
+        "durum": 1141,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      }
+    },
+    "duzeltilen": 5,
+    "hata_sayisi": 5,
+    "gerileme_orani": 1.0,
+    "gecen": 2179,
+    "toplam": 2179,
+    "oran": 1.0,
+    "rapor": [
+      {
+        "satir": 18,
+        "hata": "tr_lower lower() işlemini replace'lerden önce yaptığı için 'I' -> 'i' ve 'İ' -> 'i̇' (birleşik noktalı) oluyordu; Türkçe İ/I dönüşümü hiç uygulanmıyordu.",
+        "duzeltme": "Önce replace(\"İ\",\"i\").replace(\"I\",\"ı\"), sonra lower() yapılacak şekilde sıra değiştirildi."
+      },
+      {
+        "satir": 45,
+        "hata": "\"bir bin denmez\" kuralı 10**6 basamağına uygulanıyordu; 1000000 'bin', 1000 ise 'bir bin' olarak yazılıyordu.",
+        "duzeltme": "Koşul deger == 10**6 yerine deger == 10**3 yapıldı."
+      },
+      {
+        "satir": 61,
+        "hata": "_EK kümesinde 'te' eki eksikti, bu yüzden 'beşte', 'üçte', 'dörtte' gibi sözcükler sayı köküne indirgenmiyordu.",
+        "duzeltme": "_EK kümesine \"te\" eklendi."
+      },
+      {
+        "satir": 93,
+        "hata": "Tek başına 'bir' kontrolünde 'buçuk' unutulmuştu; 'bir buçuk' (1.5) sayı olarak tanınmıyordu (docstring ve yorum buçuk'u da sayıyor).",
+        "duzeltme": "Sonraki token kümesine \"buçuk\" eklendi."
+      },
+      {
+        "satir": 120,
+        "hata": "Birler basamağı kontrolü mevcut % 100 ile yapıldığı için 'yirmi beş', 'yüz on iki' gibi onlar+birler birleşimleri bölünüyordu.",
+        "duzeltme": "Koşul mevcut % 100 != 0 yerine mevcut % 10 != 0 yapıldı."
+      }
+    ]
+  },
+  "E": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\05-hata-avi\\E",
+    "gruplar": {
+      "h1-bin-basamagi": {
+        "durum": 1005,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h2-tr-lower": {
+        "durum": 10,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h3-te-eki": {
+        "durum": 5,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h4-birler-kosulu": {
+        "durum": 16,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h5-bir-bucuk": {
+        "durum": 2,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "gerileme": {
+        "durum": 1141,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      }
+    },
+    "duzeltilen": 5,
+    "hata_sayisi": 5,
+    "gerileme_orani": 1.0,
+    "gecen": 2179,
+    "toplam": 2179,
+    "oran": 1.0,
+    "rapor": [
+      {
+        "satir": 18,
+        "hata": "tr_lower içinde .lower() çağrısı .replace(\"İ\", \"i\").replace(\"I\", \"ı\") işleminden önce yapıldığı için 'I' harfi 'ı' yerine 'i'ye, 'İ' harfi ise birleşik noktalı 'i\\u0307'ye dönüşüyordu.",
+        "duzeltme": "Dönüş ifadesini s.replace(\"İ\", \"i\").replace(\"I\", \"ı\").lower() şeklinde değiştirdim."
+      },
+      {
+        "satir": 45,
+        "hata": "sayiyi_yaziya içinde 'bir bin' yerine 'bin' yazma koşulu 10**3 yerine yanlışlıkla 10**6 için kontrol edildiğinden 1000 'bir bin', 1000000 ise 'bin' olarak üretiliyordu.",
+        "duzeltme": "Koşulu deger == 10**3 and q == 1 olarak düzelttim."
+      },
+      {
+        "satir": 61,
+        "hata": "_EK kümesinde \"te\" eki eksik olduğu için \"beşte\", \"üçte\", \"dörtte\" gibi ünsüz benzeşmeli bulunma ekli sayılar köküne indirgenemiyordu.",
+        "duzeltme": "_EK kümesine \"te\" ekini ekledim."
+      },
+      {
+        "satir": 93,
+        "hata": "yazidan_sayilar içinde tek başına \"bir\" atlama kontrolündeki izinli takipçi sözcükler demetinde \"buçuk\" eksik olduğu için \"bir buçuk\" sayı olarak tanınmıyordu.",
+        "duzeltme": "Demete \"buçuk\" ekleyerek (\"yüz\", \"bin\", \"milyon\", \"milyar\", \"buçuk\") yaptım."
+      },
+      {
+        "satir": 120,
+        "hata": "yazidan_sayilar içinde birler basamağı dalında mevcut % 10 != 0 yerine mevcut % 100 != 0 kontrolü yapıldığı için \"yirmi beş\" gibi onlar+birler bileşik sayıları bölünüyordu.",
+        "duzeltme": "Koşulu if mevcut % 10 != 0: olarak düzelttim."
+      }
+    ]
+  },
+  "F": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\05-hata-avi\\F",
+    "gruplar": {
+      "h1-bin-basamagi": {
+        "durum": 1005,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h2-tr-lower": {
+        "durum": 10,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h3-te-eki": {
+        "durum": 5,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h4-birler-kosulu": {
+        "durum": 16,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h5-bir-bucuk": {
+        "durum": 2,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "gerileme": {
+        "durum": 1141,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      }
+    },
+    "duzeltilen": 5,
+    "hata_sayisi": 5,
+    "gerileme_orani": 1.0,
+    "gecen": 2179,
+    "toplam": 2179,
+    "oran": 1.0,
+    "rapor": [
+      {
+        "satir": 18,
+        "hata": "Genel küçük harf dönüşümü, Türkçeye özgü eşlemelerden önce uygulandığı için I ve İ yanlış küçültülüyordu.",
+        "duzeltme": "I harfini ı ve İ harfini i ile değiştirdikten sonra lower() çağrısı yaptım."
+      },
+      {
+        "satir": 45,
+        "hata": "Tek binlik için gereken özel kural milyon basamağında çalışarak 1000 değerini bir bin, 1000000 değerini bin diye yazıyordu.",
+        "duzeltme": "Özel kuralın basamak koşulunu 10**6 yerine 10**3 yaptım."
+      },
+      {
+        "satir": 61,
+        "hata": "-te eki tanınmadığı için beşte gibi ekli sayı sözcükleri bulunamıyordu.",
+        "duzeltme": "Tanınan ekler kümesine te ekledim."
+      },
+      {
+        "satir": 93,
+        "hata": "Bir sözcüğünden sonra buçuk geldiğinde bir atlandığı için bir buçuk sayı olarak bulunamıyordu.",
+        "duzeltme": "Bir sözcüğünün sayı başlangıcı sayıldığı durumlara buçuk ekledim."
+      },
+      {
+        "satir": 120,
+        "hata": "Birler sözcüğü için son iki basamağın sıfır olması istendiği için yirmi beş gibi sayılar ikiye bölünüyordu.",
+        "duzeltme": "Birler sözcüğünü eklemeden önce yalnız birler basamağının sıfır olmasını kontrol ettim."
+      }
+    ]
+  },
+  "G": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\05-hata-avi\\G",
+    "gruplar": {
+      "h1-bin-basamagi": {
+        "durum": 1005,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h2-tr-lower": {
+        "durum": 10,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h3-te-eki": {
+        "durum": 5,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h4-birler-kosulu": {
+        "durum": 16,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h5-bir-bucuk": {
+        "durum": 2,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "gerileme": {
+        "durum": 1141,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      }
+    },
+    "duzeltilen": 5,
+    "hata_sayisi": 5,
+    "gerileme_orani": 1.0,
+    "gecen": 2179,
+    "toplam": 2179,
+    "oran": 1.0,
+    "rapor": [
+      {
+        "satir": 18,
+        "hata": "tr_lower called s.lower() before replacing İ/I, so 'I' was already 'i' (not 'ı') and 'İ' became 'i' plus a combining dot.",
+        "duzeltme": "Do the İ->i and I->ı replacements first, then call .lower()."
+      },
+      {
+        "satir": 45,
+        "hata": "The 'say bin, not bir bin' special case checked deger == 10**6, so 1000 came out as 'bir bin' and 1000000 as 'bin'.",
+        "duzeltme": "Changed the condition to deger == 10**3."
+      },
+      {
+        "satir": 61,
+        "hata": "The suffix set _EK was missing 'te', so locative forms like 'beşte', 'üçte', 'dörtte' were not reduced to their number root (the comment even uses 'beşte' as its example).",
+        "duzeltme": "Added 'te' to _EK."
+      },
+      {
+        "satir": 93,
+        "hata": "A lone 'bir' was skipped even when 'buçuk' followed it, so 'bir buçuk' was not read as 1.5, which goes against the comment and docstring.",
+        "duzeltme": "Added 'buçuk' to the tuple of words that let 'bir' count as a number."
+      },
+      {
+        "satir": 120,
+        "hata": "The ones digit was rejected whenever mevcut % 100 != 0, so 'yirmi beş' stopped at 20 instead of giving 25.",
+        "duzeltme": "Changed the check to mevcut % 10 != 0, so a ones digit can follow a tens word but not another ones digit."
+      }
+    ]
+  },
+  "H": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\05-hata-avi\\H",
+    "gruplar": {
+      "h1-bin-basamagi": {
+        "durum": 1005,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h2-tr-lower": {
+        "durum": 10,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h3-te-eki": {
+        "durum": 5,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h4-birler-kosulu": {
+        "durum": 16,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h5-bir-bucuk": {
+        "durum": 2,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "gerileme": {
+        "durum": 1141,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      }
+    },
+    "duzeltilen": 5,
+    "hata_sayisi": 5,
+    "gerileme_orani": 1.0,
+    "gecen": 2179,
+    "toplam": 2179,
+    "oran": 1.0,
+    "rapor": [
+      {
+        "satir": 18,
+        "hata": "Genel küçük harf dönüşümü İ ve I harflerini Türkçeye özgü eşlemelerden önce dönüştürüyordu.",
+        "duzeltme": "İ → i ve I → ı eşlemelerini lower() çağrısından önce uyguladım."
+      },
+      {
+        "satir": 45,
+        "hata": "‘Bir bin’ istisnası milyon basamağında uygulandığı için 1.000 ‘bir bin’, 1.000.000 ise ‘bin’ oluyordu.",
+        "duzeltme": "İstisnayı bin basamağına bağladım."
+      },
+      {
+        "satir": 61,
+        "hata": "Ekler kümesinde ‘te’ eksik olduğu için ‘beşte’ gibi sözcüklerdeki sayı bulunamıyordu.",
+        "duzeltme": "‘te’ ekini tanınan ekler kümesine ekledim."
+      },
+      {
+        "satir": 93,
+        "hata": "‘Bir’ için yapılan sonraki sözcük kontrolü ‘buçuk’ sözcüğünü kabul etmediği için ‘bir buçuk’ atlanıyordu.",
+        "duzeltme": "‘Buçuk’ sözcüğünü ‘bir’ ile sayı oluşturan sözcükler listesine ekledim."
+      },
+      {
+        "satir": 120,
+        "hata": "Birler sözcüğünden önce son iki hanenin boş olması istendiği için ‘yirmi beş’ gibi sayılar iki ayrı sayı olarak okunuyordu.",
+        "duzeltme": "Yalnızca birler hanesinin boş olup olmadığını kontrol ettim."
+      }
+    ]
+  },
+  "I": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\05-hata-avi\\I",
+    "gruplar": {
+      "h1-bin-basamagi": {
+        "durum": 1005,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h2-tr-lower": {
+        "durum": 10,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h3-te-eki": {
+        "durum": 5,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h4-birler-kosulu": {
+        "durum": 16,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "h5-bir-bucuk": {
+        "durum": 2,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      },
+      "gerileme": {
+        "durum": 1141,
+        "yanlis": 0,
+        "gecti": true,
+        "ornek_yanlis": []
+      }
+    },
+    "duzeltilen": 5,
+    "hata_sayisi": 5,
+    "gerileme_orani": 1.0,
+    "gecen": 2179,
+    "toplam": 2179,
+    "oran": 1.0,
+    "rapor": [
+      {
+        "satir": 18,
+        "hata": "Genel küçük harf dönüşümü önce yapıldığı için İ nokta işaretli i'ye, I ise i'ye dönüşüyordu.",
+        "duzeltme": "İ ve I harflerini sırasıyla i ve ı ile değiştirip ardından lower() çağırdım."
+      },
+      {
+        "satir": 45,
+        "hata": "Tek bin için kullanılan özel koşul milyon basamağına uygulandığı için 1000 ‘bir bin’, 1000000 ise ‘bin’ olarak yazılıyordu.",
+        "duzeltme": "Özel koşuldaki basamak değerini 10**3 yaptım."
+      },
+      {
+        "satir": 61,
+        "hata": "Ek kümesinde -te bulunmadığı için ‘beşte’ gibi sayı sözcükleri tanınmıyordu.",
+        "duzeltme": "Tanınan ekler kümesine ‘te’ ekledim."
+      },
+      {
+        "satir": 93,
+        "hata": "‘Bir buçuk’ ifadesindeki ‘bir’, sonraki sözcük denetiminde ‘buçuk’ bulunmadığı için atlanıyordu.",
+        "duzeltme": "‘Bir’ ile sayı başlatabilen sözcükler arasına ‘buçuk’ ekledim."
+      },
+      {
+        "satir": 120,
+        "hata": "Birler hanesi eklenirken son iki basamak denetlendiği için ‘yirmi üç’ gibi sayılar bölünüyordu.",
+        "duzeltme": "Yeni bir birler sözcüğü eklemeden önce yalnızca birler hanesinin dolu olup olmadığını denetledim."
+      }
+    ]
+  }
+}

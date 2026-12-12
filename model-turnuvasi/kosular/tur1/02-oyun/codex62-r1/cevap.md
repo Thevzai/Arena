@@ -1,0 +1,1 @@
+[oyun.html](C:/Users/kullanici/Documents/Agy/arena/kosular/tur1/02-oyun/codex62-r1/is/oyun.html) dosyasında, çevrimdışı çalışan Türkçe ikinci el galerisi oyunu Viraj’ı hazırladım. Chromium’da alım, tamir, satış ve 120 günlük pazar yenilenmesini test ettim. 1280×720’de kasa, gün sayacı, sonraki gün düğmesi ve altı satın alma düğmesi kaydırmadan görünüyor.

@@ -1,0 +1,1 @@
+Built [bolum_srt.py](C:/Users/kullanici/Documents/Agy/arena/kosular/tur1/06-arac/codex62-r2/is/bolum_srt.py) using only the Python 3.12 standard library. Both outputs matched the worked example byte for byte. Additional tests passed for timing boundaries, subtitle wrapping, Turkish text, overlap clipping, empty subtitles, and error cases that leave output files untouched.

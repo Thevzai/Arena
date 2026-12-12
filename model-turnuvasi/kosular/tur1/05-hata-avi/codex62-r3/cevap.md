@@ -1,0 +1,1 @@
+I fixed five bugs in `sayi_tr.py` and recorded their original line numbers in [RAPOR.json](C:/Users/kullanici/Documents/Agy/arena/kosular/tur1/05-hata-avi/codex62-r3/is/RAPOR.json). All 41 targeted checks and 25,017 number-to-words round trips passed, including checks that `bir şey` is still ignored.

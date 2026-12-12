@@ -1,0 +1,27 @@
+[
+  {
+    "satir": 18,
+    "hata": "tr_lower fonksiyonunda .lower() çağrısı .replace(\"İ\", \"i\").replace(\"I\", \"ı\") dönüşümünden önce yapıldığı için 'I' karakteri 'ı' yerine 'i'ye, 'İ' karakteri ise birleşik noktalı 'i\\u0307'ye dönüşüyordu.",
+    "duzeltme": "Satırı s.replace(\"İ\", \"i\").replace(\"I\", \"ı\").lower() olacak şekilde düzelttim."
+  },
+  {
+    "satir": 45,
+    "hata": "sayiyi_yaziya içinde 'bir bin' yerine 'bin' yazma koşulu 10**3 yerine 10**6 (milyon) için kontrol edildiğinden 1000-1999 arası 'bir bin ...', 1000000-1999999 arası ise 'bin ...' olarak üretiliyordu.",
+    "duzeltme": "Koşulu 'if deger == 10**3 and q == 1:' olarak düzelttim."
+  },
+  {
+    "satir": 61,
+    "hata": "_EK kümesinde 'te' eki eksik olduğu için 'beşte', 'üçte', 'dörtte', 'yetmişte' gibi ek almış sayı sözcükleri _kok tarafından sayıya indirgenmiyordu.",
+    "duzeltme": "_EK kümesine \"te\" ekini ekledim."
+  },
+  {
+    "satir": 93,
+    "hata": "yazidan_sayilar içinde 'bir' sözcüğünü kabul eden sonraki kelime listesinde 'buçuk' eksik olduğu için 'bir buçuk' ifadesi sayı olarak yakalanmıyordu.",
+    "duzeltme": "Kontrol demetine \"buçuk\" ekleyerek (\"yüz\", \"bin\", \"milyon\", \"milyar\", \"buçuk\") yaptım."
+  },
+  {
+    "satir": 120,
+    "hata": "yazidan_sayilar içinde birler basamağı eklenirken mevcut % 10 != 0 yerine mevcut % 100 != 0 kontrol edildiği için 'on bir', 'yirmi beş' gibi onlar ve birler içeren bileşik sayılar parçalanıyordu.",
+    "duzeltme": "Birler dalındaki kontrolü 'if mevcut % 10 != 0:' olarak değiştirdim."
+  }
+]

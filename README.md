@@ -22,26 +22,29 @@ Süreler ve puanlar notlardan alındı. Tahmin olan yerde "tahmin" yazar. Tarihl
 
 | Test | Ne denendi | Sonuç | Tarih |
 |---|---|---|---|
-| [07-ayni-istek](07-ayni-istek/) | Aynı sahne istemi, bir kez stil dosyasız, bir kez stil dosyalı. | Stil dosyasız çıktı koyu neon görünüme gitti. Stil dosyalı çıktı krem kağıt stiline uydu. | 2026-12 |
-| [3d-neon-model](3d-neon-model/) | Gemini 4 Neon'dan videonun önüne konacak saydam 3D model (sütun ve kristal). | Model HTML olarak üretildi, videoya saydam katman olarak yerleşti. Puan notu yok. | 2026-11-27 |
-| [astra-calisma](astra-calisma/) | GPT-6.3 Astra'ya 5 görev: kanal analizi, 15 dakikalık video sınavı, müzik, Blender, ses dinleme. | Video sınavında 11 gizli şeyin 11'ini buldu (18,5 / 18,5). Ses sınavında 10 / 10,5. | 2026-12-11 |
+| [biyoluminesans](biyoluminesans/) | Codex ile biyolüminesans denizanaları Three.js sahnesi (tek dosya HTML, iki ekran kaydı, kaynak zip). | Sahne hatasız çiziliyor. Puan notu yok. | 2026-12-12 |
 | [avenox-bench](avenox-bench/) | Türkçe hafıza aramasında kelime araması ile melez aramanın karşılaştırma betiği. | Betik var, çıktı kaydı yok. | 2026-12-12 |
-| [gpt63-test5-muzik](gpt63-test5-muzik/) | Gemini 4 Neon'a müziği dinletip bölüm listesi istemek. | Bölüm sınırları ölçüme yakın, birkaç saniye erken. Tempo 135 tahmin, ölçüm 129. | 2026-12-11 |
-| [gpt63-vs-opus55](gpt63-vs-opus55/) | GPT-6.3 Astra ile Opus 5.5 için ortak test seti ve gizli puan anahtarları. | Nötrino sahnesinde Astra 7,5 / 8, Opus 5.5 8,5 (7,5 + 1 bonus). | 2026-12-11 |
-| [kapak-test](kapak-test/) | Kapak hattının çıktıları ve çerçeveli / çerçevesiz karşılaştırma. | Çerçeve işaretleri sonraki testte "yasak" kurala girdi. | 2026-11-29 |
-| [kayit-test](kayit-test/) | Ekran kaydını videoya hazırlama ve olay kutusu işaretleme. | Test dosyaları var, sonuç notu yok. | 2026-11-29 |
-| [neon-bench](neon-bench/) | Gemini 4 Neon için 4 testlik ölçüm seti ve 3 kademeli iş testi. | Kod, Türkçe ve hata bulmada Opus 4.6 ile yakın. Aramada 35 / 35 çağrıyı buldu. | 2026-11-20 |
 | [opus-55-vs-56](opus-55-vs-56/) | Three.js için iki istem: "Bir Fikrin Doğuşu" ve "Bir Şehrin Bir Günü". | Klasörde yalnız Opus 5.5 çıktıları var. Karşılaştırma notu yok. | 2026-12-12 |
 | [opus-calisma](opus-calisma/) | Opus 5.5'e Blender'da dala asılı maymun görevi. | Tek render ve .blend üretildi. Astra'nın çıktısıyla yan yana bakılabilir. | 2026-12-12 |
+| [notrino](notrino/) | "Nötrino: hayalet parçacık" Three.js sahnesi (GPT-6.3 Astra çıktısı). | Bilimsel doğrulukta Astra 7,5 / 8, Opus 5.5 8,5. Video 333 MB, GIF önizleme ve indirme bağlantısı var. | 2026-12-11 |
+| [astra-calisma](astra-calisma/) | GPT-6.3 Astra'ya 5 görev: kanal analizi, 15 dakikalık video sınavı, müzik, Blender, ses dinleme. | Video sınavında 11 gizli şeyin 11'ini buldu (18,5 / 18,5). Ses sınavında 10 / 10,5. | 2026-12-11 |
+| [gpt63-test5-muzik](gpt63-test5-muzik/) | Gemini 4 Neon'a müziği dinletip bölüm listesi istemek. | Bölüm sınırları ölçüme yakın, birkaç saniye erken. Tempo 135 tahmin, ölçüm 129. | 2026-12-11 |
+| [gpt63-vs-opus55](gpt63-vs-opus55/) | GPT-6.3 Astra ile Opus 5.5 için ortak test seti ve gizli puan anahtarları. | Nötrino sahnesinde Astra 7,5 / 8, Opus 5.5 8,5 (7,5 + 1 bonus). | 2026-12-11 |
 | [paralel-render-2026-12-10](paralel-render-2026-12-10/) | İki sahneyi aynı anda render etmek hızlı mı? | Ayrı geçici klasörle paralel 206 sn, sıralı 308 sn. Ayarsız paralel 303 sn, kazanç yok. | 2026-12-10 |
-| [r1-render](r1-render/) | Eski render hattından `hyperframes render` komutuna geçiş. | İki sahnede 5,4 kat ve 3,2 kat hızlanma. Görüntü aynı. | 2026-11-28 |
 | [render-hizlandirma-2026-12-10](render-hizlandirma-2026-12-10/) | Ön kontrol, değişmeyen sahneyi atlama ve render kuyruğu. | Kuyruk çalıştı. Eksik font bulunan sahne render edilmeden durduruldu. | 2026-12-10 |
-| [sahne-hatti-test](sahne-hatti-test/) | Sahne yazma işini ortak brifle çalışanlara dağıtma. | Sahneler kuruldu. Brif ve sayaç dosyaları var, kalite notu yok. | 2026-11-29 |
-| [senaryo-test](senaryo-test/) | Senaryo kontrol betiği ve metni ses parçalarına bölme. | 8 sahne, 24 parça, 1188 kelime, tahmini 7:07. | 2026-11-29 |
 | [ses-lufs-ornek](ses-lufs-ornek/) | Ses işleme zincirinin eski ve yeni halinin üç örneği. | Üç ses dosyası var, yazılı sonuç yok. | 2026-12-10 |
 | [test-20x-kapak](test-20x-kapak/) | "Aynı oyunu 20 kez yeniledim" videosu için 7 kapak adayı. | 7 aday üretildi, her adayın sorunu raporda yazılı. Seçim notu yok. | 2026-12-10 |
-| [three-domino-06](three-domino-06/) | Aynı domino sahnesi 2D canvas ve Three.js ile. | İkisi de benzer görüntü verdi. GPU ve yazılım çizimi piksel olarak aynı. | 2026-11-28 |
+| [model-turnuvasi](model-turnuvasi/) | Codex 6.2, Gemini 4 Neon ve Opus arasında kör hakemli turnuva: araç, Godot, 3D, video izleme, gemi sahnesi. | Doğrulukta çoğu tur eşit (%100). 3D'de Codex 52 / Neon 37, gemide Neon 37 / Codex 32, Godot'ta Neon (öznel). | 2026-12-07 ve 08 |
+| [07-ayni-istek](07-ayni-istek/) | Aynı sahne istemi, bir kez stil dosyasız, bir kez stil dosyalı. | Stil dosyasız çıktı koyu neon görünüme gitti. Stil dosyalı çıktı krem kağıt stiline uydu. | 2026-12 |
+| [kapak-test](kapak-test/) | Kapak hattının çıktıları ve çerçeveli / çerçevesiz karşılaştırma. | Çerçeve işaretleri sonraki testte "yasak" kurala girdi. | 2026-11-29 |
+| [kayit-test](kayit-test/) | Ekran kaydını videoya hazırlama ve olay kutusu işaretleme. | Test dosyaları var, sonuç notu yok. | 2026-11-29 |
+| [sahne-hatti-test](sahne-hatti-test/) | Sahne yazma işini ortak brifle çalışanlara dağıtma. | Sahneler kuruldu. Brif ve sayaç dosyaları var, kalite notu yok. | 2026-11-29 |
+| [senaryo-test](senaryo-test/) | Senaryo kontrol betiği ve metni ses parçalarına bölme. | 8 sahne, 24 parça, 1188 kelime, tahmini 7:07. | 2026-11-29 |
 | [yayin-test](yayin-test/) | Yayın paketi (başlık, açıklama, bölüm saatleri) betiğinin denemeleri. | Bölüm saatleri sahne sürelerinden üretildi. Eksik dosyada paket "hazır değil" dedi. | 2026-11-29 |
+| [r1-render](r1-render/) | Eski render hattından `hyperframes render` komutuna geçiş. | İki sahnede 5,4 kat ve 3,2 kat hızlanma. Görüntü aynı. | 2026-11-28 |
+| [three-domino-06](three-domino-06/) | Aynı domino sahnesi 2D canvas ve Three.js ile. | İkisi de benzer görüntü verdi. GPU ve yazılım çizimi piksel olarak aynı. | 2026-11-28 |
+| [3d-neon-model](3d-neon-model/) | Gemini 4 Neon'dan videonun önüne konacak saydam 3D model (sütun ve kristal). | Model HTML olarak üretildi, videoya saydam katman olarak yerleşti. Puan notu yok. | 2026-11-27 |
+| [neon-bench](neon-bench/) | Gemini 4 Neon için 4 testlik ölçüm seti ve 3 kademeli iş testi. | Kod, Türkçe ve hata bulmada Opus 4.6 ile yakın. Aramada 35 / 35 çağrıyı buldu. | 2026-11-20 |
 
 ## Öne çıkan testler
 
@@ -85,6 +88,6 @@ Bazı dosyalar bilerek repoya konmadı:
 - **Fontlar:** Lisans nedeniyle yok. Sahne HTML'leri fontları yerel klasörden bekler. Bu repoda yeniden render etmek için kendi fontunu koymak gerekir.
 - **Önbellek ve ara kareler:** İndirme önbelleği, geçici render kareleri ve benzeri ara dosyalar yok.
 - **Kanalın kendi YouTube videolarının kopyaları:** Videolar YouTube'da zaten yayında.
-- **Büyük dosya:** `astra-calisma/test5-muzik/Gece-Cicegi.mp4` (869 MB) repoda değil, [Releases sayfasında](https://github.com/Thevzai/Arena/releases) olacak.
+- **Büyük videolar:** Gece Çiçeği müzik videosu (869 MB, [astra-calisma](astra-calisma/)) ve Nötrino sahne videosu (333 MB, [notrino](notrino/)) repoda yok. İkisi [Releases sayfasında](https://github.com/Thevzai/Arena/releases/tag/v1), her klasörde GIF önizleme ve indirme bağlantısı var.
 
 Videolar GitHub sayfasında oynamaz. Bu yüzden videolu testlerde bir kare gösterilir. Karenin üstüne tıklayınca video dosyası açılır (indirmek gerekebilir).

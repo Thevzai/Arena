@@ -1,0 +1,42 @@
+{
+  "codex62": {
+    "n": 1,
+    "ortalama": 1.0,
+    "en_kotu": 1.0,
+    "sure_ort": 351.5,
+    "kosular": [
+      {
+        "harf": "B",
+        "kosu": "codex62-r1",
+        "oran": 1.0,
+        "gecen": 8,
+        "toplam": 8,
+        "sure": 351.5,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 0,
+        "kalan": []
+      }
+    ]
+  },
+  "neon": {
+    "n": 1,
+    "ortalama": 1.0,
+    "en_kotu": 1.0,
+    "sure_ort": 941.7,
+    "kosular": [
+      {
+        "harf": "A",
+        "kosu": "neon-r1",
+        "oran": 1.0,
+        "gecen": 8,
+        "toplam": 8,
+        "sure": 941.7,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 3,
+        "kalan": []
+      }
+    ]
+  }
+}

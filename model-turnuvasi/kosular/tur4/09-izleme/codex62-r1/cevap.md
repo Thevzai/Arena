@@ -1,0 +1,1 @@
+Sahnenin tamamını zaman kodlu karelerle taradım ve kusurların sınırlarını tek tek karelere bakarak belirledim. Ses kaymasını dalga biçimi ve spektrogram üzerinden kontrol ettim. Sekiz bulguyu [bulgular.json](C:/Users/kullanici/Documents/Agy/arena/kosular/tur4/09-izleme/codex62-r1/is/bulgular.json) dosyasına yazdım.

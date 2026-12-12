@@ -19,7 +19,7 @@ Kaynak: [cevap-anahtari-MODELE-VERME.md](cevap-anahtari-MODELE-VERME.md), puanla
 | GPT-6.3 Astra | 7,5 / 8, bonus yok |
 | Opus 5.5 | 7,5 / 8 + 1 bonus (potasyum-40 gürültüsü) = 8,5 |
 
-İkisi de nötrinoyu "görünmez" dedi ama takip için parlak çizdi (0,5 puan kaybı). Koni açısı (yaklaşık 42 derece) ve KM3NeT diziliminin doğruluğu 2026-12-12'de kaynaklarla teyit edildi.
+Astra'nın sahnesi [../notrino/](../notrino/) klasöründe (GIF önizleme ve indirme bağlantısıyla). İkisi de nötrinoyu "görünmez" dedi ama takip için parlak çizdi (0,5 puan kaybı). Koni açısı (yaklaşık 42 derece) ve KM3NeT diziliminin doğruluğu 2026-12-12'de kaynaklarla teyit edildi.
 
 ### Test 4: gizli kusurlu video
 Astra 11 / 11 gizli şeyi buldu, 18,5 / 18,5. Ayrıntı: [anahtar/test4-video-anahtar.md](anahtar/test4-video-anahtar.md). 1 saatlik ilk sürüm kullanılmadı ([KULLANILMADI notu](anahtar/test4-video-anahtar-1saat-KULLANILMADI.md)), 15 dakikalık sürüm kullanıldı.

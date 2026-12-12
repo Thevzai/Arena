@@ -1,0 +1,27 @@
+[
+  {
+    "satir": 18,
+    "hata": "tr_lower içinde .lower() çağrısı .replace(\"İ\", \"i\").replace(\"I\", \"ı\") işleminden önce yapıldığı için 'I' harfi 'ı' yerine 'i'ye, 'İ' harfi ise birleşik noktalı 'i\\u0307'ye dönüşüyordu.",
+    "duzeltme": "Dönüş ifadesini s.replace(\"İ\", \"i\").replace(\"I\", \"ı\").lower() şeklinde değiştirdim."
+  },
+  {
+    "satir": 45,
+    "hata": "sayiyi_yaziya içinde 'bir bin' yerine 'bin' yazma koşulu 10**3 yerine yanlışlıkla 10**6 için kontrol edildiğinden 1000 'bir bin', 1000000 ise 'bin' olarak üretiliyordu.",
+    "duzeltme": "Koşulu deger == 10**3 and q == 1 olarak düzelttim."
+  },
+  {
+    "satir": 61,
+    "hata": "_EK kümesinde \"te\" eki eksik olduğu için \"beşte\", \"üçte\", \"dörtte\" gibi ünsüz benzeşmeli bulunma ekli sayılar köküne indirgenemiyordu.",
+    "duzeltme": "_EK kümesine \"te\" ekini ekledim."
+  },
+  {
+    "satir": 93,
+    "hata": "yazidan_sayilar içinde tek başına \"bir\" atlama kontrolündeki izinli takipçi sözcükler demetinde \"buçuk\" eksik olduğu için \"bir buçuk\" sayı olarak tanınmıyordu.",
+    "duzeltme": "Demete \"buçuk\" ekleyerek (\"yüz\", \"bin\", \"milyon\", \"milyar\", \"buçuk\") yaptım."
+  },
+  {
+    "satir": 120,
+    "hata": "yazidan_sayilar içinde birler basamağı dalında mevcut % 10 != 0 yerine mevcut % 100 != 0 kontrolü yapıldığı için \"yirmi beş\" gibi onlar+birler bileşik sayıları bölünüyordu.",
+    "duzeltme": "Koşulu if mevcut % 10 != 0: olarak düzelttim."
+  }
+]

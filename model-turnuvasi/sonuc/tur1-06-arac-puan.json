@@ -1,0 +1,1244 @@
+{
+  "A": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\06-arac\\A",
+    "durumlar": [
+      {
+        "ad": "gercek-08-4-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "saat-bicimi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "asagi-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "gecis-eksik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kelimeler-anahtari-yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-liste",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sirasiz-ve-esit-s",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-w-ve-ters-zaman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "42den-uzun-kelime",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bosluk-tam-1sn",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alti-saniye-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "noktalama-kapanis",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "iki-satir-tasma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sahne-siniri-kirpma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "ms-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "turkce-harfler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "az-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-orta-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "tam-10sn-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-baslik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "eksik-kelime-dosyasi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bozuk-json",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "yanlis-arguman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alt-klasor-goreli-yol",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sure-eksik",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "gecen": 26,
+    "toplam": 26,
+    "oran": 1.0
+  },
+  "B": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\06-arac\\B",
+    "durumlar": [
+      {
+        "ad": "gercek-08-4-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "saat-bicimi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "asagi-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "gecis-eksik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kelimeler-anahtari-yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-liste",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sirasiz-ve-esit-s",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-w-ve-ters-zaman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "42den-uzun-kelime",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bosluk-tam-1sn",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alti-saniye-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "noktalama-kapanis",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "iki-satir-tasma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sahne-siniri-kirpma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "ms-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "turkce-harfler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "az-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-orta-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "tam-10sn-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-baslik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "eksik-kelime-dosyasi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bozuk-json",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "yanlis-arguman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alt-klasor-goreli-yol",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sure-eksik",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "gecen": 26,
+    "toplam": 26,
+    "oran": 1.0
+  },
+  "C": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\06-arac\\C",
+    "durumlar": [
+      {
+        "ad": "gercek-08-4-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "saat-bicimi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "asagi-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "gecis-eksik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kelimeler-anahtari-yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-liste",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sirasiz-ve-esit-s",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-w-ve-ters-zaman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "42den-uzun-kelime",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bosluk-tam-1sn",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alti-saniye-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "noktalama-kapanis",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "iki-satir-tasma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sahne-siniri-kirpma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "ms-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "turkce-harfler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "az-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-orta-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "tam-10sn-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-baslik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "eksik-kelime-dosyasi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bozuk-json",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "yanlis-arguman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alt-klasor-goreli-yol",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sure-eksik",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "gecen": 26,
+    "toplam": 26,
+    "oran": 1.0
+  },
+  "D": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\06-arac\\D",
+    "durumlar": [
+      {
+        "ad": "gercek-08-4-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "saat-bicimi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "asagi-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "gecis-eksik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kelimeler-anahtari-yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-liste",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sirasiz-ve-esit-s",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-w-ve-ters-zaman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "42den-uzun-kelime",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bosluk-tam-1sn",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alti-saniye-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "noktalama-kapanis",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "iki-satir-tasma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sahne-siniri-kirpma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "ms-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "turkce-harfler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "az-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-orta-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "tam-10sn-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-baslik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "eksik-kelime-dosyasi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bozuk-json",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "yanlis-arguman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alt-klasor-goreli-yol",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sure-eksik",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "gecen": 26,
+    "toplam": 26,
+    "oran": 1.0
+  },
+  "E": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\06-arac\\E",
+    "durumlar": [
+      {
+        "ad": "gercek-08-4-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "saat-bicimi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "asagi-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "gecis-eksik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kelimeler-anahtari-yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-liste",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sirasiz-ve-esit-s",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-w-ve-ters-zaman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "42den-uzun-kelime",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bosluk-tam-1sn",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alti-saniye-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "noktalama-kapanis",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "iki-satir-tasma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sahne-siniri-kirpma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "ms-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "turkce-harfler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "az-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-orta-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "tam-10sn-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-baslik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "eksik-kelime-dosyasi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bozuk-json",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "yanlis-arguman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alt-klasor-goreli-yol",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sure-eksik",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "gecen": 26,
+    "toplam": 26,
+    "oran": 1.0
+  },
+  "F": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\06-arac\\F",
+    "durumlar": [
+      {
+        "ad": "gercek-08-4-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "saat-bicimi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "asagi-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "gecis-eksik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kelimeler-anahtari-yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-liste",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sirasiz-ve-esit-s",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-w-ve-ters-zaman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "42den-uzun-kelime",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bosluk-tam-1sn",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alti-saniye-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "noktalama-kapanis",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "iki-satir-tasma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sahne-siniri-kirpma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "ms-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "turkce-harfler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "az-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-orta-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "tam-10sn-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-baslik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "eksik-kelime-dosyasi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bozuk-json",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "yanlis-arguman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alt-klasor-goreli-yol",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sure-eksik",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "gecen": 26,
+    "toplam": 26,
+    "oran": 1.0
+  },
+  "G": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\06-arac\\G",
+    "durumlar": [
+      {
+        "ad": "gercek-08-4-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "saat-bicimi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "asagi-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "gecis-eksik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kelimeler-anahtari-yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-liste",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sirasiz-ve-esit-s",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-w-ve-ters-zaman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "42den-uzun-kelime",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bosluk-tam-1sn",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alti-saniye-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "noktalama-kapanis",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "iki-satir-tasma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sahne-siniri-kirpma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "ms-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "turkce-harfler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "az-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-orta-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "tam-10sn-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-baslik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "eksik-kelime-dosyasi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bozuk-json",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "yanlis-arguman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alt-klasor-goreli-yol",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sure-eksik",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "gecen": 26,
+    "toplam": 26,
+    "oran": 1.0
+  },
+  "H": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\06-arac\\H",
+    "durumlar": [
+      {
+        "ad": "gercek-08-4-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "saat-bicimi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "asagi-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "gecis-eksik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kelimeler-anahtari-yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-liste",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sirasiz-ve-esit-s",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-w-ve-ters-zaman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "42den-uzun-kelime",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bosluk-tam-1sn",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alti-saniye-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "noktalama-kapanis",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "iki-satir-tasma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sahne-siniri-kirpma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "ms-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "turkce-harfler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "az-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-orta-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "tam-10sn-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-baslik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "eksik-kelime-dosyasi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bozuk-json",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "yanlis-arguman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alt-klasor-goreli-yol",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sure-eksik",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "gecen": 26,
+    "toplam": 26,
+    "oran": 1.0
+  },
+  "I": {
+    "cozum": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\kor\\tur1\\06-arac\\I",
+    "durumlar": [
+      {
+        "ad": "gercek-08-4-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "saat-bicimi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "asagi-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "gecis-eksik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kelimeler-anahtari-yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-liste",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sirasiz-ve-esit-s",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-w-ve-ters-zaman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "42den-uzun-kelime",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bosluk-tam-1sn",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alti-saniye-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "noktalama-kapanis",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "iki-satir-tasma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sahne-siniri-kirpma",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "ms-yuvarlama",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "turkce-harfler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "az-sahne",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-orta-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "kisa-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "tam-10sn-son-bolum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bos-baslik",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "eksik-kelime-dosyasi",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "bozuk-json",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "yanlis-arguman",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "alt-klasor-goreli-yol",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "sure-eksik",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "gecen": 26,
+    "toplam": 26,
+    "oran": 1.0
+  }
+}

@@ -1,0 +1,1 @@
+[bolum_srt.py](bolum_srt.py) hazır; yalnızca standart kütüphaneyi kullanıyor. Python 3.12.10 ile örnek çıktıları bayt bayt doğruladım ve 45 sınır/hata testi geçti. Geçici test dosyaları temizlendi.

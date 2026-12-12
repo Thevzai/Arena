@@ -1,0 +1,58 @@
+[
+  {
+    "id": "A1",
+    "tur": "ton düşüşü",
+    "bas": 2.6,
+    "son": 5.0,
+    "aciklama": "'Yaklaşık 300 bin kez görüntülendi': ses kalınlaşıyor, boğuk mikrofon"
+  },
+  {
+    "id": "A2",
+    "tur": "kesik kelime",
+    "bas": 9.45,
+    "son": 9.62,
+    "aciklama": "'kabul' kelimesinin sonu sert kesik"
+  },
+  {
+    "id": "A3",
+    "tur": "efekt sözü örtüyor",
+    "bas": 13.3,
+    "son": 14.6,
+    "aciklama": "büyük davul vuruşu 'yeni uygulama' sözünü örtüyor"
+  },
+  {
+    "id": "A4",
+    "tur": "müzik yüksek",
+    "bas": 16.0,
+    "son": 20.0,
+    "aciklama": "müzik yatağı konuşma kadar yüksek"
+  },
+  {
+    "id": "A5",
+    "tur": "kopma",
+    "bas": 21.8,
+    "son": 22.5,
+    "aciklama": "'kullanımı olan' sırasında ses tamamen düşüyor"
+  },
+  {
+    "id": "A7",
+    "tur": "tık",
+    "bas": 27.0,
+    "son": 27.01,
+    "aciklama": "'Aynı dönemde' başında tık"
+  },
+  {
+    "id": "A8",
+    "tur": "yankı",
+    "bas": 36.4,
+    "son": 39.0,
+    "aciklama": "'İlk yarıda indirmeler yalnız %2 arttı' yankılı"
+  },
+  {
+    "id": "A6",
+    "tur": "hız sıçraması",
+    "bas": 43.8,
+    "son": 45.65,
+    "aciklama": "'Fikrin farklı olsa bile...' 1,3x hızlı"
+  }
+]

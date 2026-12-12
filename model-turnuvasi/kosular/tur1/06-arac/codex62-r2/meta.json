@@ -1,0 +1,14 @@
+{
+  "tur": "1",
+  "alan": "06-arac",
+  "yarismaci": "codex62",
+  "model": "gpt-6.2-sol",
+  "tekrar": 2,
+  "sure_siniri": 900,
+  "basla": "2026-12-07T18:49:09",
+  "kota_once": "CLAUDE  (plan: pro)  [data 0m old]\n  5-hour                  51%  [##########..........] resets in: 1h 20m\n  7-day                   76%  [###############.....] resets in: 3d 7h\n\nCODEX / GPT  (plan: plus)  [data 0m old]\n  primary (5-hour)        12%  [##..................] resets in: 4h 13m\n  weekly (7-day)          53%  [###########.........] resets in: 4d 4h",
+  "sure_sn": 214.7,
+  "cikis": 0,
+  "kota_sonra": "CLAUDE  (plan: pro)  [data 0m old]\n  5-hour                  53%  [###########.........] resets in: 1h 17m\n  7-day                   77%  [###############.....] resets in: 3d 7h\n\nCODEX / GPT  (plan: plus)  [data 0m old]\n  primary (5-hour)        15%  [###.................] resets in: 4h 10m\n  weekly (7-day)          54%  [###########.........] resets in: 4d 4h",
+  "ihlal_izleri": []
+}

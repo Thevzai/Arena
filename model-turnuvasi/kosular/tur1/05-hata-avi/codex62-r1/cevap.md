@@ -1,0 +1,1 @@
+I found and fixed five bugs in `sayi_tr.py` and recorded each one with its original line number in `RAPOR.json`. I verified 30,034 number conversions and round trips against an independent formatter, plus targeted checks for Turkish casing, suffixes, decimals, word spans, and the standalone “bir” rule.

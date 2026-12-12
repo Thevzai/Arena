@@ -1,0 +1,1 @@
+Implemented [bolum_srt.py](/C:/Users/kullanici/Documents/Agy/arena/kosular/tur1/06-arac/codex62-r1/is/bolum_srt.py) using only the Python 3.12 standard library. Both output files matched the worked example byte for byte. Additional CLI checks passed for timing boundaries, subtitle wrapping, Turkish text, overlapping cues, and error exits that leave existing outputs intact.

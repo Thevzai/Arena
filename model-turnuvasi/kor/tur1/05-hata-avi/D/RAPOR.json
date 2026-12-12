@@ -1,0 +1,7 @@
+[
+  {"satir": 18, "hata": "tr_lower lower() işlemini replace'lerden önce yaptığı için 'I' -> 'i' ve 'İ' -> 'i̇' (birleşik noktalı) oluyordu; Türkçe İ/I dönüşümü hiç uygulanmıyordu.", "duzeltme": "Önce replace(\"İ\",\"i\").replace(\"I\",\"ı\"), sonra lower() yapılacak şekilde sıra değiştirildi."},
+  {"satir": 45, "hata": "\"bir bin denmez\" kuralı 10**6 basamağına uygulanıyordu; 1000000 'bin', 1000 ise 'bir bin' olarak yazılıyordu.", "duzeltme": "Koşul deger == 10**6 yerine deger == 10**3 yapıldı."},
+  {"satir": 61, "hata": "_EK kümesinde 'te' eki eksikti, bu yüzden 'beşte', 'üçte', 'dörtte' gibi sözcükler sayı köküne indirgenmiyordu.", "duzeltme": "_EK kümesine \"te\" eklendi."},
+  {"satir": 93, "hata": "Tek başına 'bir' kontrolünde 'buçuk' unutulmuştu; 'bir buçuk' (1.5) sayı olarak tanınmıyordu (docstring ve yorum buçuk'u da sayıyor).", "duzeltme": "Sonraki token kümesine \"buçuk\" eklendi."},
+  {"satir": 120, "hata": "Birler basamağı kontrolü mevcut % 100 ile yapıldığı için 'yirmi beş', 'yüz on iki' gibi onlar+birler birleşimleri bölünüyordu.", "duzeltme": "Koşul mevcut % 100 != 0 yerine mevcut % 10 != 0 yapıldı."}
+]

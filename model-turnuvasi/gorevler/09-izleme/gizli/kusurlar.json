@@ -1,0 +1,58 @@
+[
+  {
+    "id": "D1",
+    "tur": "yo-yo zoom",
+    "bas": 7.0,
+    "son": 9.0,
+    "aciklama": "kamera 2 sn içinde iki kez içeri-dışarı zıplıyor (1.35x)"
+  },
+  {
+    "id": "D2",
+    "tur": "marka dışı renk",
+    "bas": 11.0,
+    "son": 14.0,
+    "aciklama": "sağ üstte mavi dikdörtgen (#1E90FF)"
+  },
+  {
+    "id": "D3",
+    "tur": "kısa kalan yazı",
+    "bas": 16.5,
+    "son": 16.8,
+    "aciklama": "ortada 'indirme sayısı önemli' yazısı 0,3 sn görünüp kayboluyor"
+  },
+  {
+    "id": "D4",
+    "tur": "kesik kadraj",
+    "bas": 21.0,
+    "son": 23.5,
+    "aciklama": "görüntü 260 px yukarı kaymış, üst kısım kesik, altta boş şerit"
+  },
+  {
+    "id": "D5",
+    "tur": "çakışma",
+    "bas": 26.0,
+    "son": 29.0,
+    "aciklama": "'yorum sayısı kandırır' yazısı listedeki satırların üstüne biniyor"
+  },
+  {
+    "id": "D6",
+    "tur": "ses-görüntü kayması",
+    "bas": 31.0,
+    "son": 34.0,
+    "aciklama": "ses 1 sn geç (31'de 1 sn sessizlik, 34'te 1 sn atlıyor)"
+  },
+  {
+    "id": "D7",
+    "tur": "boş alana iniş",
+    "bas": 36.0,
+    "son": 38.5,
+    "aciklama": "kamera 2x ile sol üstteki boş kâğıda iniyor, anlatılan şey kadraj dışında"
+  },
+  {
+    "id": "D8",
+    "tur": "kesik kelime",
+    "bas": 43.0,
+    "son": 46.0,
+    "aciklama": "'güven bir anda gelmez' yazısı sağ kenardan taşıyor, kelime yarım"
+  }
+]

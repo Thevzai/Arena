@@ -1,0 +1,17 @@
+{
+    "arena-bekci":  {
+                        "PreToolUse":  [
+                                           {
+                                               "hooks":  [
+                                                             {
+                                                                 "command":  "\"C:\\Users\\kullanici\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" \"C:\\Users\\kullanici\\Documents\\Agy\\arac\\agy_bekci.py\" \"C:\\Users\\kullanici\\Documents\\Agy\\arena\\kosular\\tur1\\05-hata-avi\\opus-r1\\is\"",
+                                                                 "timeout":  20,
+                                                                 "type":  "command"
+                                                             }
+                                                         ],
+                                               "matcher":  "*"
+                                           }
+                                       ],
+                        "enabled":  true
+                    }
+}

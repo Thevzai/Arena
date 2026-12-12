@@ -1,0 +1,134 @@
+{
+  "codex62": {
+    "n": 3,
+    "ortalama": 1.0,
+    "en_kotu": 1.0,
+    "sure_ort": 112.8,
+    "kosular": [
+      {
+        "harf": "F",
+        "kosu": "codex62-r3",
+        "oran": 1.0,
+        "gecen": 2179,
+        "toplam": 2179,
+        "sure": 124.6,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 0,
+        "kalan": []
+      },
+      {
+        "harf": "H",
+        "kosu": "codex62-r2",
+        "oran": 1.0,
+        "gecen": 2179,
+        "toplam": 2179,
+        "sure": 107.7,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 0,
+        "kalan": []
+      },
+      {
+        "harf": "I",
+        "kosu": "codex62-r1",
+        "oran": 1.0,
+        "gecen": 2179,
+        "toplam": 2179,
+        "sure": 106.1,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 0,
+        "kalan": []
+      }
+    ]
+  },
+  "neon": {
+    "n": 3,
+    "ortalama": 1.0,
+    "en_kotu": 1.0,
+    "sure_ort": 351.6,
+    "kosular": [
+      {
+        "harf": "A",
+        "kosu": "neon-r3",
+        "oran": 1.0,
+        "gecen": 2179,
+        "toplam": 2179,
+        "sure": 350.4,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 1,
+        "kalan": []
+      },
+      {
+        "harf": "B",
+        "kosu": "neon-r2",
+        "oran": 1.0,
+        "gecen": 2179,
+        "toplam": 2179,
+        "sure": 338.1,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 1,
+        "kalan": []
+      },
+      {
+        "harf": "E",
+        "kosu": "neon-r1",
+        "oran": 1.0,
+        "gecen": 2179,
+        "toplam": 2179,
+        "sure": 366.4,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 1,
+        "kalan": []
+      }
+    ]
+  },
+  "opus": {
+    "n": 3,
+    "ortalama": 1.0,
+    "en_kotu": 1.0,
+    "sure_ort": 91.9,
+    "kosular": [
+      {
+        "harf": "C",
+        "kosu": "opus-r2",
+        "oran": 1.0,
+        "gecen": 2179,
+        "toplam": 2179,
+        "sure": 89.7,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 1,
+        "kalan": []
+      },
+      {
+        "harf": "D",
+        "kosu": "opus-r1",
+        "oran": 1.0,
+        "gecen": 2179,
+        "toplam": 2179,
+        "sure": 92.5,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 1,
+        "kalan": []
+      },
+      {
+        "harf": "G",
+        "kosu": "opus-r3",
+        "oran": 1.0,
+        "gecen": 2179,
+        "toplam": 2179,
+        "sure": 93.6,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 1,
+        "kalan": []
+      }
+    ]
+  }
+}

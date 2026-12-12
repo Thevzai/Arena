@@ -1,0 +1,108 @@
+{
+  "A": {
+    "gecen": 9,
+    "toplam": 9,
+    "oran": 1.0,
+    "durumlar": [
+      {
+        "ad": "t1 yukleme+api",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2 baslangic",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3 tohum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4 cicekler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5 hareket+kenar",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6 kurallar (1500 adim)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7 oyun sonu",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8 klavye",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9 BalEtiketi",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "hatalar": []
+  },
+  "B": {
+    "gecen": 9,
+    "toplam": 9,
+    "oran": 1.0,
+    "durumlar": [
+      {
+        "ad": "t1 yukleme+api",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2 baslangic",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3 tohum",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4 cicekler",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5 hareket+kenar",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6 kurallar (1500 adim)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7 oyun sonu",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8 klavye",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9 BalEtiketi",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "hatalar": []
+  }
+}

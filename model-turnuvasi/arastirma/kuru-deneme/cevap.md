@@ -1,0 +1,1 @@
+No — `search_web` was denied by pre-tool hook (`Arena guard: tool 'search_web' is not allowed in the arena`), so no result title was returned.

@@ -1,0 +1,1 @@
+Arı Kovanı’nı 1280×720 boyutunda, tamamen GDScript ile çizilen Türkçe bir Godot projesi olarak tamamladım. Çiçekleri tek uçuşta kovana dönülebilecek hücrelere yerleştirdim. Oyun kurallarını Python uyarlamasında 120 tohum ve dört sınır senaryosuyla, arayüzü de yaklaşık bir çizim önizlemesiyle kontrol ettim. Godot motorunda çalıştırma doğrulanmadı.

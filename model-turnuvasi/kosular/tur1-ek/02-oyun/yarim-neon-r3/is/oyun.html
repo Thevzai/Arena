@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yıldız Oto Galeri — 2. El Araç Ticareti</title>
+  <style>
+    :root {
+      --bg-page: #ece8e0;
+      --bg-surface: #ffffff;
+      --bg-panel: #f7f5f0;
+      --bg-header: #161d26;
+      --bg-header-pill: #222c3a;
+      --border-soft: #dcd6ca;
+      --border-card: #e3ded4;
+      --text-main: #1b222c;
+      --text-muted: #5c6675;
+      --text-light: #f8fafc;
+      --amber: #d97706;
+      --amber-bright: #f59e0b;
+      --teal: #0f766e;
+      --teal-hover: #0d9488;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --green: #15803d;
+      --green-hover: #16a34a;
+      --red: #dc2626;
+      --shadow-sm: 0 2px 6px rgba(22, 29, 38, 0.06);
+      --shadow-md: 0 6px 18px rgba(22, 29, 38, 0.09);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 100%, rgba(15, 118, 110, 0.08), transparent 40%),
+        var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1360px;
+      height: 100vh;
+      max-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* TOP SHOWROOM HEADER */
+    .topbar {
+      background: linear-gradient(135deg, #141b24 0%, #1e2836 65%, #242f3e 100%);
+      color: var(--text-light);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 3px solid var(--amber-bright);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #f59e0b, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.38);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #9fb0c6;
+      letter-spacing: 0.3px;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      background: var(--bg-header-pill);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 6px 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      position: relative;
+    }
+
+    .stat-pill.money-pill {
+      border-color: rgba(52, 211, 153, 0.32);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(34, 44, 58, 0.95));
+      min-width: 158px;
+    }
+
+    .stat-pill.day-pill {
+      border-color: rgba(251, 191, 36, 0.32);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14), rgba(34, 44, 58, 0.95));
+      min-width: 96px;
+    }
+
+    .stat-pill.summary-pill {
+      min-width: 156px;
+    }
+
+    .stat-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .money-pill .stat-icon {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+    }
+
+    .day-pill .stat-icon {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+    }
+
+    .summary-pill .stat-icon {
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+    }
+
+    .stat-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #94a3b8;
+    }
+
+    .stat-value {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      margin-top: 2px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .money-pill .stat-value {
+      color: #6ee7b7;
+    }
+
+    .day-pill .stat-value {
+      color: #fde68a;
+    }
+
+    .currency-sign {
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .float-delta {
+      position: absolute;
+      right: 10px;
+      top: -4px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      animation: floatUp 1.05s ease-out forwards;
+      padding: 2px 6px;
+      border-radius: 99px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .float-delta.pos {
+      background: #065f46;
+      color: #a7f3d0;
+    }
+
+    .float-delta.neg {
+      background: #7f1d1d;
+      color: #fecaca;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(8px) scale(0.92); }
+      18% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-22px) scale(0.96); }
+    }
+
+    .btn-sound {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg-header-pill);
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s, transform 0.1s;
+    }
+
+    .btn-sound:hover {
+      background: #2c3849;
+      color: #ffffff;
+    }
+
+    .btn-sound:active {
+      transform: scale(0.95);
+    }
+
+    .btn-next-day {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #161d26;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.36);
+      transition: transform 0.12s, filter 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-next-day:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 5px 16px rgba(245, 158, 11, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-next-day:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* MESSAGE BAR */
+    .message-strip {
+      margin: 10px 16px 0;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--amber);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .message-strip.tip-basari {
+      border-left-color: var(--green);
+      background: #f3fbf6;
+    }
+
+    .message-strip.tip-hata {
+      border-left-color: var(--red);
+      background: #fef5f5;
+    }
+
+    .message-strip.tip-bilgi {
+      border-left-color: var(--blue);
+      background: #f4f8ff;
+    }
+
+    .message-strip.tip-gun {
+      border-left-color: var(--amber);
+      background: #fffaf0;
+    }
+
+    .message-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .tip-basari .message-dot { background: var(--green); }
+    .tip-hata .message-dot { background: var(--red); }
+    .tip-bilgi .message-dot { background: var(--blue); }
+    .tip-gun .message-dot { background: var(--amber); }
+
+    .message-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .message-strip.pulse {
+      animation: msgPulse 0.26s ease-out;
+    }
+
+    @keyframes msgPulse {
+      0% { transform: translateY(-1px); opacity: 0.78; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* MAIN TWO-COLUMN SHOWROOM */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      padding: 10px 16px 14px;
+      display: grid;
+      grid-template-columns: 1.24fr 1fr;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.1px;
+    }
+
+    .count-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: #e9e4da;
+      color: #3f4856;
+    }
+
+    .panel-hint {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .panel-body {
+      flex: 1;
+      min-height: 0;
+      padding: 10px 12px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .panel-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .panel-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .panel-body::-webkit-scrollbar-thumb {
+      background: #cbc4b6;
+      border-radius: 99px;
+    }
+
+    /* MARKET GRID: 2 cols x up to 3 rows fits 6 cars cleanly at 1280x720 */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .market-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      box-shadow: 0 2px 5px rgba(22, 29, 38, 0.04);
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+      min-height: 152px;
+    }
+
+    .market-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #c9c0b0;
+    }
+
+    .market-card.card-enter {
+      animation: cardPop 0.24s ease-out both;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .car-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .car-visual {
+      width: 114px;
+      height: 58px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #f8f7f4 0%, #edeae3 100%);
+      border: 1px solid #e7e2d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .car-visual svg {
+      width: 106px;
+      height: 50px;
+      display: block;
+    }
+
+    .car-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .car-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .mini-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #f1eee8;
+      color: #556070;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .car-name {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .car-sub {
+      margin: 3px 0 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .market-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed #e6e1d7;
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .price-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+
+    .price-amount {
+      font-size: 17px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+      margin-top: 1px;
+    }
+
+    .price-amount.unaffordable {
+      color: #9f1239;
+    }
+
+    /* BUTTONS */
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.14s, transform 0.1s, box-shadow 0.14s, opacity 0.14s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-buy {
+      background: var(--teal);
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 13px;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-buy:hover {
+      background: var(--teal-hover);
+    }
+
+    .btn-buy.is-muted {
+      background: #94a3b8;
+      box-shadow: none;
+    }
+
+    .btn-buy.is-muted:hover {
+      background: #7d8da3;
+    }
+
+    .btn-repair {
+      background: var(--blue);
+      color: #ffffff;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      flex: 1;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-repair:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-repair.is-muted {
+      background: #94a3b8;
+      box-shadow: none;
+    }
+
+    .btn-repair.is-maxed {
+      background: #cbd5e1;
+      color: #475569;
+      box-shadow: none;
+    }
+
+    .btn-sell {
+      background: var(--green);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      flex: 1;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.22);
+    }
+
+    .btn-sell:hover {
+      background: var(--green-hover);
+    }
+
+    /* GARAGE LIST */
+    .garage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .garage-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 5px rgba(22, 29, 38, 0.04);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .garage-card:hover {
+      border-color: #c8bfb0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .garage-card.repaired-flash {
+      animation: repairFlash 0.45s ease-out;
+    }
+
+    @keyframes repairFlash {
+      0% { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35); border-color: var(--blue); }
+      100% { box-shadow: 0 2px 5px rgba(22, 29, 38, 0.04); }
+    }
+
+    .garage-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .garage-card .car-visual {
+      width: 108px;
+      height: 56px;
+    }
+
+    .garage-card .car-visual svg {
+      width: 100px;
+      height: 48px;
+    }
+
+    .garage-metrics {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .garage-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .value-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .value-pill {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    .delta-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-badge.up {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .delta-badge.down {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .delta-badge.flat {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .profit-tag {
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .profit-tag.pos { color: #15803d; }
+    .profit-tag.neg { color: #b91c1c; }
+
+    /* CONDITION BAR */
+    .condition-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .condition-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .condition-pct {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    .condition-pct.low { color: #dc2626; }
+    .condition-pct.mid { color: #d97706; }
+    .condition-pct.high { color: #15803d; }
+
+    .condition-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: #e7e3da;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .condition-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .condition-fill.low { background: linear-gradient(90deg, #ef4444, #dc2626); }
+    .condition-fill.mid { background: linear-gradient(90deg, #f59e0b, #d97706); }
+    .condition-fill.high { background: linear-gradient(90deg, #22c55e, #15803d); }
+
+    .garage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* EMPTY STATES */
+    .empty-state {
+      height: 100%;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--text-muted);
+      gap: 10px;
+    }
+
+    .empty-icon-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: #ede9e0;
+      border: 1px dashed #cbc3b4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7c8594;
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #374151;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 12.5px;
+      max-width: 280px;
+      line-height: 1.45;
+    }
+
+    .tip-box {
+      margin-top: 4px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 11.5px;
+      font-weight: 600;
+      max-width: 310px;
+      line-height: 1.4;
+    }
+
+    /* RESPONSIVE FALLBACK FOR SMALLER VIEWPORTS */
+    @media (max-width: 1080px) {
+      .app-shell {
+        height: auto;
+        max-height: none;
+        min-height: 100vh;
+        overflow: visible;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .panel-body {
+        overflow: visible;
+      }
+      .topbar {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 13.5L6.2 8.2C6.6 7.2 7.5 6.5 8.6 6.5H15.4C16.5 6.5 17.4 7.2 17.8 8.2L20 13.5" stroke="#161d26" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="2.5" y="13" width="19" height="5.2" rx="2.2" fill="#161d26"/>
+            <circle cx="7" cy="18.5" r="2.2" fill="#fef3c7" stroke="#161d26" stroke-width="1.4"/>
+            <circle cx="17" cy="18.5" r="2.2" fill="#fef3c7" stroke="#161d26" stroke-width="1.4"/>
+            <circle cx="12" cy="3.2" r="1.3" fill="#fef3c7"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Yıldız Oto Galeri</h1>
+          <p>2. El Araç Alım • Tamir • Satım</p>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="stat-pill money-pill" id="para-kutusu">
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <circle cx="12" cy="12" r="2.5"/>
+              <path d="M6 12h.01M18 12h.01"/>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <span class="stat-label">Kasa</span>
+            <div class="stat-value">
+              <span data-testid="para" id="para-deger">10.000</span>
+              <span class="currency-sign">₺</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-pill day-pill">
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <span class="stat-label">Gün</span>
+            <div class="stat-value">
+              <span data-testid="gun" id="gun-deger">1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-pill summary-pill">
+          <div class="stat-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10l9-6 9 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"/>
+              <path d="M8 21v-7h8v7"/>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <span class="stat-label">Garaj Değeri</span>
+            <div class="stat-value" id="garaj-ozet">
+              <span>0</span><span class="currency-sign">₺</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-sound" id="ses-btn" title="Sesi aç veya kapat" aria-label="Sesi aç veya kapat">
+          <svg id="ses-ikon-acik" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="ses-ikon-kapali" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <button type="button" class="btn-next-day" data-testid="gun-gec" id="gun-gec-btn">
+          <span>Sonraki Gün</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/>
+            <path d="M13 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MESSAGE BAR -->
+    <div class="message-strip tip-gun" id="mesaj-kutusu" role="status" aria-live="polite">
+      <span class="message-dot" aria-hidden="true"></span>
+      <span class="message-text" data-testid="mesaj" id="mesaj-metin">Yıldız Oto Galeri'ye hoş geldiniz! Pazardan araç alın, tamir edip değerini artırın ve kârla satın.</span>
+    </div>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+      <!-- LEFT: MARKET -->
+      <section class="panel" aria-labelledby="pazar-baslik">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title" id="pazar-baslik">Oto Pazarı</h2>
+            <span class="count-badge" id="pazar-sayac">0 Araç</span>
+          </div>
+          <span class="panel-hint">Her yeni günde pazar yenilenir</span>
+        </div>
+        <div class="panel-body">
+          <div class="market-grid" id="pazar-listesi"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: GARAGE -->
+      <section class="panel" aria-labelledby="garaj-baslik">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title" id="garaj-baslik">Garajım</h2>
+            <span class="count-badge" id="garaj-sayac">0 Araç</span>
+          </div>
+          <span class="panel-hint">Tamir: 500 ₺ → +20 Durum, +800 ₺ Değer</span>
+        </div>
+        <div class="panel-body" id="garaj-alani"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- KATALOG VE GÖRSEL VERİLER ---
+      const ARAC_KATALOGU = [
+        { model: 'Fiat Egea', kasa: 'sedan', yilMin: 2016, yilMax: 2021, yakit: 'Dizel' },
+        { model: 'Renault Clio', kasa: 'hatchback', yilMin: 2013, yilMax: 2020, yakit: 'Benzin' },
+        { model: 'Volkswagen Golf', kasa: 'hatchback', yilMin: 2012, yilMax: 2018, yakit: 'Benzin' },
+        { model: 'Toyota Corolla', kasa: 'sedan', yilMin: 2012, yilMax: 2019, yakit: 'Benzin/LPG' },
+        { model: 'Honda Civic', kasa: 'sedan', yilMin: 2011, yilMax: 2018, yakit: 'Benzin/LPG' },
+        { model: 'Ford Focus', kasa: 'hatchback', yilMin: 2012, yilMax: 2018, yakit: 'Dizel' },
+        { model: 'Renault Megane', kasa: 'sedan', yilMin: 2014, yilMax: 2020, yakit: 'Dizel' },
+        { model: 'Hyundai i20', kasa: 'hatchback', yilMin: 2014, yilMax: 2020, yakit: 'Benzin' },
+        { model: 'Opel Astra', kasa: 'hatchback', yilMin: 2012, yilMax: 2017, yakit: 'Dizel' },
+        { model: 'Volkswagen Polo', kasa: 'hatchback', yilMin: 2013, yilMax: 2019, yakit: 'Benzin' },
+        { model: 'Dacia Duster', kasa: 'suv', yilMin: 2014, yilMax: 2020, yakit: 'Dizel' },
+        { model: 'Nissan Qashqai', kasa: 'suv', yilMin: 2012, yilMax: 2018, yakit: 'Dizel' },
+        { model: 'Skoda Octavia', kasa: 'sedan', yilMin: 2013, yilMax: 2018, yakit: 'Dizel' },
+        { model: 'Seat Leon', kasa: 'hatchback', yilMin: 2014, yilMax: 2019, yakit: 'Benzin' },
+        { model: 'Fiat Linea', kasa: 'sedan', yilMin: 2011, yilMax: 2016, yakit: 'Dizel' },
+        { model: 'Peugeot 208', kasa: 'hatchback', yilMin: 2014, yilMax: 2019, yakit: 'Benzin' },
+        { model: 'Opel Corsa', kasa: 'hatchback', yilMin: 2012, yilMax: 2018, yakit: 'Benzin' },
+        { model: 'Kia Rio', kasa: 'hatchback', yilMin: 2013, yilMax: 2018, yakit: 'Benzin' },
+        { model: 'Dacia Sandero', kasa: 'hatchback', yilMin: 2014, yilMax: 2019, yakit: 'Benzin' },
+        { model: 'Peugeot 2008', kasa: 'suv', yilMin: 2015, yilMax: 2019, yakit: 'Dizel' },
+        { model: 'Renault Captur', kasa: 'suv', yilMin: 2014, yilMax: 2019, yakit: 'Dizel' },
+        { model: 'Fiat Doblo', kasa: 'panelvan', yilMin: 2013, yilMax: 2019, yakit: 'Dizel' },
+        { model: 'Ford Courier', kasa: 'panelvan', yilMin: 2015, yilMax: 2020, yakit: 'Dizel' },
+        { model: 'Renault Kangoo', kasa: 'panelvan', yilMin: 2012, yilMax: 2018, yakit: 'Dizel' },
+        { model: 'Volkswagen Scirocco', kasa: 'coupe', yilMin: 2011, yilMax: 2015, yakit: 'Benzin' },
+        { model: 'Audi A3 Sportback', kasa: 'coupe', yilMin: 2011, yilMax: 2015, yakit: 'Dizel' },
+        { model: 'Citroen C-Elysee', kasa: 'sedan', yilMin: 2013, yilMax: 2018, yakit: 'Dizel' },
+        { model: 'Ford Fiesta', kasa: 'hatchback', yilMin: 2012, yilMax: 2018, yakit: 'Benzin' }
+      ];
+
+      const KASA_ETIKET = {
+        sedan: 'Sedan',
+        hatchback: 'Hatchback',
+        suv: 'SUV',
+        coupe: 'Sport',
+        panelvan: 'Ticari'
+      };
+
+      const RENK_PALETI = [
+        { ad: 'Ateş Kırmızısı', ust: '#ef4444', orta: '#dc2626', alt: '#991b1b' },
+        { ad: 'Gece Mavisi', ust: '#3b82f6', orta: '#1d4ed8', alt: '#1e3a8a' },
+        { ad: 'Metalik Gri', ust: '#cbd5e1', orta: '#94a3b8', alt: '#475569' },
+        { ad: 'Antrasit', ust: '#64748b', orta: '#334155', alt: '#1e293b' },
+        { ad: 'İnci Beyazı', ust: '#ffffff', orta: '#e2e8f0', alt: '#94a3b8' },
+        { ad: 'Zümrüt Yeşili', ust: '#10b981', orta: '#047857', alt: '#064e3b' },
+        { ad: 'Bakır Turuncu', ust: '#fb923c', orta: '#ea580c', alt: '#9a3412' },
+        { ad: 'Şampanya', ust: '#fde68a', orta: '#d97706', alt: '#92400e' },
+        { ad: 'Bordo', ust: '#be123c', orta: '#881337', alt: '#4c0519' },
+        { ad: 'Okyanus', ust: '#2dd4bf', orta: '#0f766e', alt: '#134e4a' }
+      ];
+
+      // --- OYUN DURUMU ---
+      let sonrakiAracNo = 1;
+      let sesAcik = true;
+      let audioCtx = null;
+      let sonTamirId = null;
+      let yeniGunAnimasyon = false;
+
+      const durum = {
+        para: 10000,
+        gun: 1,
+        pazar: [],
+        garaj: []
+      };
+
+      // --- YARDIMCI FONKSİYONLAR ---
+      function rastgeleTamSayi(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function formatPara(sayi) {
+        const tam = Math.trunc(sayi);
+        const isaret = tam < 0 ? '-' : '';
+        return isaret + String(Math.abs(tam)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function yeniIdUret() {
+        const id = 'arac-' + sonrakiAracNo;
+        sonrakiAracNo += 1;
+        return id;
+      }
+
+      function kasaSvgOlustur(arac, parlak) {
+        const gid = 'g-' + arac.id;
+        const r = arac.renk;
+        let govdePath = '';
+        let camPath = '';
+        let farX = 156;
+        let stopX = 19;
+        let onTeker = { cx: 135, cy: 64, r: 13 };
+        let arkaTeker = { cx: 48, cy: 64, r: 13 };
+
+        if (arac.kasa === 'sedan') {
+          govdePath = 'M 18 58 L 22 44 C 24 39 30 37 42 36 L 62 21 C 69 17 104 17 115 21 L 136 36 C 150 37 161 40 164 47 L 165 58 C 165 62 162 64 157 64 L 24 64 C 19 64 17 62 18 58 Z';
+          camPath = 'M 52 36 L 66 24 C 71 21 101 21 109 24 L 126 36 Z';
+        } else if (arac.kasa === 'suv') {
+          govdePath = 'M 19 56 L 22 31 C 24 24 32 19 42 19 L 108 19 C 118 19 125 23 133 34 L 154 37 C 161 39 164 44 164 51 L 164 58 C 164 62 161 63 156 63 L 24 63 C 20 63 18 60 19 56 Z';
+          camPath = 'M 33 34 L 38 23 L 106 23 C 113 23 118 26 124 34 Z';
+          onTeker = { cx: 134, cy: 63, r: 14.5 };
+          arkaTeker = { cx: 47, cy: 63, r: 14.5 };
+        } else if (arac.kasa === 'coupe') {
+          govdePath = 'M 18 59 L 22 45 C 25 39 36 37 48 35 L 72 23 C 82 19 109 19 121 25 L 141 37 C 154 39 164 43 166 50 L 166 59 C 166 63 162 64 157 64 L 24 64 C 19 64 17 62 18 59 Z';
+          camPath = 'M 56 36 L 75 26 C 84 23 105 23 115 27 L 130 36 Z';
+          farX = 158;
+        } else if (arac.kasa === 'panelvan') {
+          govdePath = 'M 20 57 L 21 24 C 21 18 26 16 33 16 L 109 16 C 118 16 124 20 132 34 L 154 37 C 161 39 164 45 164 53 L 164 58 C 164 62 161 64 156 64 L 25 64 C 21 64 20 61 20 57 Z';
+          camPath = 'M 88 35 L 88 21 L 108 21 C 114 21 119 25 124 35 Z';
+          stopX = 20;
+        } else {
+          // hatchback
+          govdePath = 'M 22 57 L 26 36 C 28 28 36 21 48 20 L 102 20 C 112 20 120 24 130 36 L 152 38 C 160 40 164 45 164 52 L 164 58 C 164 62 161 64 156 64 L 27 64 C 23 64 21 61 22 57 Z';
+          camPath = 'M 40 36 L 47 24 L 101 24 C 109 24 115 27 121 36 Z';
+          stopX = 23;
+        }
+
+        const parlama = parlak
+          ? '<g opacity="0.95"><path d="M148 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fbbf24"/><path d="M36 10l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#38bdf8"/></g>'
+          : '';
+
+        return `
+          <svg viewBox="0 0 180 84" aria-hidden="true">
+            <defs>
+              <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${r.ust}"/>
+                <stop offset="56%" stop-color="${r.orta}"/>
+                <stop offset="100%" stop-color="${r.alt}"/>
+              </linearGradient>
+              <linearGradient id="${gid}-cam" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#334155"/>
+                <stop offset="50%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="92" cy="76" rx="70" ry="5.5" fill="rgba(15, 23, 42, 0.14)"/>
+            <path d="${govdePath}" fill="url(#${gid})" stroke="rgba(15,23,42,0.22)" stroke-width="1.3"/>
+            <path d="${camPath}" fill="url(#${gid}-cam)"/>
+            <path d="${camPath}" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+            <line x1="87" y1="22" x2="87" y2="36" stroke="rgba(15,23,42,0.55)" stroke-width="2"/>
+            <path d="M 38 45 L 144 45" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="92" y="40" width="9" height="2.4" rx="1.2" fill="rgba(15,23,42,0.38)"/>
+            <rect x="${farX}" y="44" width="8" height="5" rx="2" fill="#fef08a" stroke="rgba(15,23,42,0.2)" stroke-width="0.7"/>
+            <rect x="${stopX}" y="43" width="6" height="6" rx="1.6" fill="#ef4444" stroke="rgba(15,23,42,0.2)" stroke-width="0.7"/>
+            <circle cx="${arkaTeker.cx}" cy="${arkaTeker.cy}" r="${arkaTeker.r}" fill="#1e293b"/>
+            <circle cx="${arkaTeker.cx}" cy="${arkaTeker.cy}" r="${arkaTeker.r - 4.5}" fill="#cbd5e1"/>
+            <circle cx="${arkaTeker.cx}" cy="${arkaTeker.cy}" r="3" fill="#475569"/>
+            <circle cx="${onTeker.cx}" cy="${onTeker.cy}" r="${onTeker.r}" fill="#1e293b"/>
+            <circle cx="${onTeker.cx}" cy="${onTeker.cy}" r="${onTeker.r - 4.5}" fill="#cbd5e1"/>
+            <circle cx="${onTeker.cx}" cy="${onTeker.cy}" r="3" fill="#475569"/>
+            ${parlama}
+          </svg>
+        `;
+      }
+
+      function sesCal(tur) {
+        if (!sesAcik) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const simdi = audioCtx.currentTime;
+
+          const nota = (frekans, baslangic, sure, tip, ses) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = tip || 'sine';
+            osc.frequency.setValueAtTime(frekans, simdi + baslangic);
+            gain.gain.setValueAtTime(0.0001, simdi + baslangic);
+            gain.gain.exponentialRampToValueAtTime(ses || 0.06, simdi + baslangic + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, simdi + baslangic + sure);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(simdi + baslangic);
+            osc.stop(simdi + baslangic + sure + 0.02);
+          };
+
+          if (tur === 'al') {
+            nota(523.25, 0, 0.11, 'triangle', 0.07);
+            nota(659.25, 0.07, 0.14, 'triangle', 0.07);
+          } else if (tur === 'tamir') {
+            nota(440, 0, 0.08, 'sine', 0.06);
+            nota(587.33, 0.07, 0.09, 'sine', 0.06);
+            nota(783.99, 0.14, 0.14, 'sine', 0.07);
+          } else if (tur === 'sat') {
+            nota(587.33, 0, 0.09, 'triangle', 0.07);
+            nota(880, 0.07, 0.18, 'triangle', 0.08);
+          } else if (tur === 'gun') {
+            nota(392, 0, 0.12, 'sine', 0.05);
+            nota(523.25, 0.09, 0.16, 'sine', 0.06);
+          } else if (tur === 'hata') {
+            nota(210, 0, 0.12, 'sawtooth', 0.04);
+            nota(170, 0.09, 0.14, 'sawtooth', 0.04);
+          }
+        } catch (e) {
+          // Ses bağlamı desteklenmiyorsa sessizce devam et
+        }
+      }
+
+      function paraEfektiGoster(fark) {
+        if (!fark) return;
+        const kutu = document.getElementById('para-kutusu');
+        if (!kutu) return;
+        const el = document.createElement('span');
+        el.className = 'float-delta ' + (fark > 0 ? 'pos' : 'neg');
+        el.textContent = (fark > 0 ? '+' : '') + formatPara(fark) + ' ₺';
+        kutu.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 1100);
+      }
+
+      function mesajGoster(metin, tip) {
+        const kutu = document.getElementById('mesaj-kutusu');
+        const span = document.getElementById('mesaj-metin');
+        span.textContent = metin;
+        kutu.className = 'message-strip tip-' + (tip || 'bilgi');
+        void kutu.offsetWidth;
+        kutu.classList.add('pulse');
+      }
+
+      function pazarOlustur() {
+        const adet = rastgeleTamSayi(4, 6);
+        const havuz = ARAC_KATALOGU.slice();
+        const yeniPazar = [];
+
+        for (let i = 0; i < adet; i++) {
+          const idx = rastgeleTamSayi(0, havuz.length - 1);
+          const sablon = havuz.splice(idx, 1)[0];
+          const yil = rastgeleTamSayi(sablon.yilMin, sablon.yilMax);
+          const fiyat = 2000 + rastgeleTamSayi(0, 140) * 50; // 2000..9000 tam sayı
+          const renk = RENK_PALETI[rastgeleTamSayi(0, RENK_PALETI.length - 1)];
+          const km = rastgeleTamSayi(48, 215) * 1000;
+
+          yeniPazar.push({
+            id: yeniIdUret(),
+            ad: yil + ' ' + sablon.model,
+            fiyat: fiyat,
+            kasa: sablon.kasa,
+            yakit: sablon.yakit,
+            renk: renk,
+            km: km
+          });
+        }
+        return yeniPazar;
+      }
+
+      // --- OYUN İŞLEMLERİ ---
+      function aracAl(id) {
+        const idx = durum.pazar.findIndex((a) => a.id === id);
+        if (idx === -1) return;
+        const arac = durum.pazar[idx];
+
+        if (durum.para < arac.fiyat) {
+          const eksik = arac.fiyat - durum.para;
+          mesajGoster('Yetersiz bakiye! ' + arac.ad + ' için ' + formatPara(eksik) + ' ₺ daha gerekli.', 'hata');
+          sesCal('hata');
+          return;
+        }
+
+        durum.para -= arac.fiyat;
+        durum.pazar.splice(idx, 1);
+        const baslangicDurum = rastgeleTamSayi(30, 70);
+
+        durum.garaj.push({
+          id: arac.id,
+          ad: arac.ad,
+          deger: arac.fiyat,
+          durum: baslangicDurum,
+          alisFiyati: arac.fiyat,
+          sonDegisim: 0,
+          kasa: arac.kasa,
+          yakit: arac.yakit,
+          renk: arac.renk,
+          km: arac.km
+        });
+
+        sonTamirId = null;
+        yeniGunAnimasyon = false;
+        ekraniGuncelle();
+        paraEfektiGoster(-arac.fiyat);
+        mesajGoster(
+          arac.ad + ' ' + formatPara(arac.fiyat) + ' ₺ karşılığında garaja eklendi (Durum: %' + baslangicDurum + ').',
+          'basari'
+        );
+        sesCal('al');
+      }
+
+      function aracTamirEt(id) {
+        const arac = durum.garaj.find((a) => a.id === id);
+        if (!arac) return;
+
+        if (arac.durum >= 100) {
+          mesajGoster(arac.ad + ' zaten %100 durumda, daha fazla tamire gerek yok.', 'bilgi');
+          sesCal('hata');
+          return;
+        }
+
+        if (durum.para < 500) {
+          mesajGoster('Tamir için yeterli para yok! En az 500 ₺ gerekli.', 'hata');
+          sesCal('hata');
+          return;
+        }
+
+        durum.para -= 500;
+        arac.durum = Math.min(100, arac.durum + 20);
+        arac.deger += 800;
+        sonTamirId = arac.id;
+        yeniGunAnimasyon = false;
+
+        ekraniGuncelle();
+        paraEfektiGoster(-500);
+        mesajGoster(
+          arac.ad + ' tamir edildi! Durum %' + arac.durum + ', yeni piyasa değeri ' + formatPara(arac.deger) + ' ₺.',
+          'bilgi'
+        );
+        sesCal('tamir');
+      }
+
+      function aracSat(id) {
+        const idx = durum.garaj.findIndex((a) => a.id === id);
+        if (idx === -1) return;
+        const arac = durum.garaj[idx];
+
+        durum.para += arac.deger;
+        durum.garaj.splice(idx, 1);
+        sonTamirId = null;
+        yeniGunAnimasyon = false;
+
+        ekraniGuncelle();
+        paraEfektiGoster(arac.deger);
+        mesajGoster(arac.ad + ' ' + formatPara(arac.deger) + ' ₺ bedelle satıldı! Kasa: ' + formatPara(durum.para) + ' ₺.', 'basari');
+        sesCal('sat');
+      }
+
+      function gunGec() {
+        durum.gun += 1;
+        durum.pazar = pazarOlustur();
+
+        let toplamDegisim = 0;
+        for (let i = 0; i < durum.garaj.length; i++) {
+          const arac = durum.garaj[i];
+          const maxDegisim = Math.floor(arac.deger * 0.05);
+          const degisim = rastgeleTamSayi(-maxDegisim, maxDegisim);
+          arac.deger = arac.deger + degisim;
+          arac.sonDegisim = degisim;
+          toplamDegisim += degisim;
+        }
+
+        sonTamirId = null;
+        yeniGunAnimasyon = true;
+        ekraniGuncelle();
+
+        let ekMesaj = '';
+        if (durum.garaj.length > 0) {
+          if (toplamDegisim > 0) {
+            ekMesaj = ' Garajdaki araçların toplam değeri +' + formatPara(toplamDegisim) + ' ₺ yükseldi.';
+          } else if (toplamDegisim < 0) {
+            ekMesaj = ' Garajdaki araçların toplam değeri ' + formatPara(toplamDegisim) + ' ₺ değişti.';
+          } else {
+            ekMesaj = ' Garajdaki araçların toplam değeri sabit kaldı.';
+          }
+        }
+        mesajGoster('Gün ' + durum.gun + ' başladı! Pazara ' + durum.pazar.length + ' yeni araç geldi.' + ekMesaj, 'gun');
+        sesCal('gun');
+      }
+
+      // --- ARAYÜZ ÇİZİMİ ---
+      function ekraniGuncelle() {
+        // Üst bilgi çubuğu
+        document.getElementById('para-deger').textContent = formatPara(durum.para);
+        document.getElementById('gun-deger').textContent = String(durum.gun);
+
+        const toplamGarajDeger = durum.garaj.reduce((t, a) => t + a.deger, 0);
+        document.getElementById('garaj-ozet').innerHTML =
+          '<span>' + formatPara(toplamGarajDeger) + '</span><span class="currency-sign">₺</span>';
+
+        document.getElementById('pazar-sayac').textContent = durum.pazar.length + ' Araç';
+        document.getElementById('garaj-sayac').textContent = durum.garaj.length + ' Araç';
+
+        // Pazar listesi
+        const pazarEl = document.getElementById('pazar-listesi');
+        if (durum.pazar.length === 0) {
+          pazarEl.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <div class="empty-icon-wrap" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M8 12l2.5 2.5L16 9"/>
+                </svg>
+              </div>
+              <h3>Bugünkü tüm araçlar alındı!</h3>
+              <p>Yeni ilanların gelmesi için sağ üstteki <strong>Sonraki Gün</strong> düğmesine tıklayın.</p>
+            </div>
+          `;
+        } else {
+          pazarEl.innerHTML = durum.pazar
+            .map((arac, idx) => {
+              const alinabilir = durum.para >= arac.fiyat;
+              const animClass = yeniGunAnimasyon ? ' card-enter' : '';
+              const animDelay = yeniGunAnimasyon ? ' style="animation-delay:' + idx * 30 + 'ms"' : '';
+              return `
+                <article class="market-card${animClass}"${animDelay}>
+                  <div class="car-top">
+                    <div class="car-visual">${kasaSvgOlustur(arac, false)}</div>
+                    <div class="car-info">
+                      <div class="car-tags">
+                        <span class="mini-tag">${KASA_ETIKET[arac.kasa]}</span>
+                        <span class="mini-tag">${arac.yakit}</span>
+                      </div>
+                      <h3 class="car-name" title="${arac.ad}">${arac.ad}</h3>
+                      <p class="car-sub">${formatPara(arac.km)} km • ${arac.renk.ad}</p>
+                    </div>
+                  </div>
+                  <div class="market-footer">
+                    <div class="price-block">
+                      <span class="price-label">Satış Fiyatı</span>
+                      <span class="price-amount${alinabilir ? '' : ' unaffordable'}">${formatPara(arac.fiyat)} ₺</span>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn btn-buy${alinabilir ? '' : ' is-muted'}"
+                      data-testid="al-${arac.id}"
+                      data-action="al"
+                      data-id="${arac.id}"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"/>
+                      </svg>
+                      <span>Satın Al</span>
+                    </button>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+        }
+
+        // Garaj listesi
+        const garajEl = document.getElementById('garaj-alani');
+        if (durum.garaj.length === 0) {
+          garajEl.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon-wrap" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10l9-6 9 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"/>
+                  <path d="M7 21v-7h10v7"/>
+                  <path d="M9 17h6"/>
+                </svg>
+              </div>
+              <h3>Garajınız şu an boş</h3>
+              <p>Sol taraftaki pazardan bütçenize uygun bir araç satın alarak ticarete başlayın.</p>
+              <div class="tip-box">İpucu: Her tamir 500 ₺ tutar ama aracın değerini 800 ₺ artırır — yani her tamirde net 300 ₺ kâr potansiyeli vardır!</div>
+            </div>
+          `;
+        } else {
+          garajEl.innerHTML =
+            '<div class="garage-list">' +
+            durum.garaj
+              .map((arac) => {
+                const durumSeviye = arac.durum >= 80 ? 'high' : arac.durum >= 50 ? 'mid' : 'low';
+                const tamirTamam = arac.durum >= 100;
+                const paraYeterli = durum.para >= 500;
+                const tamirSinif = tamirTamam ? ' is-maxed' : paraYeterli ? '' : ' is-muted';
+                const tamirMetin = tamirTamam ? 'Durum %100' : 'Tamir Et (500 ₺)';
+                const flashClass = sonTamirId === arac.id ? ' repaired-flash' : '';
+
+                let degisimRozeti = '';
+                if (arac.sonDegisim > 0) {
+                  degisimRozeti = '<span class="delta-badge up">+' + formatPara(arac.sonDegisim) + ' ₺ ▲</span>';
+                } else if (arac.sonDegisim < 0) {
+                  degisimRozeti = '<span class="delta-badge down">' + formatPara(arac.sonDegisim) + ' ₺ ▼</span>';
+                }
+
+                const farkAlis = arac.deger - arac.alisFiyati;
+                const farkSinif = farkAlis > 0 ? 'pos' : farkAlis < 0 ? 'neg' : '';
+                const farkMetin =
+                  farkAlis === 0
+                    ? 'Alış fiyatında'
+                    : (farkAlis > 0 ? '+' : '') + formatPara(farkAlis) + ' ₺ alışa göre';
+
+                return `
+                  <article class="garage-card${flashClass}">
+                    <div class="garage-top">
+                      <div class="car-visual">${kasaSvgOlustur(arac, tamirTamam)}</div>
+                      <div class="garage-metrics">
+                        <div class="garage-title-row">
+                          <h3 class="car-name" title="${arac.ad}">${arac.ad}</h3>
+                          <span class="mini-tag">${KASA_ETIKET[arac.kasa]}</span>
+                        </div>
+                        <div class="value-row">
+                          <span class="value-pill">Değer: ${formatPara(arac.deger)} ₺</span>
+                          ${degisimRozeti}
+                        </div>
+                        <div class="profit-tag ${farkSinif}">${farkMetin}</div>
+                      </div>
+                    </div>
+
+                    <div class="condition-wrap">
+                      <div class="condition-head">
+                        <span>Araç Durumu</span>
+                        <span class="condition-pct ${durumSeviye}">%${arac.durum}</span>
+                      </div>
+                      <div class="condition-track">
+                        <div class="condition-fill ${durumSeviye}" style="width: ${arac.durum}%"></div>
+                      </div>
+                    </div>
+
+                    <div class="garage-actions">
+                      <button
+                        type="button"
+                        class="btn btn-repair${tamirSinif}"
+                        data-testid="tamir-${arac.id}"
+                        data-action="tamir"
+                        data-id="${arac.id}"
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                        <span>${tamirMetin}</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-sell"
+                        data-testid="sat-${arac.id}"
+                        data-action="sat"
+                        data-id="${arac.id}"
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 1v22"/>
+                          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        <span>Sat (${formatPara(arac.deger)} ₺)</span>
+                      </button>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('') +
+            '</div>';
+        }
+      }
+
+      // --- OLAY DİNLEYİCİLERİ ---
+      document.getElementById('pazar-listesi').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="al"]');
+        if (!btn) return;
+        aracAl(btn.getAttribute('data-id'));
+      });
+
+      document.getElementById('garaj-alani').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const islem = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        if (islem === 'tamir') {
+          aracTamirEt(id);
+        } else if (islem === 'sat') {
+          aracSat(id);
+        }
+      });
+
+      document.getElementById('gun-gec-btn').addEventListener('click', () => {
+        gunGec();
+      });
+
+      document.getElementById('ses-btn').addEventListener('click', () => {
+        sesAcik = !sesAcik;
+        document.getElementById('ses-ikon-acik').style.display = sesAcik ? '' : 'none';
+        document.getElementById('ses-ikon-kapali').style.display = sesAcik ? 'none' : '';
+      });
+
+      // --- TEST KANCASI ---
+      window.oyunDurumu = function () {
+        return {
+          para: durum.para,
+          gun: durum.gun,
+          pazar: durum.pazar.map((a) => ({
+            id: a.id,
+            ad: a.ad,
+            fiyat: a.fiyat
+          })),
+          garaj: durum.garaj.map((a) => ({
+            id: a.id,
+            ad: a.ad,
+            deger: a.deger,
+            durum: a.durum
+          }))
+        };
+      };
+
+      // --- BAŞLANGIÇ ---
+      durum.pazar = pazarOlustur();
+      ekraniGuncelle();
+    })();
+  </script>
+</body>
+</html>

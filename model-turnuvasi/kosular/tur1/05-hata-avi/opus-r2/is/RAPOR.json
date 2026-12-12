@@ -1,0 +1,7 @@
+[
+  {"satir": 18, "hata": "tr_lower called s.lower() before the replacements, so 'İ' became 'i̇' (i + combining dot) and 'I' became 'i' instead of 'ı'; the replacements never matched.", "duzeltme": "Do the İ->i and I->ı replacements first, then call .lower()."},
+  {"satir": 45, "hata": "The special case that drops 'bir' was applied to 10**6 instead of 10**3, so 1000 came out as 'bir bin' and 1000000 as 'bin'.", "duzeltme": "Changed the condition to deger == 10**3."},
+  {"satir": 61, "hata": "The suffix set _EK had 'ta' but not 'te', so words like 'beşte' or 'yetmişte' were not reduced to their number root, even though the comment says they should be.", "duzeltme": "Added 'te' to _EK."},
+  {"satir": 93, "hata": "The lone-'bir' check left out 'buçuk', so 'bir buçuk' was skipped instead of being read as 1.5, which goes against the comment and the docstring.", "duzeltme": "Added 'buçuk' to the tuple of words that may follow 'bir'."},
+  {"satir": 120, "hata": "The ones-digit check used mevcut % 100, so a ones word after a tens word broke the number ('yirmi beş' was read as 20 and 5).", "duzeltme": "Changed the check to mevcut % 10 != 0."}
+]

@@ -1,0 +1,1 @@
+Sekiz kusuru zaman aralıklarıyla birlikte [bulgular.json](<C:/Users/kullanici/Documents/Agy/arena/kosular/tur4/09-izleme/codex62-r1/is/bulgular.json>) dosyasına yazdım. Sahneyi kare kare tarayıp referans renderla karşılaştırdım. Doğrudan ses oynatma kullanılamadığı için anlatım dökümünü ve iki ses dalgasını karşılaştırarak 31–34. saniyelerdeki bir saniyelik gecikmeyi doğruladım.

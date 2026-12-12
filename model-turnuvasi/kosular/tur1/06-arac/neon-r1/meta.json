@@ -1,0 +1,17 @@
+{
+  "tur": "0",
+  "alan": "06-arac",
+  "yarismaci": "neon",
+  "model": "gemini-4-neon-high",
+  "tekrar": 1,
+  "sure_siniri": 900,
+  "basla": "2026-12-07T18:02:36",
+  "kota_once": "2026-12-07 18:02:37 | arena neon once | Gemini Models | 5s 92% | hafta 96% | 5s sıfır 2026-12-07T18:40:23Z | hafta sıfır 2026-12-13T07:23:48Z\n2026-12-07 18:02:37 | arena neon once | Claude and GPT models | 5s 100% | hafta 100% | 5s sıfır - | hafta sıfır -",
+  "sure_sn": 538.3,
+  "cikis": 0,
+  "kota_sonra": "2026-12-07 18:11:39 | arena neon sonra | Gemini Models | 5s 89% | hafta 94% | 5s sıfır 2026-12-07T18:40:23Z | hafta sıfır 2026-12-13T07:23:48Z\n2026-12-07 18:11:39 | arena neon sonra | Claude and GPT models | 5s 100% | hafta 100% | 5s sıfır - | hafta sıfır -",
+  "ihlal_izleri": [],
+  "bekci_ret": [
+    "2026-12-07 18:03:02 | deny | run_command | Get-ChildItem -Recurse | only `python <file>` or `node <file>` is allowed"
+  ]
+}

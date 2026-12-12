@@ -1,0 +1,20 @@
+{
+  "gecis": 0.3,
+  "sahneler": [
+    {
+      "baslik": "Ürün çıktı",
+      "sure": 29.02,
+      "kelimeler": "kelimeler-s2.json"
+    },
+    {
+      "baslik": "İlk sürüm",
+      "sure": 29.52,
+      "kelimeler": "kelimeler-s3a.json"
+    },
+    {
+      "baslik": "Sen de değişiyorsun",
+      "sure": 14.28,
+      "kelimeler": "kelimeler-s3b.json"
+    }
+  ]
+}

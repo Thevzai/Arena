@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viraj · İkinci El Galerisi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23193426'/%3E%3Cpath d='M7 22a9 9 0 1 1 18 0M16 22l4-6M12 25h8' fill='none' stroke='%23f4ca68' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --zemin: #f4f1e8;
+      --kart: #fffdf7;
+      --yazi: #202e25;
+      --soluk: #4f5d52;
+      --yesil: #244735;
+      --yesil-koyu: #193426;
+      --cizgi: #d9d9cb;
+      --sari: #f4ca68;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--zemin);
+      color: var(--yazi);
+      font: 15px/1.4 "Segoe UI", system-ui, sans-serif;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible {
+      outline: 2px solid #915119;
+      outline-offset: 3px;
+    }
+    h1, h2, h3, p { margin: 0; }
+    .cerceve { width: min(1184px, calc(100% - 48px)); margin-inline: auto; }
+    .ust {
+      background: #fcfaf3;
+      border-bottom: 1px solid var(--cizgi);
+    }
+    .ust-icerik {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 8px;
+    }
+    .marka, .kumanda { display: flex; align-items: center; }
+    .marka { gap: 11px; }
+    .marka-isaret {
+      display: grid;
+      width: 41px;
+      height: 41px;
+      place-items: center;
+      flex: none;
+      border-radius: 10px;
+      background: var(--yesil-koyu);
+      color: var(--sari);
+    }
+    .marka-adi {
+      font-weight: 850;
+      font-size: 23px;
+      line-height: 1;
+      letter-spacing: .075em;
+    }
+    .kumanda { gap: 22px; }
+    .sayac {
+      display: grid;
+      gap: 2px;
+      min-width: 102px;
+      padding-left: 15px;
+      border-left: 1px solid var(--cizgi);
+    }
+    .sayac:last-of-type { min-width: 68px; }
+    .sayac-etiket {
+      color: var(--soluk);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+    .sayac strong {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.05;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .dugme {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 32px;
+      padding: 5px 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 730;
+      white-space: nowrap;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+    .dugme:active { transform: translateY(1px); }
+    .gun-dugme {
+      min-height: 41px;
+      padding-inline: 15px;
+      background: var(--sari);
+      border-color: #dfb653;
+      color: #292713;
+      font-size: 13px;
+    }
+    .gun-dugme:hover { background: #f8d783; }
+    .birincil { background: var(--yesil); color: #fffdf7; }
+    .birincil:hover { background: #356448; }
+    .ikincil { background: #f4f3e9; border-color: #c8cdbf; color: var(--yesil-koyu); }
+    .ikincil:hover { background: #e5eddf; }
+    .kisitli { background: transparent; border-color: #c8cdbf; color: var(--yesil-koyu); }
+    .kisitli:hover { background: #f1eee1; }
+
+    main { padding-block: 16px 12px; }
+    .vitrin {
+      position: relative;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      min-height: 180px;
+      padding: 24px 34px;
+      border-radius: 16px;
+      background: #193428;
+      color: #fff9e8;
+    }
+    .vitrin-yazi { position: relative; z-index: 1; }
+    .vitrin-etiket {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f2cb74;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .17em;
+    }
+    .vitrin-etiket::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      margin: 5px 0 8px;
+      font-size: clamp(35px, 4.1vw, 54px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    .vitrin-yazi p { max-width: 410px; color: #e0e8da; }
+    .vitrin-cizim {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 62%;
+      height: 100%;
+    }
+    .bildirim {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 39px;
+      margin-block: 12px 13px;
+      padding: 6px 12px;
+      border: 1px solid #d3dbca;
+      border-radius: 9px;
+      background: #e8eee1;
+      color: #294735;
+      font-size: 13px;
+      font-weight: 570;
+    }
+    .bildirim svg { flex: none; }
+    .bildirim[data-tip="uyari"] {
+      background: #fbebd5;
+      border-color: #e5c59d;
+      color: #733a20;
+    }
+    .bildirim[data-tip="basari"] {
+      background: #e2efde;
+      border-color: #bfdbb8;
+      color: #1c5130;
+    }
+
+    .tezgah {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(290px, 310px);
+      gap: 18px;
+      align-items: start;
+    }
+    .bolum-baslik {
+      min-height: 32px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    h2 { font-size: 24px; font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
+    .adet {
+      flex: none;
+      padding: 3px 8px;
+      border: 1px solid #d7d8ca;
+      border-radius: 20px;
+      background: #ebece1;
+      color: #435448;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pazar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .arac-karti {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--cizgi);
+      border-radius: 12px;
+      background: var(--kart);
+      box-shadow: 0 2px 4px #25352209;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .arac-karti:hover {
+      border-color: #9da999;
+      box-shadow: 0 3px 8px #25352214;
+    }
+    .arac-resmi {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 72px;
+      overflow: hidden;
+      border-bottom: 1px solid #273b2424;
+      background:
+        radial-gradient(ellipse at 54% 0%, #ffffff9e, transparent 70%),
+        repeating-linear-gradient(125deg, transparent 0 23px, #172e200b 23px 24px),
+        var(--zemin-rengi);
+    }
+    .arac-resmi svg { display: block; width: min(100%, 200px); height: 71px; }
+    .model-0 { --zemin-rengi: #e7d9b7; --kaporta: #e7b45d; --yansima: #fae1a1; }
+    .model-1 { --zemin-rengi: #e4ccc4; --kaporta: #b65745; --yansima: #f3b39d; }
+    .model-2 { --zemin-rengi: #d0dcd3; --kaporta: #62836a; --yansima: #c3d8ad; }
+    .model-3 { --zemin-rengi: #dfd5e5; --kaporta: #84719c; --yansima: #d7c4e5; }
+    .model-4 { --zemin-rengi: #d3dde4; --kaporta: #648a9d; --yansima: #c1e1e8; }
+    .model-5 { --zemin-rengi: #e2d6c2; --kaporta: #b88961; --yansima: #f3d5aa; }
+    .arac-bilgi { padding: 7px 10px 9px; }
+    .arac-bilgi h3, .garaj-karti h3 {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+    .arac-turu {
+      display: block;
+      margin-top: 1px;
+      color: var(--soluk);
+      font-size: 11px;
+    }
+    .arac-alim, .garaj-satir, .garaj-islemler {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .arac-alim { margin-top: 5px; }
+    .fiyat {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.025em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .garaj {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      min-height: 334px;
+      max-height: 334px;
+      padding: 8px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      border: 1px solid #d7dbcf;
+      border-radius: 12px;
+      background: #e9ebdf;
+      scrollbar-color: #9eae9b #e9ebdf;
+    }
+    .bos {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      min-height: 316px;
+      padding: 16px;
+      border: 1px dashed #b8c1af;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .bos svg { margin-bottom: 13px; color: #52725b; }
+    .bos strong { margin-bottom: 4px; font-size: 16px; }
+    .bos p { max-width: 190px; color: var(--soluk); font-size: 12px; }
+    .pazar-grid .bos { grid-column: 1 / -1; background: #ebece1; }
+    .garaj-karti {
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid #d5dbce;
+      border-radius: 8px;
+      background: var(--kart);
+    }
+    .garaj-karti .fiyat { font-size: 16px; }
+    .garaj-arac-adi { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .renk-noktasi {
+      width: 10px;
+      height: 10px;
+      flex: none;
+      border: 1px solid #263e3152;
+      border-radius: 50%;
+      background: var(--kaporta);
+    }
+    .garaj-durum {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      color: #46594c;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .garaj-durum progress {
+      appearance: none;
+      height: 5px;
+      flex: 1;
+      min-width: 20px;
+      border: 0;
+      overflow: hidden;
+      border-radius: 9px;
+      background: #e7e9df;
+      color: #557c53;
+    }
+    progress::-webkit-progress-bar { background: #e7e9df; border-radius: 9px; }
+    progress::-webkit-progress-value { background: #557c53; border-radius: 9px; }
+    progress::-moz-progress-bar { background: #557c53; border-radius: 9px; }
+    .garaj-islemler { margin-top: 9px; }
+    .garaj-islemler .ikincil { flex: 1; }
+    .garaj-islemler .birincil { min-width: 60px; }
+
+    @media (max-width: 960px) {
+      .tezgah { grid-template-columns: minmax(0, 1fr) minmax(248px, 31%); gap: 12px; }
+      .pazar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vitrin-cizim { opacity: .7; }
+    }
+    @media (max-width: 690px) {
+      .cerceve { width: calc(100% - 28px); }
+      .tezgah { grid-template-columns: 1fr; }
+      .garaj { min-height: 170px; max-height: none; }
+      .bos { min-height: 152px; }
+      .vitrin { padding-inline: 20px; }
+      .vitrin-cizim { opacity: .29; width: 92%; }
+      .kumanda { gap: 9px; }
+      .sayac, .sayac:last-of-type { min-width: auto; padding-left: 8px; }
+      .sayac strong { font-size: 17px; }
+      .gun-dugme { padding-inline: 8px; }
+    }
+    @media (max-width: 440px) {
+      .marka-adi { font-size: 0; }
+      .marka { gap: 0; }
+      .marka-isaret { width: 33px; height: 33px; }
+      .ust-icerik { gap: 6px; }
+      .gun-dugme svg { display: none; }
+      .arac-bilgi { padding-inline: 7px; }
+      .arac-alim .dugme { padding-inline: 6px; }
+      .arac-alim .dugme svg { display: none; }
+      .fiyat { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ust">
+    <div class="cerceve ust-icerik">
+      <div class="marka">
+        <span class="marka-isaret" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M4 20a10 10 0 1 1 20 0M7 16l2 1m5-6v2m7 3-2 1m-5 3 4-5M8 23h12"
+              stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+            <circle cx="14" cy="20" r="1.65" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="marka-adi">VİRAJ</span>
+      </div>
+      <div class="kumanda">
+        <div class="sayac">
+          <span class="sayac-etiket">KASA</span>
+          <strong data-testid="para"></strong>
+        </div>
+        <div class="sayac">
+          <span class="sayac-etiket">GÜN</span>
+          <strong data-testid="gun"></strong>
+        </div>
+        <button class="dugme gun-dugme" data-testid="gun-gec" type="button">
+          Sonraki gün
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cerceve">
+    <section class="vitrin" aria-labelledby="oyun-baslik">
+      <div class="vitrin-yazi">
+        <div class="vitrin-etiket">İKİNCİ EL GALERİSİ</div>
+        <h1 id="oyun-baslik">Al, tamir et, sat.</h1>
+        <p>Her tamir 500 ₺ tutar ve aracın değerini 800 ₺ artırır.</p>
+      </div>
+      <svg class="vitrin-cizim" viewBox="0 0 730 180" preserveAspectRatio="xMidYMid slice"
+        fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="vitrin-zemin">
+            <stop stop-color="#193428"/>
+            <stop offset="1" stop-color="#365742"/>
+          </linearGradient>
+          <linearGradient id="vitrin-kaporta" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#ffe199"/>
+            <stop offset=".48" stop-color="#deaa51"/>
+            <stop offset="1" stop-color="#956331"/>
+          </linearGradient>
+          <linearGradient id="vitrin-cam" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#659180"/>
+            <stop offset="1" stop-color="#263f35"/>
+          </linearGradient>
+          <radialGradient id="vitrin-isik">
+            <stop stop-color="#acb483" stop-opacity=".46"/>
+            <stop offset="1" stop-color="#acb483" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path fill="url(#vitrin-zemin)" d="M0 0h730v180H0z"/>
+        <ellipse cx="495" cy="77" rx="255" ry="102" fill="url(#vitrin-isik)"/>
+        <g stroke="#c0ca9e" opacity=".22">
+          <path d="M70 118h660M63 136h667M43 157h687M18 179h712"/>
+          <path d="m154 180 141-74m-58 74 106-74m-22 74 69-74m14 74 34-74m52 74-5-74m90 74-42-74m126 74-78-74m146 64-98-64"/>
+        </g>
+        <g stroke="#e4bd67" opacity=".58">
+          <path d="M278 22h-13v13m398-13h13v13M265 146v13h13m398-13v13h-13"/>
+          <path d="M285 22h48m287 137h36" opacity=".5"/>
+        </g>
+        <g transform="translate(187 8)">
+          <ellipse cx="295" cy="133" rx="187" ry="12" fill="#13271e" opacity=".7"/>
+          <path d="m123 93 14-13 54-10 44-32q12-9 31-10h73q16 0 31 7l55 32 34 12 12 15 1 22-13 11H132l-16-13z"
+            fill="#13271e" stroke="#142a20" stroke-width="2" stroke-linejoin="round"/>
+          <path d="m122 95 17-13 53-10 45-32q11-9 29-9h72q16 0 31 7l55 32 32 11 13 14-2 18-13 9H137l-17-11z"
+            fill="url(#vitrin-kaporta)" stroke="#f6d787" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="m210 70 32-24q10-8 25-8h68q17 0 30 7l43 24z" fill="url(#vitrin-cam)" stroke="#694e2d" stroke-width="2"/>
+          <path d="m284 39-7 31m68-31 14 30m-110-25-25 23" stroke="#f2d89b" stroke-width="2" opacity=".75"/>
+          <path d="m304 40-25 29m40-29-27 29m65-25-18 24" stroke="#dce7c5" stroke-width="3" opacity=".18"/>
+          <path d="m139 83 61-10 223-1 32 11M130 97h333" stroke="#fff4ba" opacity=".84"/>
+          <path d="M126 103h339l-3 7H127z" fill="#976233" opacity=".49"/>
+          <path d="M206 121h190m-120-49-3 44m84-44 9 43m-82-31h13m72 0h13"
+            stroke="#6d502f" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="m118 94 22-3v8h-22zm329-6 16 4 5 7h-18z" fill="#fff3bf"/>
+          <path d="m120 92 13-2v6h-14z" fill="#ad5443"/>
+          <path d="M132 114h37m42 7h176m46-6h33" stroke="#f4d68c" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="#17251f" stroke="#f5d386" stroke-width="1.2">
+            <circle cx="186" cy="120" r="19"/><circle cx="414" cy="120" r="19"/>
+          </g>
+          <g fill="#8e9581" stroke="#d2cdb0" stroke-width="1">
+            <circle cx="186" cy="120" r="11.5"/><circle cx="414" cy="120" r="11.5"/>
+          </g>
+          <path d="M186 110v20m-10-10h20m-17-7 14 14m-14 0 14-14m221-3v20m-10-10h20m-17-7 14 14m-14 0 14-14"
+            stroke="#e3dec3" stroke-width="1.45"/>
+          <circle cx="186" cy="120" r="3.5" fill="#344638"/><circle cx="414" cy="120" r="3.5" fill="#344638"/>
+          <path d="m374 71 5-6 10 2-2 5z" fill="#eec46f" stroke="#826638"/>
+        </g>
+      </svg>
+    </section>
+
+    <div class="bildirim" id="bildirim">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M8 7.6v3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="8" cy="5.3" r=".75" fill="currentColor"/>
+      </svg>
+      <span data-testid="mesaj" role="status" aria-live="polite" aria-atomic="true">Pazar açık. Başlamak için bir araç satın al.</span>
+    </div>
+
+    <div class="tezgah">
+      <section aria-labelledby="pazar-baslik">
+        <div class="bolum-baslik">
+          <h2 id="pazar-baslik">Araç pazarı</h2>
+          <span class="adet" id="pazar-adet"></span>
+        </div>
+        <div class="pazar-grid" id="pazar"></div>
+      </section>
+      <section aria-labelledby="garaj-baslik">
+        <div class="bolum-baslik">
+          <h2 id="garaj-baslik">Garajım</h2>
+          <span class="adet" id="garaj-adet"></span>
+        </div>
+        <div class="garaj" id="garaj"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const modeller = [
+      {
+        ad: "Çınar 1.6", tur: "Aile otomobili", ilkFiyat: 2850,
+        govde: "M18 55l7-11 24-5 26-20h52l30 20 30 4 12 10-2 12H23z",
+        cam: "M56 39l23-16h44l25 16z", detay: "M101 23v17m0 3v17m14-13h12",
+        far: "M179 45l11 2 5 6h-16z"
+      },
+      {
+        ad: "Poyraz GT", tur: "Spor otomobil", ilkFiyat: 6950,
+        govde: "M16 55l11-13 34-3 30-17 30-2 32 18 32 5 16 11-4 11H23z",
+        cam: "M70 38l23-12 28-2 24 14z", detay: "m114 25-5 14m-2 2-5 19m13-15h13",
+        far: "M179 45l11 3 7 6h-18z"
+      },
+      {
+        ad: "Kaya 4×4", tur: "Arazi aracı", ilkFiyat: 5750,
+        govde: "M18 53l6-19 9-3 11-14h93l20 19 30 5 10 12-1 12H24z",
+        cam: "M47 34l5-12h80l14 13z", detay: "M78 22v12m36-12v12m-2 5v21m11-16h11",
+        far: "M180 44h10l4 8h-14z"
+      },
+      {
+        ad: "Martı Mini", tur: "Şehir otomobili", ilkFiyat: 2200,
+        govde: "M23 54l9-18 12-14q11-8 22-8h50q15 3 27 18l13 7 28 6 9 10-4 10H28z",
+        cam: "M44 36l6-10q9-7 20-7h43q11 3 21 17z", detay: "m91 19-2 18m0 3-3 20m14-15h10",
+        far: "M175 46l10 3 5 6h-15z"
+      },
+      {
+        ad: "Mavi Yol", tur: "Hafif ticari", ilkFiyat: 4150,
+        govde: "M18 53l6-27 9-10h99q10 0 16 8l16 16 24 6 9 9-3 10H23z",
+        cam: "M38 35V21h91q7 0 13 6l8 10z", detay: "M78 21v14m36-14v15m-2 4v20m10-15h12",
+        far: "M180 46l9 3 5 6h-14z"
+      },
+      {
+        ad: "Güneş 1300", tur: "Klasik otomobil", ilkFiyat: 8350,
+        govde: "M17 55q6-15 28-17l17-13q12-9 29-9h12q20 0 34 15l9 8 33 5 19 11-5 10H23z",
+        cam: "M54 38l14-10q10-7 24-7h12q15 0 28 12l5 5z", detay: "M96 21v17m-3 4v18m9-14h13",
+        far: "M179 46l11 4 5 6h-16z"
+      }
+    ];
+
+    const bul = (secici) => document.querySelector(secici);
+    const dugmeBul = (testId) => bul(`[data-testid="${testId}"]`);
+    const alanlar = {
+      para: dugmeBul("para"),
+      gun: dugmeBul("gun"),
+      mesaj: dugmeBul("mesaj"),
+      bildirim: bul("#bildirim"),
+      pazar: bul("#pazar"),
+      garaj: bul("#garaj"),
+      pazarAdet: bul("#pazar-adet"),
+      garajAdet: bul("#garaj-adet"),
+      sonrakiGun: dugmeBul("gun-gec")
+    };
+    const sayiBicimi = new Intl.NumberFormat("tr-TR");
+    const lira = (tutar) => `${sayiBicimi.format(tutar)} ₺`;
+    const rastgeleTamSayi = (alt, ust) => alt + Math.floor(Math.random() * (ust - alt + 1));
+    const ok = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    let sonAracNo = 0;
+
+    function aracOlustur(model, fiyat) {
+      return { id: `arac-${++sonAracNo}`, ad: modeller[model].ad, fiyat, model };
+    }
+
+    const durum = {
+      para: 10000,
+      gun: 1,
+      pazar: modeller.map((model, sira) => aracOlustur(sira, model.ilkFiyat)),
+      garaj: []
+    };
+
+    window.oyunDurumu = () => ({
+      para: durum.para,
+      gun: durum.gun,
+      pazar: durum.pazar.map(({ id, ad, fiyat }) => ({ id, ad, fiyat })),
+      garaj: durum.garaj.map(({ id, ad, deger, durum }) => ({ id, ad, deger, durum }))
+    });
+
+    function pazarYenile() {
+      const secenekler = modeller.map((_, sira) => sira);
+      const aracSayisi = rastgeleTamSayi(4, 6);
+      return Array.from({ length: aracSayisi }, () => {
+        const [model] = secenekler.splice(rastgeleTamSayi(0, secenekler.length - 1), 1);
+        return aracOlustur(model, rastgeleTamSayi(2000, 9000));
+      });
+    }
+
+    function tekerlek(x) {
+      return `<g transform="translate(${x} 64)">
+        <circle r="11" fill="#26342b" stroke="#18251d" stroke-width="1.3"/>
+        <circle r="6.2" fill="#a0a996" stroke="#e1e2c7" stroke-width="1.05"/>
+        <path d="M-4 0h8M0-4v8m-3-7 6 6m0-6-6 6" stroke="#e0e0c8" stroke-width=".75"/>
+        <circle r="1.6" fill="#45594a"/>
+      </g>`;
+    }
+
+    function aracCiz(model) {
+      const { govde, cam, detay, far } = modeller[model];
+      return `<svg viewBox="0 0 218 82" fill="none" aria-hidden="true">
+        <path d="M8 75h202m-194 3h186" stroke="#32483b" stroke-opacity=".23"/>
+        <ellipse cx="108" cy="71" rx="93" ry="5.7" fill="#283e33" fill-opacity=".20"/>
+        <path d="${govde}" fill="var(--kaporta)" stroke="#263b2d" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M22 57h175l-2 6H24z" fill="#28382d" fill-opacity=".27"/>
+        <path d="${cam}" fill="#39574f" stroke="#233c32" stroke-width="1.25" stroke-linejoin="round"/>
+        <path d="m71 27-8 9m14-10-8 10m48-10-8 10" stroke="#dceadd" stroke-width="1.7" opacity=".36"/>
+        <path d="M31 45h141m-143 9h160" stroke="var(--yansima)" stroke-opacity=".85" stroke-width="1.25" stroke-linecap="round"/>
+        <path d="${detay}" stroke="#253e30" stroke-opacity=".75" stroke-width="1" stroke-linecap="round"/>
+        <path d="${far}" fill="#fff5cb" stroke="#3a4430" stroke-width=".65" stroke-linejoin="round"/>
+        <path d="m22 49 8-2v5h-9z" fill="#9b4c3b"/>
+        <path d="M19 62h24m130 0h25" stroke="#e3e1c9" stroke-width="1.6" stroke-linecap="round"/>
+        ${tekerlek(52)}${tekerlek(165)}
+      </svg>`;
+    }
+
+    function pazarKarti(arac) {
+      const stil = durum.para >= arac.fiyat ? "birincil" : "kisitli";
+      return `<article class="arac-karti">
+        <div class="arac-resmi model-${arac.model}">${aracCiz(arac.model)}</div>
+        <div class="arac-bilgi">
+          <h3>${arac.ad}</h3>
+          <span class="arac-turu">${modeller[arac.model].tur}</span>
+          <div class="arac-alim">
+            <strong class="fiyat">${lira(arac.fiyat)}</strong>
+            <button type="button" class="dugme ${stil}" data-testid="al-${arac.id}"
+              data-id="${arac.id}" aria-label="${arac.ad} satın al">Satın al ${ok}</button>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function garajKarti(arac) {
+      return `<article class="garaj-karti">
+        <div class="garaj-satir">
+          <div class="garaj-arac-adi">
+            <span class="renk-noktasi model-${arac.model}" aria-hidden="true"></span>
+            <h3>${arac.ad}</h3>
+          </div>
+          <strong class="fiyat">${lira(arac.deger)}</strong>
+        </div>
+        <div class="garaj-durum">
+          <span>Durum</span>
+          <progress max="100" value="${arac.durum}" aria-label="Araç durumu"></progress>
+          <span>%${arac.durum}</span>
+        </div>
+        <div class="garaj-islemler">
+          <button type="button" class="dugme ikincil" data-testid="tamir-${arac.id}"
+            data-islem="tamir" data-id="${arac.id}"
+            aria-label="${arac.ad} tamir et, 500 lira">Tamir et · 500 ₺</button>
+          <button type="button" class="dugme birincil" data-testid="sat-${arac.id}"
+            data-islem="sat" data-id="${arac.id}" aria-label="${arac.ad} sat">Sat</button>
+        </div>
+      </article>`;
+    }
+
+    const bosGaraj = `<div class="bos">
+      <svg width="94" height="65" viewBox="0 0 94 65" fill="none" aria-hidden="true">
+        <path d="M6 59h82m-70 4h58M15 25 47 7l32 18M21 23v34h52V23"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 31h38v26H28z" fill="#d5dece" stroke="currentColor" stroke-width="1.35"/>
+        <path d="M29 36h36m-36 5h36m-36 5h36m-36 5h36" stroke="currentColor" stroke-opacity=".54"/>
+        <path d="M43 23h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <strong>Garajın boş</strong>
+      <p>Satın aldığın araçlar burada görünür.</p>
+    </div>`;
+    const bosPazar = `<div class="bos">
+      <strong>Pazarda araç kalmadı</strong>
+      <p>Yeni araçlar için sonraki güne geç.</p>
+    </div>`;
+
+    function ekraniGuncelle() {
+      alanlar.para.textContent = lira(durum.para);
+      alanlar.gun.textContent = durum.gun;
+      alanlar.pazarAdet.textContent = `${durum.pazar.length} araç`;
+      alanlar.garajAdet.textContent = `${durum.garaj.length} araç`;
+      alanlar.pazar.innerHTML = durum.pazar.map(pazarKarti).join("") || bosPazar;
+      alanlar.garaj.innerHTML = durum.garaj.map(garajKarti).join("") || bosGaraj;
+    }
+
+    function bildir(metin, tip = "bilgi") {
+      alanlar.bildirim.dataset.tip = tip;
+      alanlar.mesaj.textContent = metin;
+    }
+
+    function aracAl(id) {
+      const sira = durum.pazar.findIndex((arac) => arac.id === id);
+      if (sira < 0) return false;
+
+      const { ad, fiyat, model } = durum.pazar[sira];
+      if (durum.para < fiyat) {
+        bildir(`Kasa yetersiz. ${ad} için ${lira(fiyat - durum.para)} daha gerekiyor.`, "uyari");
+        return false;
+      }
+
+      const aracDurumu = rastgeleTamSayi(30, 70);
+      durum.para -= fiyat;
+      durum.pazar.splice(sira, 1);
+      durum.garaj.push({ id, ad, deger: fiyat, durum: aracDurumu, model });
+      bildir(`${ad}, ${lira(fiyat)} karşılığında garaja alındı. Araç durumu %${aracDurumu}.`, "basari");
+      return true;
+    }
+
+    function aracTamirEt(arac) {
+      if (arac.durum >= 100) {
+        bildir(`${arac.ad} zaten en iyi durumda.`, "uyari");
+        return false;
+      }
+      if (durum.para < 500) {
+        bildir("Tamir için kasada en az 500 ₺ olmalı.", "uyari");
+        return false;
+      }
+
+      durum.para -= 500;
+      arac.durum = Math.min(100, arac.durum + 20);
+      arac.deger += 800;
+      bildir(`${arac.ad} tamir edildi. Durum %${arac.durum}, yeni değer ${lira(arac.deger)}.`, "basari");
+      return true;
+    }
+
+    function aracSat(arac, sira) {
+      durum.para += arac.deger;
+      durum.garaj.splice(sira, 1);
+      bildir(`${arac.ad}, ${lira(arac.deger)} karşılığında satıldı.`, "basari");
+    }
+
+    function gunuGec() {
+      durum.gun += 1;
+      durum.pazar = pazarYenile();
+
+      let toplamFark = 0;
+      for (const arac of durum.garaj) {
+        const fark = Math.round(arac.deger * (Math.random() * .10 - .05));
+        arac.deger += fark;
+        toplamFark += fark;
+      }
+
+      const bilgi = `${durum.gun}. gün başladı. Pazar yenilendi.`;
+      if (toplamFark === 0) {
+        bildir(bilgi);
+      } else {
+        const yon = toplamFark > 0 ? "arttı" : "azaldı";
+        bildir(`${bilgi} Garajının toplam değeri ${lira(Math.abs(toplamFark))} ${yon}.`);
+      }
+      ekraniGuncelle();
+    }
+
+    alanlar.pazar.addEventListener("click", (olay) => {
+      const dugme = olay.target.closest("button[data-id]");
+      if (!dugme || !aracAl(dugme.dataset.id)) return;
+      ekraniGuncelle();
+      if (olay.detail === 0) dugmeBul(`tamir-${dugme.dataset.id}`).focus();
+    });
+
+    alanlar.garaj.addEventListener("click", (olay) => {
+      const dugme = olay.target.closest("button[data-id]");
+      if (!dugme) return;
+      const sira = durum.garaj.findIndex((arac) => arac.id === dugme.dataset.id);
+      if (sira < 0) return;
+      const arac = durum.garaj[sira];
+
+      if (dugme.dataset.islem === "tamir") {
+        if (!aracTamirEt(arac)) return;
+        ekraniGuncelle();
+        dugmeBul(`tamir-${arac.id}`).focus({ preventScroll: true });
+      } else {
+        aracSat(arac, sira);
+        ekraniGuncelle();
+        if (olay.detail === 0) {
+          const sonraki = durum.garaj[sira] || durum.garaj[sira - 1];
+          const hedef = sonraki ? dugmeBul(`sat-${sonraki.id}`) : alanlar.sonrakiGun;
+          hedef.focus();
+        }
+      }
+    });
+
+    alanlar.sonrakiGun.addEventListener("click", gunuGec);
+    ekraniGuncelle();
+  </script>
+</body>
+</html>

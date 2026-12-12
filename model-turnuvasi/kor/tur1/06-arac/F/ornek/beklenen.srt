@@ -1,0 +1,144 @@
+1
+00:00:00,000 --> 00:00:02,120
+Uzun süre zor kısım kodu yazmak sanıldı.
+
+2
+00:00:02,340 --> 00:00:04,200
+Yapay zeka o kısmı çok kolaylaştırdı.
+
+3
+00:00:04,420 --> 00:00:06,320
+Geriye kalan %30 ise başka bir iş.
+
+4
+00:00:06,600 --> 00:00:09,940
+İnsanların seni bulması, sana güvenmesi ve
+oyununu indirmesi.
+
+5
+00:00:10,060 --> 00:00:12,840
+Bu kısım daha zor çünkü onu senin yerine
+yapacak bir model yok.
+
+6
+00:00:12,960 --> 00:00:16,380
+Bir grafikte uygulama sayısı ikiye
+katlanırken kullanım yerinde sayıyor.
+
+7
+00:00:16,540 --> 00:00:17,180
+Ona da geleceğiz.
+
+8
+00:00:17,380 --> 00:00:21,820
+Önce yapma kısmının neden kolaylaştığına,
+sonra kalan %30 'un 3 parçasına bakacağız.
+
+9
+00:00:22,040 --> 00:00:25,720
+Sonunda da kapalı testteki bir oyunun
+mağazaya çıkmadan bu %30 'a nasıl
+
+10
+00:00:25,720 --> 00:00:26,660
+hazırlandığını göreceksin.
+
+11
+00:00:26,840 --> 00:00:28,420
+Bu videonun sonunda satılan bir kurs yok.
+
+12
+00:00:28,720 --> 00:00:30,700
+Cloud code ya da kodeks açılıyor.
+
+13
+00:00:30,800 --> 00:00:33,800
+Fikir anlatılıyor ve ilk sürüm birkaç
+günde ayağa kalkıyor.
+
+14
+00:00:33,940 --> 00:00:35,540
+Mimari ve kararlar hala sende.
+
+15
+00:00:35,680 --> 00:00:38,680
+Hangi özellik girecek, oyun neye
+benzeyecek, neyi atacaksın.
+
+16
+00:00:38,960 --> 00:00:40,760
+Modelleri kendi işine göre
+şekillendiriyorsun.
+
+17
+00:00:40,940 --> 00:00:42,980
+Kural yazıyorsun, kendi araçlarını
+bağlıyorsun.
+
+18
+00:00:43,240 --> 00:00:45,060
+Kodu model yazıyor, yönü sen veriyorsun.
+
+19
+00:00:45,220 --> 00:00:46,100
+Sonra bir şey bozuluyor.
+
+20
+00:00:46,220 --> 00:00:47,860
+Bazen bir hata değil, 300 tane.
+
+21
+00:00:47,980 --> 00:00:48,400
+Ne yapıyorsun?
+
+22
+00:00:48,640 --> 00:00:51,380
+Listeyi yapay zekaya veriyorsun, o da tek
+tek düzeltiyor.
+
+23
+00:00:51,520 --> 00:00:52,640
+Bu sırada sen de değişiyorsun.
+
+24
+00:00:52,860 --> 00:00:56,840
+Hatayı okumayı, nereden geldiğini tahmin
+etmeyi, büyük bir sorunu küçük parçalara
+
+25
+00:00:56,840 --> 00:00:57,640
+bölmeyi öğreniyorsun.
+
+26
+00:00:57,940 --> 00:00:59,340
+Bunu küçümseyen videolar var.
+
+27
+00:00:59,540 --> 00:01:00,160
+Herkes yapıyor.
+
+28
+00:01:00,380 --> 00:01:01,160
+Değeri yok diyorlar.
+
+29
+00:01:01,260 --> 00:01:02,040
+Ben öyle düşünmüyorum.
+
+30
+00:01:02,220 --> 00:01:06,340
+Bir fikri çalışan bir ürüne çevirmek
+gerçek bir beceri ve çoğu insan hala ilk
+
+31
+00:01:06,340 --> 00:01:07,100
+haftada bırakıyor.
+
+32
+00:01:07,240 --> 00:01:09,960
+Yalnız aynı aletler bugün milyonlarca
+kişinin elinde.
+
+33
+00:01:10,100 --> 00:01:11,620
+Bunun mağazada nasıl göründüğüne bakalım.

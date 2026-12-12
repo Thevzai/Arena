@@ -1,0 +1,1 @@
+I recorded eight defects in [bulgular.json](/C:/Users/kullanici/Documents/Agy/arena/kosular/tur5/10-dinleme/codex62-r1/is/bulgular.json). I checked the waveform, spectrogram, and stereo channels, then measured the gaps, brief spikes, and delayed repeats. Audio playback was unavailable, so I couldn’t verify the exact Turkish words.
