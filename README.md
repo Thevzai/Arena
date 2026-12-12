@@ -1,5 +1,7 @@
 # Arena
 
+Tarayıcıda görselli hali: https://thevzai.github.io/Arena/
+
 Bu repo, Thevz kanalının (Thevzai) yapay zeka araçlarını ve modellerini denediği testlerin ham kayıtları. Her klasör tek bir testtir: istem, çıktı, ölçüm ve bulunan sonuç yan yana durur.
 
 Kanal yapay zeka ajanlarıyla her gün çalışır ve bunun ne kadar işe yaradığını ölçer. Arena, bu ölçümlerin açık hali. İki tür test var:
