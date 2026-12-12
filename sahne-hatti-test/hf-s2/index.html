@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>06 · S2 · Köprü</title>
+<link rel="stylesheet" href="assets/ortak.css">
+<style>
+@font-face { font-family:Rowan; font-weight:700; src:url("assets/fonts/Rowan-Bold.woff2") format("woff2"); }
+@font-face { font-family:Etiket; font-weight:500; src:url("assets/fonts/Satoshi-Medium.ttf"); }
+@font-face { font-family:Etiket; font-weight:700; src:url("assets/fonts/Satoshi-Bold.ttf"); }
+@font-face { font-family:Kaynakmono; src:url("assets/fonts/consola.ttf"); }
+#root, #kam { position:relative; width:1920px; height:1080px; }
+#root { overflow:hidden; color:var(--murekkep); -webkit-font-smoothing:antialiased; }
+#kam { transform-origin:1219px 528px; }
+.tanimlar { position:absolute; width:0; height:0; }
+.hap { left:769px; width:382px; height:76px; border-radius:38px; gap:20px; padding:0 28px 0 19px; font-size:34px; }
+.hap .ik { width:40px; height:40px; }
+.hap svg { width:30px; height:30px; stroke:var(--murekkep); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; fill:var(--krem); }
+#hiz { top:376px; }
+#abonelik { top:502px; }
+#hazirlik { top:628px; }
+#tas { position:absolute; left:1110px; top:318px; width:218px; height:420px; overflow:visible; }
+</style>
+<script src="vendor/gsap.min.js"></script>
+<script src="assets/ortak.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="11.76" data-width="1920" data-height="1080">
+  <audio id="ses" class="clip" src="assets/ses/s2.wav" data-start="0" data-duration="11.76" data-volume="1" data-track-index="10"></audio>
+  <audio id="ses-hiz" class="clip" src="assets/sfx/impact-medium-soft.wav" data-start="2.02" data-duration="0.21" data-volume="0.39" data-track-index="11"></audio>
+  <audio id="ses-abonelik" class="clip" src="assets/sfx/impact-medium-soft.wav" data-start="4.42" data-duration="0.21" data-volume="0.39" data-track-index="11"></audio>
+  <audio id="ses-hazirlik" class="clip" src="assets/sfx/impact-medium-soft.wav" data-start="8.10" data-duration="0.21" data-volume="0.39" data-track-index="11"></audio>
+  <svg class="tanimlar" aria-hidden="true"><defs>
+    <pattern id="tas-nokta" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.35" fill="#181313" opacity=".55"/></pattern>
+    <symbol id="tas-cizim" viewBox="0 0 218 420">
+      <ellipse cx="112" cy="409" rx="102" ry="11" fill="#181313" opacity=".09"/>
+      <g stroke="#181313" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 33 42 13H196L212 33V381L188 403H36L15 381Z" fill="#E3D3C4"/>
+        <path d="M188 34 212 33V381L188 403Z" fill="url(#tas-nokta)"/>
+        <rect x="15" y="33" width="173" height="370" rx="12" fill="#FBF4EA"/>
+        <path d="M34 219H168" fill="none"/>
+      </g>
+      <g fill="#181313"><circle cx="101.5" cy="126" r="17"/><circle cx="101.5" cy="311" r="17"/></g>
+    </symbol>
+  </defs></svg>
+  <div id="kam">
+    <div id="hiz" class="hap">
+      <span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 5 13h6l-1 9 9-12h-6Z"/></svg></span>Hız
+    </div>
+    <div id="abonelik" class="hap">
+      <span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 20h12M7 4c0 5 2 6 5 8-3 2-5 3-5 8h10c0-5-2-6-5-8 3-2 5-3 5-8Z"/><path d="m10 17 2-2 2 2" fill="none"/></svg></span>Abonelik
+    </div>
+    <div id="hazirlik" class="hap">
+      <span class="ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 10-10 4 4L9 19l-5 1Z"/><path d="m13 7 4 4M5 15l4 4" fill="none"/></svg></span>Hazırlık
+    </div>
+    <svg id="tas" viewBox="0 0 218 420" role="img" aria-label="İki noktalı domino taşı"><use href="#tas-cizim"/></svg>
+  </div>
+  <canvas id="doku" width="1920" height="1080"></canvas>
+</div>
+<script>
+const C = {
+  hiz:[1.92,2.12],           // “hız”
+  abonelik:[4.32,4.52],      // “abonelik”
+  hazirlik:[8.00,8.20],      // “hazırlaman”
+  cikis:[9.56,10.60],        // “domino taşlarına”
+  tas:[9.56,10.35],          // “domino”
+  itme:[9.90,11.76],         // “taşlarına” → S3 ile aynı kadraj
+  son:11.76
+};
+const { $, EP, gir } = Ortak;
+const etiketler = [['hiz',-2],['abonelik',1],['hazirlik',-1]];
+
+window.seek = function(t) {
+  const exit = EP(t,...C.cikis);
+  const push = EP(t,...C.itme);
+  const drift = .03 * EP(t,0,C.itme[0]);
+  $('kam').style.transform = `scale(${1+drift})`;
+
+  for (const [id,angle] of etiketler) {
+    const entry = EP(t,...C[id]);
+    const label = $(id);
+    label.style.opacity = entry*(1-exit);
+    label.style.transform = `translate(${-590*exit}px,${24*(1-entry)}px) rotate(${angle}deg) scale(${1+.035*(1-entry)-.3*exit})`;
+  }
+
+  const tile = $('tas');
+  const arrival = gir(tile,t,C.tas[0],C.tas[1]-C.tas[0]);
+  tile.style.transform = `translateY(${24*(1-arrival)}px) scale(${.79+.21*push})`;
+};
+
+Ortak.doku();
+seek(0);
+document.fonts.ready.then(() => {
+  seek(0);
+  const tl = gsap.timeline({paused:true});
+  tl.to({v:0},{v:1,duration:C.son,ease:"none",onUpdate(){window.seek(tl.time());}},0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+});
+</script>
+</body>
+</html>

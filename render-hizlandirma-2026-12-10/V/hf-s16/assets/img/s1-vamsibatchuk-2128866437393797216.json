@@ -1,0 +1,64 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/vamsibatchuk/status/2128866437393797216",
+  "id": "2128866437393797216",
+  "text": "forget all benchmarks. the biggest Claude fan I know (my wife) just canceled her subscription and moved all her coding & personal writing to Neon.\n\nhardest eval passed ✅",
+  "raw_text": {
+   "text": "forget all benchmarks. the biggest Claude fan I know (my wife) just canceled her subscription and moved all her coding &amp; personal writing to Neon.\n\nhardest eval passed ✅",
+   "display_text_range": [
+    0,
+    173
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "vamsibatchuk",
+   "url": "https://x.com/vamsibatchuk",
+   "id": "398835073",
+   "followers": 14447,
+   "following": 2618,
+   "likes": 20357,
+   "media_count": 904,
+   "name": "Vamsi Batchu",
+   "description": "Member of technical staff @GoogleDeepMind - design nerd - currently building  @GoogleAIStudio // My views",
+   "raw_description": {
+    "text": "Member of technical staff @GoogleDeepMind - design nerd - currently building  @GoogleAIStudio // My views",
+    "facets": []
+   },
+   "location": "NYC",
+   "banner_url": "https://pbs.twimg.com/profile_banners/398835073/1546224306",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2038675249085173760/VgcuwY-3_200x200.jpg",
+   "joined": "Wed Oct 26 16:23:16 +0000 2011",
+   "protected": false,
+   "website": {
+    "url": "https://vibenbuild.vercel.app/",
+    "display_url": "vibenbuild.vercel.app"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 282,
+  "retweets": 135,
+  "likes": 6525,
+  "bookmarks": 287,
+  "quotes": 41,
+  "created_at": "Fri Dec 04 14:58:05 +0000 2026",
+  "created_timestamp": 1796396285,
+  "views": 244734,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "en",
+  "replying_to": null,
+  "replying_to_status": null,
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

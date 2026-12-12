@@ -1,0 +1,13 @@
+{
+  "assets/fonts/consola.ttf": "cf00b507b3286870cc5064ebd0633c303f70b491a4af25eec2d32df413db0179",
+  "assets/fonts/Rowan-Bold.woff2": "3b0a1d0e974705d2df93044a76a6e758cef60f7b78133e57ffb4aa1316f21d6e",
+  "assets/fonts/Satoshi-Bold.ttf": "4b7a5e6f7673cf13e96ec2b8dd20897a6a1ac2e548f1bb78b475ebc4c787deaa",
+  "assets/fonts/Satoshi-Medium.ttf": "1b8add8dd01432467171646ee43f56ef035190f6f5002f80bc1766f03aa0f024",
+  "assets/ortak.css": "cd1c3372a84a76a6a0f4de8e6c63bcff72bc0f1067c3ea09b112d41f073617ac",
+  "assets/ortak.js": "de5a491b307094d6ae137382e2b18be53441ec69ba4c653c24872430df5d3a8c",
+  "assets/ses/kelimeler-s14.json": "557118e78b2ff88d06ae349a547123a7f55bd2f6b1cb3b3577ac8635a3b12cf3",
+  "assets/ses/s14-zaman.txt": "9b6462f3b0c238bcab44eb9f1fdba9a348a15bfa2b7297673ac5bcc7e0abf08d",
+  "assets/ses/s14.wav": "ca6ac356fcdde6587d75a741095e0653fedd15195cb2ff792102ddf1f6f1e78a",
+  "index.html": "bc748348c32e1846d6f9adab93a48603a2e62010a6dee294e9ea156769355e10",
+  "vendor/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+}

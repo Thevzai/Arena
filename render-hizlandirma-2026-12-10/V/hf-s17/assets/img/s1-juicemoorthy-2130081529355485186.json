@@ -1,0 +1,75 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/juicemoorthy/status/2130081529355485186",
+  "id": "2130081529355485186",
+  "text": "Last month our Claude bill was $5k. This month will be close to zero as we moved all coding work to Google Neon as it's cheaper. Incredible to see this lack of stickiness on such good products.",
+  "raw_text": {
+   "text": "Last month our Claude bill was $5k. This month will be close to zero as we moved all coding work to Google Neon as it's cheaper. Incredible to see this lack of stickiness on such good products.",
+   "display_text_range": [
+    0,
+    193
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "juicemoorthy",
+   "url": "https://x.com/juicemoorthy",
+   "id": "113390288",
+   "followers": 1445,
+   "following": 477,
+   "likes": 3273,
+   "media_count": 134,
+   "name": "Arjun Moorthy 🛘🧂",
+   "description": "CEO @ http://Rocksalt.ai: Expertise-led AEO platform | 6 yrs @ HubSpot | Ex-CEO @ The Factual (acq. by Yahoo)",
+   "raw_description": {
+    "text": "CEO @ https://t.co/dGBwnspEb8: Expertise-led AEO platform | 6 yrs @ HubSpot | Ex-CEO @ The Factual (acq. by Yahoo)",
+    "facets": [
+     {
+      "type": "url",
+      "indices": [
+       6,
+       29
+      ],
+      "original": "https://t.co/dGBwnspEb8",
+      "replacement": "http://Rocksalt.ai",
+      "display": "Rocksalt.ai"
+     }
+    ]
+   },
+   "location": "San Mateo, CA",
+   "banner_url": "https://pbs.twimg.com/profile_banners/113390288/1791580180",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1247146990/DSC_1252-small_200x200.jpg",
+   "joined": "Thu Feb 11 16:12:29 +0000 2010",
+   "protected": false,
+   "website": {
+    "url": "http://www.thefactual.com",
+    "display_url": "thefactual.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 35,
+  "retweets": 27,
+  "likes": 622,
+  "bookmarks": 29,
+  "quotes": 7,
+  "created_at": "Mon Dec 07 23:26:26 +0000 2026",
+  "created_timestamp": 1796685986,
+  "views": 19655,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "en",
+  "replying_to": null,
+  "replying_to_status": null,
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

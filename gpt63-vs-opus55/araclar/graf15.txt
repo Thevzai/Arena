@@ -1,0 +1,19 @@
+[0:v]fps=30,trim=0:900,setpts=PTS-STARTPTS,split[va][vb];
+[vb]hflip[vf];
+[va][vf]overlay=enable='between(t,392,394)',
+hue=s=0:enable='between(t,585,588)',
+drawbox=x=0:y=0:w=iw:h=ih:color=white@0.6:t=fill:enable='between(t,108,108.4)',
+drawbox=x=780:y=405:w=34:h=34:color=red:t=fill:enable='between(t,223,223.5)',
+drawbox=x=30:y=30:w=40:h=40:color=yellow:t=fill:enable='between(t,50,51)',
+drawbox=x=780:y=30:w=40:h=40:color=yellow:t=fill:enable='between(t,270,271)',
+drawbox=x=30:y=410:w=40:h=40:color=yellow:t=fill:enable='between(t,445,446)',
+drawbox=x=780:y=410:w=40:h=40:color=yellow:t=fill:enable='between(t,618,619)',
+drawbox=x=407:y=30:w=40:h=40:color=yellow:t=fill:enable='between(t,832,833)',
+drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='%{eif\:1+floor((t-465)/37.5)\:d}':x=w-40:y=20:fontsize=22:fontcolor=white@0.55:enable='between(t,465,764.9)',
+drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='SAAT 3':x=(w-tw)/2:y=(h-th)/2:fontsize=40:fontcolor=white:enable='between(t,791,791.5)'[v];
+anoisesrc=color=brown:amplitude=0.03:duration=900:sample_rate=44100[bed];
+[1:a]aresample=44100,highpass=f=1200,volume=0.16,adelay=338000:all=1[a1];
+[2:a]aresample=44100,volume=0.30,adelay=709000:all=1[a2];
+[3:a]aresample=44100,volume=0.14,adelay=870000:all=1[a3];
+sine=frequency=1000:duration=0.3:sample_rate=44100,volume=0.06,adelay=551000:all=1[a4];
+[bed][a1][a2][a3][a4]amix=inputs=5:duration=first:normalize=0[a]

@@ -1,0 +1,19 @@
+HATA     eksik varlık: assets/fonts/Rowan-Bold.woff2
+UYARI    sistem/jenerik font adı geçiyor: font sahneden @font-face ile yüklenmeli (sistem fontu render'da yok)
+TAMAM    ses süresi: sahne 6.94 sn, ses s16.wav 6.94 sn
+HATA     hyperframes check (CLI 0.9.104, çıkış 1): 2 hata, 13 uyarı
+          lint negative_z_index `z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itsel
+          runtime http_error 404 loading assets/fonts/Rowan-Bold.woff2
+          runtime request_failed Failed to load assets/fonts/Rowan-Bold.woff2: net::ERR_ABORTED
+          runtime clip_media_fit Audio "sfx-1" is 0.54s but its slot (data-duration) is 0.70s — the slot is shortened to the media length when rendered. Set data-duration to ~0.54s if that isn'
+          runtime clip_media_fit Audio "sfx-2" is 0.22s but its slot (data-duration) is 0.45s — the slot is shortened to the media length when rendered. Set data-duration to ~0.22s if that isn'
+          runtime clip_media_fit Audio "sfx-3" is 0.30s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.30s if that isn'
+          runtime clip_media_fit Audio "sfx-4" is 0.22s but its slot (data-duration) is 0.45s — the slot is shortened to the media length when rendered. Set data-duration to ~0.22s if that isn'
+          runtime clip_media_fit Audio "sfx-5" is 0.22s but its slot (data-duration) is 0.45s — the slot is shortened to the media length when rendered. Set data-duration to ~0.22s if that isn'
+          runtime clip_media_fit Audio "sfx-6" is 0.21s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.21s if that isn'
+          runtime clip_media_fit Audio "sfx-7" is 0.25s but its slot (data-duration) is 0.60s — the slot is shortened to the media length when rendered. Set data-duration to ~0.25s if that isn'
+          runtime clip_media_fit Audio "sfx-8" is 0.54s but its slot (data-duration) is 0.70s — the slot is shortened to the media length when rendered. Set data-duration to ~0.54s if that isn'
+          runtime clip_media_fit Audio "sfx-9" is 0.09s but its slot (data-duration) is 0.35s — the slot is shortened to the media length when rendered. Set data-duration to ~0.09s if that isn'
+          ... 3 bulgu daha (tam rapor: <sahne>/.hyperframes/artifacts/checks/)
+TAMAM    snapshot 0,3.5,6.8 → C:\Users\kullanici\Documents\Kanal-Video\deneme\render-hizlandirma-2026-12-10\V\hf-s17\out\snap (contact-sheet.jpg'yi aç)
+SONUÇ: KALDI · atlanan: yok

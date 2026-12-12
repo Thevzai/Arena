@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ionic Pedestal and Crystal</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+  }
+  canvas {
+    display: block;
+    width: 1920px;
+    height: 1080px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const W = 1920, H = 1080;
+  const CX = 1300, CY = 752;
+  const DURATION = 7;
+  const TAU = Math.PI * 2;
+  const ELEV = 15 * Math.PI / 180;
+  const SIN_E = Math.sin(ELEV), COS_E = Math.cos(ELEV);
+  const CAM_DIST = 11.0;
+  const FOV_SCALE = 1630;
+
+  const INK = '#1D0B25';
+  const HALFTONE = 'rgba(15, 12, 67, 0.35)';
+  const CONTACT_SHADOW = 'rgba(60, 35, 20, 0.22)';
+  const MARBLE = ['#9A9BA1', '#C3C5CA', '#DCDFE3'];
+  const CRYSTAL = ['#2A0A4A', '#575CDA', '#6E0DB0'];
+  const RING_FILL = '#6E0DB0';
+
+  const LIGHT = normalize([-0.62, 0.62, 0.48]);
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  function normalize(v) {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
+  }
+
+  function cross(a, b) {
+    return [
+      a[1] * b[2] - a[2] * b[1],
+      a[2] * b[0] - a[0] * b[2],
+      a[0] * b[1] - a[1] * b[0]
+    ];
+  }
+
+  function sub(a, b) {
+    return [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  }
+
+  function dot(a, b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  }
+
+  function rotX(p, a) {
+    const c = Math.cos(a), s = Math.sin(a);
+    return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
+  }
+
+  function rotY(p, a) {
+    const c = Math.cos(a), s = Math.sin(a);
+    return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
+  }
+
+  function rotZ(p, a) {
+    const c = Math.cos(a), s = Math.sin(a);
+    return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]];
+  }
+
+  function project(p) {
+    const yp = p[1] * COS_E - p[2] * SIN_E;
+    const zp = p[1] * SIN_E + p[2] * COS_E;
+    const depth = CAM_DIST - zp;
+    const s = FOV_SCALE / depth;
+    return [CX + p[0] * s, CY - yp * s, depth];
+  }
+
+  function makeBox(cx, cy, cz, hx, hy, hz, tones, tier) {
+    const v = [
+      [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+      [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz],
+      [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+      [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz]
+    ];
+    const f = [
+      [0, 1, 2, 3], [5, 4, 7, 6], [4, 0, 3, 7],
+      [1, 5, 6, 2], [3, 2, 6, 7], [4, 5, 1, 0]
+    ];
+    return { v, f, tones, tier };
+  }
+
+  function makePrism(y0, y1, r0Fn, r1Fn, n, tones, tier, caps) {
+    const v = [], f = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU;
+      const r0 = r0Fn(i), r1 = r1Fn(i);
+      v.push([r0 * Math.cos(a), y0, r0 * Math.sin(a)]);
+    }
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU;
+      const r1 = r1Fn(i);
+      v.push([r1 * Math.cos(a), y1, r1 * Math.sin(a)]);
+    }
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      f.push([i, n + i, n + j, j]);
+    }
+    if (caps) {
+      const top = [], bot = [];
+      for (let i = 0; i < n; i++) {
+        top.push(n + (n - 1 - i));
+        bot.push(i);
+      }
+      f.push(top, bot);
+    }
+    return { v, f, tones, tier };
+  }
+
+  function makeVolute(cx, cy, z0, z1, r, n, tones, tier, side) {
+    const v = [], f = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU;
+      v.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z0]);
+    }
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU;
+      v.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z1]);
+    }
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      f.push([i, j, n + j, n + i]);
+    }
+    const front = [], back = [];
+    for (let i = 0; i < n; i++) {
+      front.push(n + i);
+      back.push(n - 1 - i);
+    }
+    const spiral = [];
+    const steps = 15;
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps;
+      const ang = t * 2.6 * Math.PI + (side > 0 ? 0.3 : Math.PI - 0.3);
+      const rad = r * 0.72 * (1 - t * 0.88);
+      spiral.push([cx + side * rad * Math.cos(ang), cy + rad * Math.sin(ang), z1 + 0.002]);
+    }
+    front.spiral = spiral;
+    f.push(front, back);
+    return { v, f, tones, tier };
+  }
+
+  function makeCrystal(rx, ry, rz, tones, tier) {
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const align = Math.atan2(1, phi);
+    const raw = [
+      [-1,  phi, 0], [ 1,  phi, 0], [-1, -phi, 0], [ 1, -phi, 0],
+      [ 0, -1,  phi], [ 0,  1,  phi], [ 0, -1, -phi], [ 0,  1, -phi],
+      [ phi, 0, -1], [ phi, 0,  1], [-phi, 0, -1], [-phi, 0,  1]
+    ];
+    const v = raw.map((p) => {
+      const q = rotZ(normalize(p), align);
+      return [q[0] * rx, q[1] * ry, q[2] * rz];
+    });
+    const rawFaces = [
+      [0,11,5], [0,5,1], [0,1,7], [0,7,10], [0,10,11],
+      [1,5,9], [5,11,4], [11,10,2], [10,7,6], [7,1,8],
+      [3,9,4], [3,4,2], [3,2,6], [3,6,8], [3,8,9],
+      [4,9,5], [2,4,11], [6,2,10], [8,6,7], [9,8,1]
+    ];
+    const f = rawFaces.map((idx) => {
+      const a = v[idx[0]], b = v[idx[1]], c = v[idx[2]];
+      const n = cross(sub(b, a), sub(c, a));
+      const mid = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3];
+      return dot(n, mid) < 0 ? [idx[0], idx[2], idx[1]] : idx;
+    });
+    return { v, f, tones, tier };
+  }
+
+  // Build static meshes
+  const pedestalParts = [
+    makeBox(0, -1.38, 0, 0.62, 0.10, 0.62, MARBLE, 0),
+    makePrism(-1.28, -1.16, () => 0.51, () => 0.43, 16, MARBLE, 1, true),
+    makePrism(-1.16, -0.38, (i) => (i & 1 ? 0.365 : 0.43), (i) => (i & 1 ? 0.355 : 0.42), 20, MARBLE, 2, true),
+    makePrism(-0.38, -0.20, () => 0.385, () => 0.385, 12, MARBLE, 3, true),
+    makeVolute(-0.40, -0.29, -0.34, 0.34, 0.095, 10, MARBLE, 3, -1),
+    makeVolute( 0.40, -0.29, -0.34, 0.34, 0.095, 10, MARBLE, 3,  1),
+    makeBox(0, -0.14, 0, 0.62, 0.06, 0.62, MARBLE, 4)
+  ];
+
+  const crystalMesh = makeCrystal(0.44, 0.60, 0.44, CRYSTAL, 5);
+
+  const RING_SEGS = 64;
+  const RING_R = 0.78;
+  const RING_TILT_X = 0.42;
+  const ringBase = [];
+  for (let i = 0; i < RING_SEGS; i++) {
+    const a = (i / RING_SEGS) * TAU;
+    ringBase.push(rotX([RING_R * Math.cos(a), 0, RING_R * Math.sin(a)], RING_TILT_X));
+  }
+
+  function tracePoly(pts) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+  }
+
+  function drawHalftone(pts) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const x = pts[i][0], y = pts[i][1];
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+    ctx.save();
+    tracePoly(pts);
+    ctx.clip();
+    ctx.fillStyle = HALFTONE;
+    ctx.beginPath();
+    const step = 7, r = 1.6;
+    const x0 = Math.floor(minX / step) * step;
+    const y0 = Math.floor(minY / step) * step;
+    for (let y = y0; y <= maxY + step; y += step) {
+      const ox = (Math.round(y / step) & 1) ? step * 0.5 : 0;
+      for (let x = x0 - step; x <= maxX + step; x += step) {
+        const px = x + ox;
+        ctx.moveTo(px + r, y);
+        ctx.arc(px, y, r, 0, TAU);
+      }
+    }
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function collectFaces(mesh, transformFn, out) {
+    const worldV = mesh.v.map(transformFn);
+    const projV = worldV.map(project);
+    for (let i = 0; i < mesh.f.length; i++) {
+      const idxs = mesh.f[i];
+      const p0 = projV[idxs[0]], p1 = projV[idxs[1]], p2 = projV[idxs[2]];
+      const area2 = (p1[0] - p0[0]) * (p2[1] - p0[1]) - (p1[1] - p0[1]) * (p2[0] - p0[0]);
+      if (area2 >= 0) continue;
+
+      const w0 = worldV[idxs[0]], w1 = worldV[idxs[1]], w2 = worldV[idxs[2]];
+      const n = normalize(cross(sub(w1, w0), sub(w2, w0)));
+      const nl = dot(n, LIGHT);
+      const toneIdx = nl > 0.44 ? 2 : (nl > 0.0 ? 1 : 0);
+
+      let depth = 0;
+      const pts = [];
+      for (let k = 0; k < idxs.length; k++) {
+        const pv = projV[idxs[k]];
+        pts.push(pv);
+        depth += pv[2];
+      }
+      depth /= idxs.length;
+
+      let spiralPts = null;
+      if (idxs.spiral) spiralPts = idxs.spiral.map((sp) => project(transformFn(sp)));
+
+      out.push({ pts, depth, tier: mesh.tier, fill: mesh.tones[toneIdx], dark: toneIdx === 0, spiralPts });
+    }
+  }
+
+  function drawFaces(list) {
+    list.sort((a, b) => (a.tier !== b.tier ? a.tier - b.tier : b.depth - a.depth));
+    ctx.strokeStyle = INK;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    for (let i = 0; i < list.length; i++) {
+      const f = list[i];
+      tracePoly(f.pts);
+      ctx.fillStyle = f.fill;
+      ctx.fill();
+      // halftone artik son islemde (ince_nokta_model.py)
+      tracePoly(f.pts);
+      ctx.lineWidth = 4.6;
+      ctx.stroke();
+      if (f.spiralPts) {
+        ctx.beginPath();
+        ctx.moveTo(f.spiralPts[0][0], f.spiralPts[0][1]);
+        for (let k = 1; k < f.spiralPts.length; k++) ctx.lineTo(f.spiralPts[k][0], f.spiralPts[k][1]);
+        ctx.lineWidth = 3.0;
+        ctx.stroke();
+      }
+    }
+  }
+
+  function buildArc(pts, flags, want) {
+    const n = pts.length;
+    let start = -1;
+    for (let i = 0; i < n; i++) {
+      if (flags[i] === want && flags[(i + n - 1) % n] !== want) {
+        start = i;
+        break;
+      }
+    }
+    if (start < 0) return [];
+    const arc = [pts[start]];
+    let i = start;
+    for (let s = 0; s < n && flags[i] === want; s++) {
+      i = (i + 1) % n;
+      arc.push(pts[i]);
+    }
+    return arc;
+  }
+
+  function strokeRingArc(arc, isFront) {
+    if (arc.length < 2) return;
+    ctx.beginPath();
+    ctx.moveTo(arc[0][0], arc[0][1]);
+    for (let i = 1; i < arc.length; i++) ctx.lineTo(arc[i][0], arc[i][1]);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = isFront ? 'butt' : 'round';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 15.0;
+    ctx.stroke();
+    ctx.lineCap = isFront ? 'round' : 'butt';
+    ctx.strokeStyle = RING_FILL;
+    ctx.lineWidth = 6.0;
+    ctx.stroke();
+  }
+
+  function seek(t) {
+    const phase = (((t % DURATION) + DURATION) % DURATION) / DURATION;
+    const pedYaw = Math.sin(phase * TAU) * (18 * Math.PI / 180);
+    const crysYaw = phase * TAU;
+    const crysBob = Math.sin(phase * 2 * TAU) * 0.12;
+    const crysTiltX = Math.sin(phase * TAU) * 0.13;
+    const crysTiltZ = Math.cos(phase * TAU) * 0.11;
+    const crysY = 0.88 + crysBob;
+    const ringYaw = phase * TAU;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Flat ellipse contact shadow under the pedestal
+    const shadowBase = project([0, -1.48, 0]);
+    ctx.fillStyle = CONTACT_SHADOW;
+    ctx.beginPath();
+    ctx.ellipse(shadowBase[0], shadowBase[1] + 6, 150, 40, 0, 0, TAU);
+    ctx.fill();
+
+    // Pedestal faces
+    const pedFaces = [];
+    const pedXform = (p) => rotY(p, pedYaw);
+    for (let i = 0; i < pedestalParts.length; i++) {
+      collectFaces(pedestalParts[i], pedXform, pedFaces);
+    }
+    drawFaces(pedFaces);
+
+    // Orbiting ring split cleanly into back and front arcs around crystal depth
+    const crysCenterDepth = project([0, crysY, 0])[2];
+    const ringPts = ringBase.map((p) => {
+      const r = rotY(p, ringYaw);
+      return project([r[0], r[1] + crysY, r[2]]);
+    });
+    const isFront = new Array(RING_SEGS);
+    for (let i = 0; i < RING_SEGS; i++) {
+      const avgD = 0.5 * (ringPts[i][2] + ringPts[(i + 1) % RING_SEGS][2]);
+      isFront[i] = avgD < crysCenterDepth;
+    }
+    const backArc = buildArc(ringPts, isFront, false);
+    const frontArc = buildArc(ringPts, isFront, true);
+
+    strokeRingArc(backArc, false);
+
+    // Crystal faces
+    const crysFaces = [];
+    const crysXform = (p) => {
+      const q = rotZ(rotX(rotY(p, crysYaw), crysTiltX), crysTiltZ);
+      return [q[0], q[1] + crysY, q[2]];
+    };
+    collectFaces(crystalMesh, crysXform, crysFaces);
+    drawFaces(crysFaces);
+
+    strokeRingArc(frontArc, true);
+  }
+
+  window.seek = seek;
+  window.__duration = DURATION;
+  seek(0);
+  window.__ready = true;
+
+  if (new URLSearchParams(window.location.search).get('play') === '1') {
+    let t0 = null;
+    const loop = (ts) => {
+      if (t0 === null) t0 = ts;
+      seek(((ts - t0) * 0.001) % DURATION);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

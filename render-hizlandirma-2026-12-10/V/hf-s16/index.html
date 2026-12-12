@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>S16 · Yoruma yaz</title>
+  <link rel="stylesheet" href="assets/ortak.css">
+  <style>
+    @font-face { font-family: "Rowan"; src: url("assets/fonts/Rowan-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+    @font-face { font-family: "Etiket"; src: url("assets/fonts/Satoshi-Medium.ttf") format("truetype"); font-weight: 500; font-display: block; }
+    @font-face { font-family: "Etiket"; src: url("assets/fonts/Satoshi-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+    @font-face { font-family: "Kaynakmono"; src: url("assets/fonts/consola.ttf") format("truetype"); font-weight: 400; font-display: block; }
+
+    * { box-sizing: border-box; }
+    html, body, #root { width: 1920px; height: 1080px; margin: 0; overflow: hidden; background: #F4E2CF; }
+    #root { position: relative; }
+    #kam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; z-index: 1; }
+
+    /* ---- X gönderileri (gerçek JSON'dan, kâğıt stilinde) ---- */
+    .tw { position: absolute; left: 124px; width: 780px; background: #FBF4EA; border-radius: 14px; padding: 22px 28px 22px 26px; opacity: 0;
+      box-shadow: 0 2px 3px rgba(70,40,20,.10), 0 18px 40px rgba(70,40,20,.16), 0 40px 90px rgba(70,40,20,.12); }
+    .tw .ust { display: flex; align-items: center; gap: 14px; }
+    .tw .av { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; display: block; flex: none; }
+    .tw .ad { font: 700 28px/1.1 "Etiket"; color: #181313; white-space: nowrap; }
+    .tw .kul { font: 500 28px/1.1 "Etiket"; color: #5a4b42; white-space: nowrap; }
+    .cevrildi { font-family: "Etiket", sans-serif; font-weight: 500; color: rgba(24,19,19,.45); font-size: 22px; white-space: nowrap; margin-left: auto; margin-right: 12px; }
+    .tw .x { width: 30px; height: 30px; flex: none; }
+    .tw .metin { font: 500 26px/1.28 "Etiket"; color: #181313; margin-top: 12px; }
+    .tw .alt { display: flex; align-items: center; gap: 30px; margin-top: 14px; font: 500 28px/1 "Etiket"; color: #5a4b42; white-space: nowrap; }
+    .tw .say { display: flex; align-items: center; gap: 8px; }
+    .tw .say svg { width: 26px; height: 26px; }
+
+    #kaynak { position: absolute; left: 124px; top: 940px; font: 400 28px/1.2 "Kaynakmono"; color: rgba(24,19,19,.6); white-space: nowrap; z-index: 2; opacity: 0; }
+
+    /* ---- geçiş oku, soru işareti, damga ---- */
+    #ok { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #soru { position: absolute; left: 1070px; top: 196px; font: 700 110px/1 "Rowan"; color: #181313; opacity: 0; }
+    #damga { position: absolute; left: 970px; top: 812px; width: 440px; height: 150px; opacity: 0; }
+
+    /* ---- Neon rozeti ve notlar ---- */
+    #rozet { position: absolute; left: 1370px; top: 150px; width: 240px; height: 240px; opacity: 0; }
+    #rozet-ad { position: absolute; left: 1370px; top: 404px; width: 240px; text-align: center; font: 700 60px/1 "Rowan"; color: #181313; opacity: 0; }
+    .not { position: absolute; left: 1240px; width: 500px; height: 118px; background: #FBF4EA; border-radius: 12px; overflow: hidden; opacity: 0;
+      display: flex; align-items: center; gap: 20px; padding: 0 26px 0 34px;
+      box-shadow: 0 2px 3px rgba(70,40,20,.10), 0 14px 30px rgba(70,40,20,.15), 0 30px 70px rgba(70,40,20,.10); }
+    .not::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: #6E0DB0; }
+    .not .zaman { font: 400 30px/1 "Kaynakmono"; color: rgba(24,19,19,.6); }
+    .not .ikon { width: 58px; height: 58px; flex: none; }
+    .not .etk { font: 700 44px/1 "Etiket"; color: #181313; white-space: nowrap; }
+    .not .tik { width: 56px; height: 56px; margin-left: auto; flex: none; }
+
+    /* ---- soru kartı -> yorum kutusu ---- */
+    #perde { position: absolute; inset: 0; background: #F4E2CF; opacity: 0; z-index: 5; }
+    #is { position: absolute; left: 420px; top: 375px; width: 1080px; height: 330px; overflow: hidden; opacity: 0; z-index: 6;
+      background: #FBF4EA; border-radius: 14px;
+      box-shadow: 0 2px 3px rgba(70,40,20,.10), 0 18px 40px rgba(70,40,20,.16), 0 40px 90px rgba(70,40,20,.12); }
+    #is .sekme { position: absolute; left: 48px; top: 36px; display: flex; align-items: center; gap: 12px; font: 700 30px/1 "Etiket"; color: #5a4b42; white-space: nowrap; }
+    #is .sekme i { width: 16px; height: 16px; border-radius: 50%; background: #6E0DB0; display: inline-block; }
+    #is .soru { position: absolute; left: 0; right: 0; top: 116px; z-index: 0; text-align: center; font: 700 80px/1 "Rowan"; color: #181313; letter-spacing: -1px; white-space: nowrap; }
+    .vurgu { position: relative; display: inline-block; }
+    .kalem { position: absolute; left: -8px; bottom: 2px; width: calc(100% + 16px); height: 11px; fill: #6E0DB0; z-index: -1;
+      transform-origin: left center; transform: scaleX(0); }
+    #cizgi { position: absolute; left: 48px; right: 48px; top: 290px; height: 0; border-top: 4px dotted rgba(24,19,19,.45); transform-origin: left center; transform: scaleX(0); }
+    #yorum { position: absolute; left: 48px; right: 48px; top: 318px; height: 130px; display: flex; align-items: center; gap: 24px; opacity: 0; }
+    #yorum .avatar { width: 84px; height: 84px; flex: none; }
+    #yorum .giris { position: relative; z-index: 0; flex: 1; height: 104px; border-radius: 52px; background: #F4E2CF; display: flex; align-items: center; padding: 0 40px;
+      font: 700 52px/1 "Etiket"; color: #181313; white-space: nowrap; }
+    #yazi .vurgu .kalem { height: 10px; bottom: 0; left: -4px; width: calc(100% + 8px); }
+    #imlec { display: inline-block; width: 4px; height: 56px; background: #6E0DB0; margin-left: 4px; }
+    #gonder { width: 96px; height: 96px; flex: none; border-radius: 50%; background: #6E0DB0; display: grid; place-items: center; }
+    #gonder svg { width: 54px; height: 54px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="6.94" data-width="1920" data-height="1080">
+    <audio id="ses" class="clip" src="assets/ses/s16.wav" data-start="0" data-duration="6.94" data-volume="1" data-track-index="10"></audio>
+    <audio id="sfx-1" class="clip" src="assets/sfx/whoosh-medium-soft.wav" data-start="0.28" data-duration="0.7" data-volume="0.35" data-track-index="11"></audio>
+    <audio id="sfx-2" class="clip" src="assets/sfx/swish-soft.wav" data-start="1.06" data-duration="0.45" data-volume="0.3" data-track-index="12"></audio>
+    <audio id="sfx-3" class="clip" src="assets/sfx/impact-heavy-firm.wav" data-start="1.84" data-duration="0.6" data-volume="0.45" data-track-index="13"></audio>
+    <audio id="sfx-4" class="clip" src="assets/sfx/swish-soft.wav" data-start="2.80" data-duration="0.45" data-volume="0.3" data-track-index="14"></audio>
+    <audio id="sfx-5" class="clip" src="assets/sfx/swish-soft.wav" data-start="3.44" data-duration="0.45" data-volume="0.3" data-track-index="11"></audio>
+    <audio id="sfx-6" class="clip" src="assets/sfx/impact-medium-soft.wav" data-start="3.84" data-duration="0.4" data-volume="0.35" data-track-index="12"></audio>
+    <audio id="sfx-7" class="clip" src="assets/sfx/whoosh-fast-medium.wav" data-start="4.46" data-duration="0.6" data-volume="0.35" data-track-index="13"></audio>
+    <audio id="sfx-8" class="clip" src="assets/sfx/props-page-turn.wav" data-start="5.60" data-duration="0.7" data-volume="0.35" data-track-index="14"></audio>
+    <audio id="sfx-9" class="clip" src="assets/sfx/impact-light-hard.wav" data-start="6.22" data-duration="0.35" data-volume="0.3" data-track-index="11"></audio>
+
+    <!-- ortak desenler: yarım ton noktaları -->
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <pattern id="nokta" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.5" fill="#181313"/></pattern>
+        <pattern id="nokta2" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" fill="#181313"/></pattern>
+      </defs>
+    </svg>
+
+    <div id="kam">
+      <!-- X gönderileri (perde + iş kartı geldiğinde kasıtlı olarak arkada kalır) -->
+      <div id="tw1" class="tw" style="top:112px" data-layout-allow-occlusion="true">
+        <div class="ust">
+          <img class="av" src="assets/img/s1-APompliano-2128330123564707951-avatar.jpg" alt="">
+          <span class="ad">Anthony Pompliano</span><span class="kul">@APompliano</span>
+          <span class="cevrildi">(Çevrildi)</span>
+          <svg class="x" viewBox="0 0 24 24"><path fill="#181313" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </div>
+        <div class="metin">Mühendislerin bana son birkaç günde Claude'dan Neon'a geçtiklerini bu kadar çabuk söylemeye başlaması çok ilginç.</div>
+        <div class="alt"><span>3 Ara 2026</span>
+          <span class="say"><svg viewBox="0 0 24 24"><path d="M12 20.5C6 16 3 12.5 3 8.8 3 6.2 5 4.3 7.4 4.3c1.8 0 3.5 1.1 4.6 2.7 1.1-1.6 2.8-2.7 4.6-2.7C19 4.3 21 6.2 21 8.8c0 3.7-3 7.2-9 11.7z" fill="none" stroke="#5a4b42" stroke-width="2.2" stroke-linejoin="round"/></svg>1.110</span>
+          <span class="say"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20V9" fill="none" stroke="#5a4b42" stroke-width="2.6" stroke-linecap="round"/></svg>181.211</span>
+        </div>
+      </div>
+
+      <div id="tw2" class="tw" style="top:362px" data-layout-allow-occlusion="true" data-layout-allow-overlap="true">
+        <div class="ust">
+          <img class="av" src="assets/img/s1-VDMatos-2126847828265971934-avatar.jpg" alt="">
+          <span class="ad">Valentin De Matos</span><span class="kul">@VDMatos</span>
+          <span class="cevrildi">(Çevrildi)</span>
+          <svg class="x" viewBox="0 0 24 24"><path fill="#181313" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </div>
+        <div class="metin">Gemini Neon için Claude Max aboneliğimi iptal ettim.</div>
+        <div class="alt"><span>29 Kas 2026</span>
+          <span class="say"><svg viewBox="0 0 24 24"><path d="M12 20.5C6 16 3 12.5 3 8.8 3 6.2 5 4.3 7.4 4.3c1.8 0 3.5 1.1 4.6 2.7 1.1-1.6 2.8-2.7 4.6-2.7C19 4.3 21 6.2 21 8.8c0 3.7-3 7.2-9 11.7z" fill="none" stroke="#5a4b42" stroke-width="2.2" stroke-linejoin="round"/></svg>310</span>
+          <span class="say"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20V9" fill="none" stroke="#5a4b42" stroke-width="2.6" stroke-linecap="round"/></svg>5.765</span>
+        </div>
+      </div>
+
+      <div id="tw3" class="tw" style="top:542px" data-layout-allow-occlusion="true" data-layout-allow-overlap="true">
+        <div class="ust">
+          <img class="av" src="assets/img/s1-pupposandro-2124862280089080084-avatar.jpg" alt="">
+          <span class="ad">Sandro</span><span class="kul">@pupposandro</span>
+          <span class="cevrildi">(Çevrildi)</span>
+          <svg class="x" viewBox="0 0 24 24"><path fill="#181313" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </div>
+        <div class="metin">Şirketteki tüm Claude aboneliklerini iptal ettik.<br>Bundan sonra yalnız Gemini Ultra. Neon gerçekten çok iyi.<br>Asla geri dönmüyoruz.</div>
+        <div class="alt"><span>23 Kas 2026</span>
+          <span class="say"><svg viewBox="0 0 24 24"><path d="M12 20.5C6 16 3 12.5 3 8.8 3 6.2 5 4.3 7.4 4.3c1.8 0 3.5 1.1 4.6 2.7 1.1-1.6 2.8-2.7 4.6-2.7C19 4.3 21 6.2 21 8.8c0 3.7-3 7.2-9 11.7z" fill="none" stroke="#5a4b42" stroke-width="2.2" stroke-linejoin="round"/></svg>442</span>
+          <span class="say"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20V9" fill="none" stroke="#5a4b42" stroke-width="2.6" stroke-linecap="round"/></svg>11.303</span>
+        </div>
+      </div>
+
+      <!-- geçiş oku -->
+      <svg id="ok" viewBox="0 0 1920 1080">
+        <path id="ok-yol" d="M918 470 C1040 470 1150 285 1338 280" fill="none" stroke="#181313" stroke-width="5" stroke-linecap="round"/>
+        <path id="ok-uc" d="M1314 260 L1342 280 L1312 298" fill="none" stroke="#181313" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+      </svg>
+      <div id="soru" data-layout-allow-occlusion="true">?</div>
+
+      <!-- Neon rozeti: Gemini simgesi -->
+      <svg id="rozet" viewBox="0 0 240 240">
+        <rect x="8" y="8" width="224" height="224" rx="42" fill="#FBF4EA" stroke="#6E0DB0" stroke-width="10"/>
+        <image href="assets/img/gemini-resmi.png" x="42.5" y="42.5" width="155" height="155"/>
+      </svg>
+      <div id="rozet-ad" data-layout-allow-occlusion="true">Neon</div>
+
+      <!-- Neon notları -->
+      <div id="not1" class="not" style="top:500px" data-layout-allow-occlusion="true">
+        <span class="zaman">0:05</span>
+        <svg class="ikon" viewBox="0 0 60 60">
+          <path d="M6 30 Q30 8 54 30 Q30 52 6 30 Z" fill="#FBF4EA" stroke="#181313" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="30" cy="30" r="10" fill="url(#nokta2)" stroke="#181313" stroke-width="3"/>
+          <circle cx="30" cy="30" r="4" fill="#181313"/>
+        </svg>
+        <span class="etk">gözüm</span>
+        <svg class="tik" viewBox="0 0 60 60"><path id="tik1" d="M12 32 L25 44 L48 16" fill="none" stroke="#181313" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div id="not2" class="not" style="top:650px" data-layout-allow-occlusion="true">
+        <span class="zaman">0:09</span>
+        <svg class="ikon" viewBox="0 0 60 60">
+          <path d="M20 20 C20 6 46 4 46 24 C46 36 34 38 33 48 C32 56 22 58 19 50" fill="none" stroke="#181313" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M28 25 C28 17 38 17 38 25 C38 31 32 32 31 37" fill="none" stroke="#181313" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="etk">kulağım</span>
+        <svg class="tik" viewBox="0 0 60 60"><path id="tik2" d="M12 32 L25 44 L48 16" fill="none" stroke="#181313" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- HAYIR damgası -->
+      <div id="damga" data-layout-allow-occlusion="true" data-layout-allow-overlap="true"></div>
+    </div>
+
+    <div id="kaynak" data-layout-allow-occlusion="true">Kaynak: X · @APompliano · @VDMatos · @pupposandro</div>
+
+    <div id="perde" data-layout-allow-occlusion="true"></div>
+
+    <!-- iş kartı: soru, sonra yorum kutusuna dönüşür -->
+    <div id="is" data-layout-allow-occlusion="true">
+      <div class="sekme"><i></i>senin işin</div>
+      <div class="soru"><span class="vurgu">Hangi işi<svg class="kalem" id="k-hangi" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,30 100,0 98,100 1,85"/></svg></span> devrettin?</div>
+      <div id="cizgi"></div>
+      <div id="yorum">
+        <svg class="avatar" viewBox="0 0 84 84">
+          <circle cx="42" cy="42" r="38" fill="#FBF4EA" stroke="#181313" stroke-width="4"/>
+          <circle cx="42" cy="34" r="12" fill="url(#nokta2)" stroke="#181313" stroke-width="4"/>
+          <path d="M20 68 C24 52 60 52 64 68" fill="url(#nokta2)" stroke="#181313" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="giris">
+          <span id="yazi"><span class="h">Y</span><span class="h">o</span><span class="h">r</span><span class="h">u</span><span class="h">m</span><span class="h">a</span><span class="h">&nbsp;</span><span class="vurgu"><span class="h">y</span><span class="h">a</span><span class="h">z</span><svg class="kalem" id="k-yaz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,30 100,0 98,100 1,85"/></svg></span></span><span id="imlec"></span>
+        </div>
+        <div id="gonder"><svg viewBox="0 0 60 60"><path d="M12 30 L46 30 M32 16 L46 30 L32 44" fill="none" stroke="#FBF4EA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+
+    <canvas id="doku" width="1920" height="1080"></canvas>
+  </div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="assets/ortak.js"></script>
+  <script>
+    const { E, P, EP, $ } = Ortak;
+    const lerp = (a, b, p) => a + (b - a) * p;
+
+    // Tüm zamanlar saniye (sahne-yerel). Her ipucu konuşulan kelimeye ~0.1 s önce düşer.
+    const C = {
+      tw1: 0.28,    // "Herkes" (0.40): gönderiler soldan gelir
+      tw2: 0.34,
+      tw3: 0.40,
+      kaynak: 0.50, // kaynak şeridi gönderilerle
+      rozet: 0.70,  // "neon" (0.80): Neon rozeti
+      ok: 1.06,     // "geçiyor" (1.16): ok gönderilerden rozete çizilir
+      soru: 1.42,   // "mu?" (1.52): soru işareti
+      hayir: 1.84,  // "Hayır." (1.84): damga temas anı (iniş 1.74'te başlar)
+      ama: 2.32,    // "Ama" (2.42): gönderiler ve ok geri çekilir
+      goz: 2.80,    // "gözümü" (2.90): göz notu
+      kulak: 3.44,  // "kulağımı" (3.54): kulak notu
+      devret: 3.72, // "devrettim." (3.82): Neon'a vurgu yakınlaşması + tikler
+      sen: 4.46,    // "Sen" (4.58): perde + iş kartı uçar, yakınlaşma geri
+      hangi: 4.86,  // "işi" (4.96): mor kalem "Hangi işi" altına
+      yorum: 5.60,  // "Yoruma" (5.74): kart yorum kutusuna dönüşür
+      yazY: 5.78,   // "Yoruma" yazılır
+      yaz: 5.98,    // "yaz." (5.98): "yaz" yazılır, kalem altına
+      gonder: 6.22, // "yaz." bitişi (6.20): gönder düğmesi tıklanır
+      son: 6.94     // ses kuyruğu + sessiz bekleme
+    };
+
+    // Ok ve tik uzunlukları (deterministik, bir kez)
+    const okYol = $('ok-yol'), okL = okYol.getTotalLength();
+    okYol.style.strokeDasharray = okL;
+    const tik1 = $('tik1'), tik2 = $('tik2'), tikL = tik1.getTotalLength();
+    tik1.style.strokeDasharray = tikL; tik2.style.strokeDasharray = tikL;
+
+    // Damga
+    $('damga').innerHTML = Ortak.damgaSVG('HAYIR', 440, 150, 84);
+
+    // Yazı karakter eşikleri: "Yoruma" + boşluk + "yaz"
+    const harfler = [...document.querySelectorAll('#yazi .h')];
+    const yaziOnAlim = 0.30;
+    const esik = [0, 1, 2, 3, 4, 5].map(i => C.yazY + i * 0.036)
+      .concat([C.yaz - 0.01, C.yaz, C.yaz + 0.06, C.yaz + 0.12]).map(t => t - yaziOnAlim);
+
+    window.seek = function (t) {
+      // Kamera: yavaş kayma 1.00 -> 1.03, "devrettim"de Neon'a vurgu yakınlaşması
+      const d = 1 + 0.03 * P(t, 0, C.son);
+      const zi = EP(t, C.devret, C.devret + 0.68), zo = EP(t, C.sen, C.sen + 0.7);
+      const zp = zi * (1 - zo);
+      const s = lerp(d, 1.04, zp);
+      const fx = lerp(960, 560, zp), fy = lerp(540, 480, zp);
+      const kam = $('kam');
+      kam.style.transform = `translate(${fx * (1 - s)}px, ${fy * (1 - s)}px) scale(${s})`;
+      const arka = 1 - EP(t, C.sen, C.sen + 0.45);
+      kam.style.opacity = arka;
+
+      const dim = EP(t, C.ama, C.ama + 0.5);
+
+      // Gönderiler
+      [['tw1', C.tw1, -1.4], ['tw2', C.tw2, 1.1], ['tw3', C.tw3, -0.7]].forEach(([id, a, r]) => {
+        const el = $(id), p = EP(t, a, a + 0.45);
+        el.style.opacity = p * (1 - 0.45 * dim);
+        el.style.transform = `translate(${(1 - p) * -70}px, ${(1 - p) * 24}px) rotate(${r}deg)`;
+      });
+      const kaynak = $('kaynak');
+      kaynak.style.opacity = Ortak.gir(kaynak, t, C.kaynak, 0.5) * arka;
+
+      // Neon rozeti
+      const pr = EP(t, C.rozet, C.rozet + 0.5);
+      $('rozet').style.opacity = pr;
+      $('rozet').style.transform = `translateY(${(1 - pr) * 24}px) scale(${0.88 + 0.12 * pr})`;
+      Ortak.gir($('rozet-ad'), t, C.rozet + 0.1, 0.5);
+
+      // Ok + soru işareti
+      okYol.style.strokeDashoffset = okL * (1 - EP(t, C.ok, C.ok + 0.45));
+      okYol.style.opacity = 1 - 0.6 * dim;
+      $('ok-uc').setAttribute('opacity', P(t, C.ok + 0.38, C.ok + 0.48) * (1 - 0.6 * dim));
+      const ps = EP(t, C.soru, C.soru + 0.35);
+      $('soru').style.opacity = ps * (1 - 0.6 * dim);
+      $('soru').style.transform = `translateY(${(1 - ps) * 24}px) scale(${0.7 + 0.3 * ps})`;
+
+      // HAYIR damgası
+      Ortak.damgaBas($('damga'), t, C.hayir, -8);
+
+      // Neon notları
+      [['not1', C.goz, -1.2], ['not2', C.kulak, 0.9]].forEach(([id, a, r]) => {
+        const el = $(id), p = EP(t, a, a + 0.42);
+        el.style.opacity = p;
+        el.style.transform = `translate(${(1 - p) * 50}px, ${(1 - p) * 24}px) rotate(${r}deg)`;
+      });
+      tik1.style.strokeDashoffset = tikL * (1 - EP(t, C.devret + 0.2, C.devret + 0.5));
+      tik2.style.strokeDashoffset = tikL * (1 - EP(t, C.devret + 0.32, C.devret + 0.62));
+
+      // Perde + iş kartı
+      $('perde').style.opacity = 0.74 * EP(t, C.sen, C.sen + 0.45);
+      const pk = EP(t, C.sen, C.sen + 0.45);
+      const kutuHazir = C.yazY - yaziOnAlim;
+      const m = EP(t, kutuHazir - 0.24, kutuHazir);
+      const is = $('is');
+      is.style.opacity = P(t, C.sen, C.sen + 0.2);
+      is.style.top = lerp(375, 300, m) + 'px';
+      is.style.height = lerp(330, 480, m) + 'px';
+      is.style.transform = `translate(${(1 - pk) * -300}px, ${(1 - pk) * 240}px) rotate(${lerp(-10, -1, pk) + 0.5 * m}deg)`;
+      $('k-hangi').style.transform = `scaleX(${EP(t, C.hangi, C.hangi + 0.5)})`;
+
+      // Yorum kutusu
+      const yorumGiris = C.yorum + 0.05 - yaziOnAlim;
+      $('cizgi').style.transform = `scaleX(${EP(t, yorumGiris, yorumGiris + 0.35)})`;
+      Ortak.gir($('yorum'), t, kutuHazir, 0.35);
+      harfler.forEach((h, i) => { h.style.display = t >= esik[i] ? 'inline' : 'none'; });
+      $('k-yaz').style.transform = `scaleX(${EP(t, C.yaz + 0.02 - yaziOnAlim, C.yaz + 0.47 - yaziOnAlim)})`;
+      const yanip = t < C.gonder || Math.floor((t - C.gonder) * 2.4) % 2 === 0;
+      $('imlec').style.opacity = yanip ? 1 : 0;
+      const pg = P(t, C.gonder, C.gonder + 0.32);
+      $('gonder').style.transform = `scale(${1 + 0.16 * Math.sin(Math.PI * pg)})`;
+      $('gonder').firstElementChild.style.transform = `translateX(${6 * Math.sin(Math.PI * pg)}px)`;
+    };
+
+    Ortak.doku();
+    const resimler = [...document.images].map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = r; im.onerror = r; }));
+    Promise.all([document.fonts.ready, ...resimler]).then(() => {
+      seek(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: C.son, ease: "none", onUpdate() { window.seek(tl.time()); } }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    });
+  </script>
+</body>
+</html>
+ 

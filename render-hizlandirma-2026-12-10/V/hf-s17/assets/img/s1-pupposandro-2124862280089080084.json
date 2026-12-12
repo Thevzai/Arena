@@ -1,0 +1,65 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/pupposandro/status/2124862280089080084",
+  "id": "2124862280089080084",
+  "text": "Cancelled every Claude sub across our company. \nGemini Ultra only from now on. Neon is just too good.\n\nNever going back.",
+  "raw_text": {
+   "text": "Cancelled every Claude sub across our company. \nGemini Ultra only from now on. Neon is just too good.\n\nNever going back.",
+   "display_text_range": [
+    0,
+    120
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "pupposandro",
+   "url": "https://x.com/pupposandro",
+   "id": "1385879761210195968",
+   "followers": 6469,
+   "following": 1803,
+   "likes": 27397,
+   "media_count": 158,
+   "name": "Sandro",
+   "description": "Building @luceboxai (YC W27)\nFormer co-founder Cua (YC P25), previously Notion",
+   "raw_description": {
+    "text": "Building @luceboxai (YC W27)\nFormer co-founder Cua (YC P25), previously Notion",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1385879761210195968/1775086607",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2039487161825734656/TeyWkb5n_200x200.jpg",
+   "joined": "Sat Apr 24 08:55:49 +0000 2021",
+   "protected": false,
+   "website": {
+    "url": "http://www.lucebox.com",
+    "display_url": "lucebox.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 23,
+  "retweets": 17,
+  "likes": 442,
+  "bookmarks": 20,
+  "quotes": 6,
+  "created_at": "Mon Nov 23 13:47:00 +0000 2026",
+  "created_timestamp": 1795441620,
+  "views": 11303,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "en",
+  "replying_to": null,
+  "replying_to_status": null,
+  "source": "Twitter Web App",
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

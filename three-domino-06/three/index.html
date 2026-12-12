@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>THEVZ · Three.js domino</title>
+
+<style>
+  @font-face { font-family:Satoshi; font-weight:500; src:url("assets/fonts/Satoshi-Medium.ttf"); }
+  @font-face { font-family:Satoshi; font-weight:700; src:url("assets/fonts/Satoshi-Bold.ttf"); }
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:transparent; }
+  #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#F4E2CF; }
+  #root.transparent { background:transparent; }
+  canvas { position:absolute; inset:0; width:1920px; height:1080px; }
+</style>
+<script src="vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <canvas id="webgl" width="1920" height="1080"></canvas>
+  <canvas id="etiket" width="1920" height="1080"></canvas>
+</div>
+<script type="module">
+import { prepareDomino } from './domino.mjs';
+
+prepareDomino().then(() => {
+  const duration = 6;
+  const timeline = gsap.timeline({ paused: true });
+  timeline.to({ step: 0 }, { step: 1, duration, ease: 'none', onUpdate() { window.seek(timeline.time()); } });
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = timeline;
+  window.__ready = true;
+}).catch(error => {
+  window.__dominoError = error.message;
+  console.error(error);
+});
+</script>
+</body>
+</html>

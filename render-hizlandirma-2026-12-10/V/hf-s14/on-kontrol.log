@@ -1,0 +1,7 @@
+TAMAM    ses süresi: sahne 18.63 sn, ses s14.wav 18.63 sn
+HATA     hyperframes check (CLI 0.9.104, çıkış 1): 1 hata, 2 uyarı
+          lint negative_z_index `z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itsel
+          lint multiple_root_compositions Multiple root-level HTML files with data-composition-id: index.agy.html, index.html, index.iskelet.html. The runtime may discover both as entry points, causing 
+          craft line_unread The film's last line "sonuç:" (1 word) is on screen 1.56 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s
+TAMAM    snapshot 0,9.3,18.5 → C:\Users\kullanici\Documents\Akıl\_codex-cikti\09-uzun-gemini-son-ay\hf-s14\out\snap (contact-sheet.jpg'yi aç)
+SONUÇ: KALDI · atlanan: yok

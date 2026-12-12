@@ -1,0 +1,7 @@
+Working folder: this folder. Write only here. Use your built-in image generation (newest model, highest quality) as an EDIT of the existing image `O1.png` (also open `ref-maskot.png` and `ref-stil.png` for identity and style). Save the result as `O1-v2.png` (landscape 1536x1024). Do NOT overwrite O1.png.
+
+Fix ONLY these defects, keep everything else identical (the split composition, grey crude left half, polished purple right half, the mascot's face, hair, pose and position, the empty dark top 25% for labels, flat 2D comic style):
+1. The winding path on the right hill turns salmon/pink in its lower half. Make the whole path a warm amber/golden glow from top to bottom (like its top part). No pink, no magenta anywhere.
+2. Both hills end in a flat horizontal cut line near the bottom, so they look like they hang in empty space. Instead, give each hill the underside of a floating island: a rough rocky underside tapering downward (grey rock on the left island, dark violet rock on the right island), fully inside the frame, ending above the bottom 8% of the canvas.
+3. The mascot's hand resting on his hip must read clearly with a visible thumb and fingers (five digits), no blurry fade at the bottom of the hand.
+No text, letters, numbers, logos, frames. No blue, cyan or pink. Keep the bottom-right corner (right 18% x bottom 13%) dark and quiet. One generation (one retry only if clearly broken). Write `rapor-v2.md`: what changed and any remaining defect.

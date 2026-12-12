@@ -1,0 +1,463 @@
+OpenAI Codex v0.172.0
+--------
+workdir: C:\Users\kullanici\Documents\Codex\cikti\test-20x-kapak\O2
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR, C:\Users\kullanici\Documents\Kanal-Video]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a26079-2d31-79d3-99d8-b6a4a2a4897c
+--------
+user
+Create ONE text-free YouTube thumbnail illustration for the THEVZ channel. Video topic (test): the creator reworked the same mobile game 20 times in a row; version 1 was bad, each pass improved it until version 20.
+
+Use your built-in image generation (newest model, highest quality). Open both reference images first:
+- `ref-maskot.png` = the exact mascot identity: stylized blocky marble Greek statue character, square blocky curls, chunky blocky beard, tired half-closed eyes with high pupils, angular nose, ONE purple sash. Stylized comic character, NOT a realistic Greek statue, NOT 3D render.
+- `ref-stil.png` = the channel's latest published cover style: FLAT 2D comic illustration, thick near-black ink outlines, lilac-tinted marble skin with light stipple shading, purple sash, dark plum background with soft gradient darkening to the edges, a violet rim light / halo around the mascot. Its headphones, star logo and waveform are specific to that video and must be ABSENT.
+
+Fixed rules for every image:
+- Mascot: flat 2D comic, same face/hair/beard/proportions as the reference; two clearly visible eyes; hands either out of frame or with exactly five fingers; nothing of the head or hair cut by the frame edge; keep 30 px from every edge.
+- Colours: dark plum/near-black background, main colour purple (#6E0DB0 family), lilac and white. NO blue, NO cyan, NO pink. Game screens use purple/violet/warm amber tones only.
+- One clear idea: mascot + at most ONE main object. Low clutter, readable at 168 px wide.
+- Absolutely NO text, letters, numbers, UI labels, logos, watermarks, frames, borders, bracket or corner marks anywhere (text is added later by code).
+- No plastic look, no random sparkles, no particle confetti.
+- Keep the bottom-right corner (right 18% x bottom 13% of the canvas) empty and dark: a duration badge covers it.
+- Canvas landscape 1536x1024; it will be center-cropped to 16:9, so keep everything important inside the central 84% of the height.
+
+One generation only (one retry only if clearly broken). Save the image with exactly the file name given below in this folder. Write nowhere else. Then write `rapor.md`: file name, pixel size, and any defect you see (finger count, eyes, cut hair, blue/pink, text in image).
+
+THIS IMAGE (O2):
+File name: `O2.png`. Unusual scale. A huge chunky staircase of 20 blocky steps rises from the bottom-LEFT-centre to the upper RIGHT. The lowest steps are dull cracked grey stone; step by step they become cleaner and more purple, the top steps polished and glowing violet.
+A SMALL mascot (full body, about 22% of the canvas height, both feet and sandals visible) stands on the top step near the upper right, looking back down at the long climb, tired. 
+Keep the TOP-LEFT area (left 50% x top 50%) empty and dark for type. Bottom-right corner quiet (the staircase base must start left of it).
+
+hook: SessionStart
+hook: SessionStart Completed
+codex
+Önce iki referansı açacağım. Ardından imagegen becerisiyle tek bir O2 görseli üretecek, kaydedilen PNG’yi inceleyip bulguları `rapor.md` dosyasına yazacağım.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/kullanici/.codex/skills/.system/imagegen/SKILL.md'" in C:\Users\kullanici\Documents\Codex\cikti\test-20x-kapak\O2
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'single generation|one attempt|20x|rapor.md|generated raster' 'C:/Users/kullanici/.codex/memories/MEMORY.md'" in C:\Users\kullanici\Documents\Codex\cikti\test-20x-kapak\O2
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Name -Force' in C:\Users\kullanici\Documents\Codex\cikti\test-20x-kapak\O2
+ succeeded in 790ms:
+istem.md
+log.txt
+ref-maskot.png
+ref-stil.png
+
+ succeeded in 830ms:
+901:- `06-uzun-opus-56/render_paralel.ps1` used `-Isci 5`, `-Parca 10`, `-Toplam 600`; `capture.mjs` captured 1920x1080/30 fps via Edge CDP, with fresh Edge per chunk to mitigate hangs. [Task 1]
+1092:- when editing supplied artwork, the user said "EDIT an existing banner artwork," "Do NOT regenerate from scratch," and "One attempt, finish quickly" -> use one localized image-to-image pass on the supplied base; do not explore replacement generations. [Task 1]
+1145:- banner-v4, art-1-yari-robot.png, art-2-orkestra.png, art-3-dusunce-oyun.png, System.Drawing, Copy-Item -LiteralPath, 2135x736, one attempt, view_image
+1169:- when the user says "Generate ONE banner image" or "ONE image," "single generation attempt," and "finish quickly" -> make one built-in raster generation call, avoid variants/iteration unless clearly broken, and limit writes to the named asset/folder. [Task 1][Task 3]
+
+ succeeded in 858ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+codex
+İlk görselde 21 basamak saydım. Ayrıca 16:9 orta kırpma maskotun saçını ve gözlerini kesiyor. Bu iki sorun için izin verdiğin tek yeniden denemeyi kullanıyorum.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Copy-Item -LiteralPath 'C:/Users/kullanici/.codex/generated_images/01a26079-2d31-79d3-99d8-b6a4a2a4897c/exec-1c074eea-96e7-4571-b9cf-388c36c1db6f.png' -Destination 'O2.png'
+Add-Type -AssemblyName System.Drawing
+"'$art = [Drawing.Image]::FromFile((Resolve-Path -LiteralPath '"'O2.png').Path)
+Write-Output ('{0}x{1}' -f "'$art.Width,$art.Height)
+$small = New-Object Drawing.Bitmap 168,95
+$g = [Drawing.Graphics]::FromImage($small)
+$g.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+$g.DrawImage($art,[Drawing.Rectangle]::new(0,0,168,95),[Drawing.Rectangle]::new(0,80,1536,864),[Drawing.GraphicsUnit]::Pixel)
+$stream = New-Object IO.MemoryStream
+$small.Save($stream,[Drawing.Imaging.ImageFormat]::Png)
+[Convert]::ToBase64String($stream.ToArray())
+$stream.Dispose()
+$g.Dispose()
+$small.Dispose()
+$art.Dispose()' in C:\Users\kullanici\Documents\Codex\cikti\test-20x-kapak\O2
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -C 12 'single generation attempt' 'C:/Users/kullanici/.codex/memories/MEMORY.md'" in C:\Users\kullanici\Documents\Codex\cikti\test-20x-kapak\O2
+ succeeded in 167ms:
+1157-## Task 5: Generate titled and untitled nthevz ultra-wide banners, success with color limits
+1158-
+1159-### rollout_summary_files
+1160-
+1161-- rollout_summaries/2026-11-22T11-24-07-XVC1-generate_nthevz_ultrawide_banner_variants.md (cwd=\\?\C:\Users\kullanici\Documents\Akıl, rollout_path=\\?\C:\Users\kullanici\.codex\sessions\2026\11\22\rollout-2026-11-22T14-24-07-01a202ff-cb9a-7e12-8a21-7d3334d09bf1.jsonl, updated_at=2026-11-23T20:11:56+00:00, thread_id=01a202ff-cb9a-7e12-8a21-7d3334d09bf1, cropped/resized; tiny yellowish pixels remained)
+1162-
+1163-### keywords
+1164-
+1165-- nthevz, banner-A-baslikli.png, banner-B-basliksiz.png, 2560x423, Hapton, deneme, no yellow, localized title removal
+1166-
+1167-## User preferences
+1168-
+1169:- when the user says "Generate ONE banner image" or "ONE image," "single generation attempt," and "finish quickly" -> make one built-in raster generation call, avoid variants/iteration unless clearly broken, and limit writes to the named asset/folder. [Task 1][Task 3]
+1170-- when the user requires exact filenames, an empty left 40%, no text/logos/forbidden objects, or exact text -> treat every constraint as a deliverable; open the saved image and report verified dimensions plus visual/text deviations candidly. [Task 1][Task 2][Task 3]
+1171-- when the user says "image generation only; no project code," gives exact output names, and says "NO TEXT anywhere" -> do not substitute SVG/canvas/code; preserve the named files and inspect for text-like artifacts, mascot drift, extra limbs/fingers, and crop framing. [Task 4]
+1172-- when requesting image artwork, the user specified built-in image generation and "not code-drawn vector" -> use the raster generator, not SVG/canvas/filter substitutes. [Task 2][Task 3]
+1173-
+1174-- when the user requires a second variant to preserve the same scene with only its title removed, use localized editing and keep reference images untouched; verify each saved output. [Task 5]
+1175-
+1176-## Reusable knowledge
+1177-
+1178-- Built-in `image_gen` sources land under `$CODEX_HOME\generated_images\<rollout-id>`; copy or resample the final asset into the requested project destination, then reopen that saved artifact with `view_image`. PowerShell `System.Drawing` can enforce `2135x736`. [Task 3]
+1179-- For strict black/white banner output, Pillow validation should assert `size == (2135,736)`, binary values `{0,255}`, and `crop((0,0,854,736)).getbbox() is None`; this validates pixels, not semantic content. [Task 2]
+1180-- If no built-in `image_gen` capability is exposed, do not silently use a CLI/API fallback; it requires explicit user authorization and an API key. No output dimensions or visual compliance can be claimed until files are actually generated, copied, and inspected. [Task 4]
+1181-- In this checkout, hardcoded shell/Python absolute paths mangled `Akıl` to `Akıl`; build a Unicode-safe path from `Path.cwd()` or use PowerShell `Copy-Item -LiteralPath`. [Task 2][Task 3]
+
+ succeeded in 312ms:
+1536x1024
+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
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+# O2 görsel kontrolü
+
+- Dosya: "'`O2.png`
+- Boyut: 1536 × 1024 piksel (PNG).
+- Basamak: Zirve dahil 18 basamak görünüyor. Hedef 20 idi.
+- Ölçek: Maskot saçtan sandalete yaklaşık 320 piksel, tuval yüksekliğinin %31'"'i. Hedef yaklaşık %22 idi.
+- Maskot: İki yarı kapalı göz ve iki sandalet görünüyor. Eller gövdenin arkasında, parmaklar görünmüyor. Saç ve ayaklar 16:9 orta kırpmada tamamen kadrajda.
+- Renk: Mavi ve camgöbeği görünmüyor. En parlak üst basamak kenarlarında pembeye çalan mor vurgular var.
+- Yazı: Metin, sayı, logo ve filigran görünmüyor.
+- Kadraj: Sol üst metin alanı ve sağ alt süre rozeti alanı boş ve koyu. 168 piksel genişlikte merdivenin yönü ve maskotun silueti seçiliyor, yüz ayrıntıları küçülüyor.
+- Üretim: Yerleşik görsel üreticiyle ilk deneme ve izin verilen tek tekrar yapıldı. İlk denemede 21 basamak vardı ve 16:9 kırpma maskotun başını kesiyordu. Kırpmada figürü ve merdiveni tam tutan tekrar kaydedildi.
+'@ | Set-Content -LiteralPath 'rapor.md' -Encoding utf8
+Get-Item -LiteralPath 'O2.png','rapor.md' | Select-Object Name,Length" in C:\Users\kullanici\Documents\Codex\cikti\test-20x-kapak\O2
+ succeeded in 228ms:
+
+Name      Length
+----      ------
+O2.png   1608748
+rapor.md    1012
+
+
+
+codex
+[O2.png](C:/Users/kullanici/Documents/Codex/cikti/test-20x-kapak/O2/O2.png) dosyasını 1536 × 1024 piksel olarak kaydettim. İlk denemede 16:9 kırpma maskotun başını kestiği için izin verdiğin tek tekrarı kullandım. Kaydedilen görselde maskot ve merdiven kırpmaya tamamen sığıyor. Görselde yazı yok.
+
+Üç sapma kaldı. Merdivende 20 yerine 18 basamak görünüyor, maskot tuval yüksekliğinin yaklaşık %31’ini kaplıyor ve üst basamakların parlak kenarları pembeye çalıyor. [rapor.md](C:/Users/kullanici/Documents/Codex/cikti/test-20x-kapak/O2/rapor.md)
+
+
+hook: Stop
+hook: Stop Completed
+tokens used
+48.323
+[O2.png](C:/Users/kullanici/Documents/Codex/cikti/test-20x-kapak/O2/O2.png) dosyasını 1536 × 1024 piksel olarak kaydettim. İlk denemede 16:9 kırpma maskotun başını kestiği için izin verdiğin tek tekrarı kullandım. Kaydedilen görselde maskot ve merdiven kırpmaya tamamen sığıyor. Görselde yazı yok.
+
+Üç sapma kaldı. Merdivende 20 yerine 18 basamak görünüyor, maskot tuval yüksekliğinin yaklaşık %31’ini kaplıyor ve üst basamakların parlak kenarları pembeye çalıyor. [rapor.md](C:/Users/kullanici/Documents/Codex/cikti/test-20x-kapak/O2/rapor.md)
+
+

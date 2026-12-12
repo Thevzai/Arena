@@ -1,0 +1,95 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/APompliano/status/2128330123564707951",
+  "id": "2128330123564707951",
+  "text": "It is fascinating how quickly engineers are telling me they have switched from Claude to Neon in the last few days.",
+  "raw_text": {
+   "text": "It is fascinating how quickly engineers are telling me they have switched from Claude to Neon in the last few days.",
+   "display_text_range": [
+    0,
+    115
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "APompliano",
+   "url": "https://x.com/APompliano",
+   "id": "339061487",
+   "followers": 2443794,
+   "following": 8408,
+   "likes": 327034,
+   "media_count": 8291,
+   "name": "Anthony Pompliano 🌪",
+   "description": "Entrepreneur, investor, and lifelong learner.\n\nDaily writing: http://pompletter.com\nWebsite: http://anthonypompliano.com\nMy second book: http://pompbook.com",
+   "raw_description": {
+    "text": "Entrepreneur, investor, and lifelong learner.\n\nDaily writing: https://t.co/tpCu2xhIBx\nWebsite: https://t.co/aof319cnW2\nMy second book: https://t.co/2W94vXav7i",
+    "facets": [
+     {
+      "type": "url",
+      "indices": [
+       62,
+       85
+      ],
+      "original": "https://t.co/tpCu2xhIBx",
+      "replacement": "http://pompletter.com",
+      "display": "pompletter.com"
+     },
+     {
+      "type": "url",
+      "indices": [
+       95,
+       118
+      ],
+      "original": "https://t.co/aof319cnW2",
+      "replacement": "http://anthonypompliano.com",
+      "display": "anthonypompliano.com"
+     },
+     {
+      "type": "url",
+      "indices": [
+       135,
+       158
+      ],
+      "original": "https://t.co/2W94vXav7i",
+      "replacement": "http://pompbook.com",
+      "display": "pompbook.com"
+     }
+    ]
+   },
+   "location": "New York City",
+   "banner_url": "https://pbs.twimg.com/profile_banners/339061487/1656866742",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1547787118243561478/PxWzJo1H_200x200.jpg",
+   "joined": "Wed Jul 20 14:43:36 +0000 2011",
+   "protected": false,
+   "website": {
+    "url": "https://www.pompletter.com",
+    "display_url": "pompletter.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 83,
+  "retweets": 25,
+  "likes": 1110,
+  "bookmarks": 91,
+  "quotes": 6,
+  "created_at": "Thu Dec 03 03:26:58 +0000 2026",
+  "created_timestamp": 1796268418,
+  "views": 181211,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "en",
+  "replying_to": null,
+  "replying_to_status": null,
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

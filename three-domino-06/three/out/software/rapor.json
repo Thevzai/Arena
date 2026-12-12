@@ -1,0 +1,43 @@
+{
+  "mode": "software",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "startupMs": 1111,
+  "result": [
+    {
+      "frame": 126,
+      "seconds": 4.2,
+      "repeatedPixelsMatch": true,
+      "freshPixelsMatch": true,
+      "cornerAlpha": 0,
+      "transparentPixels": 1894906,
+      "opaquePixels": 167852
+    },
+    {
+      "frame": 15,
+      "seconds": 0.5,
+      "repeatedPixelsMatch": true,
+      "freshPixelsMatch": true,
+      "cornerAlpha": 0,
+      "transparentPixels": 1778834,
+      "opaquePixels": 275514
+    },
+    {
+      "frame": 177,
+      "seconds": 5.9,
+      "repeatedPixelsMatch": true,
+      "freshPixelsMatch": true,
+      "cornerAlpha": 0,
+      "transparentPixels": 1807185,
+      "opaquePixels": 251129
+    },
+    {
+      "frame": 63,
+      "seconds": 2.1,
+      "repeatedPixelsMatch": true,
+      "freshPixelsMatch": true,
+      "cornerAlpha": 0,
+      "transparentPixels": 1810863,
+      "opaquePixels": 245480
+    }
+  ]
+}

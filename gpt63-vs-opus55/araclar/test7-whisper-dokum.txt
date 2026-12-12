@@ -1,0 +1,181 @@
+  18.40-  26.06  Without. The night was cold and wet, but in the small parlour of Laburnum Villa the blinds
+  26.12-  32.98  were drawn, and the fire burned brightly. Father and son were at chess, the former, who possessed
+  32.98-  39.28  ideas about the game involving radical changes, putting his king into such sharp and unnecessary
+  39.28-  44.10  perils that it even provoked comment from the white-haired old lady knitting placidly
+  44.10-  44.78  by the fire.
+  44.78-  50.50  "'Hark at the wind!' said Mr. White, who, having seen a fatal mistake after it was too
+  50.50-  54.74  late, was amiably desirous of preventing his son from seeing it.
+  54.78-  59.94  "'I'm listening,' said the latter, grimly surveying the board as he stretched out his
+  59.94-  60.30  hand.
+  61.00-  61.60  "'Check.'
+  61.60-  65.84  "'I should hardly think that he'd come to-night,' said his father, with his hand
+  65.84-  67.00  poised over the board.
+  68.48-  70.20  "'Meet,' replied the son.
+  70.74-  76.04  "'That's the worst of living so far out,' bawled Mr. White, with sudden and unlooked-for
+  76.04-  76.60  violence.
+  76.60-  82.62  "'Of all the beastly, slushy, out-of-the-way places to live in, this is the worst. Pathways
+  82.62-  88.12  are bog and the roads are torrent. I don't know what people are thinking about. I suppose
+  88.12-  91.46  because only two houses in the road are let they think it doesn't matter.'
+  91.46-  94.98  "'Never mind, dear,' said his wife soothingly.
+  94.98-  96.76  "'Perhaps you'll win the next one.'
+  97.28- 102.46  Mr. White looked up sharply, just in time to intercept a knowing glance between mother
+ 102.46- 109.82  and son. The words died away on his lips, and he hid a guilty grin in his thin grey
+ 109.82- 110.28  beard.
+ 110.64- 117.52  "'There he is,' said Herbert White, as the gate banged too loudly, and heavy footsteps
+ 117.52- 123.84  came towards the door. The old man rose with hospitable haste, and, opening the door,
+ 124.40- 129.04  was heard condoling with the new arrival. The new arrival also condoled with himself,
+ 129.54- 131.12  so that Mrs. White said,
+ 131.40- 136.84  "'Tut, tut,' and coughed gently as her husband entered the room, followed by a tall,
+ 137.02- 140.76  burly man, beady of eye and a ruby-cund of visage.
+ 141.46- 147.62  "'Sergeant Major Morris,' he said, introducing him. The Sergeant Major shook hands, and
+ 147.62- 152.18  taking the proffered seat by the fire, watched contentedly while his host got out
+ 152.18- 158.22  of whiskey and tumblers, and stood a small copper kettle on the fire. At the third glass
+ 158.90- 165.06  his eyes got brighter, and he began to talk. The little family circle regarding with eager
+ 165.06- 170.20  interest this visitor from distant parts, as he squared his broad shoulders in the
+ 170.20- 176.34  chair, and spoke of wild scenes and doughty deeds, of wars and plagues and strange
+ 176.34- 176.80  peoples.
+ 177.62- 182.02  "'Twenty-one years of it,' said Mr. White, nodding at his wife and son.
+ 182.32- 186.58  "'When he went away he was a slip of a youth in the warehouse. Now look at him.'
+ 186.58- 191.00  "'He doesn't look to have taken much harm,' said Mrs. White, politely.
+ 191.52- 194.72  "'I'd like to go to India myself,' said the old man,
+ 194.78- 196.74  "'just to look around a bit, you know.'
+ 196.74- 201.96  "'Better where you are,' said the Sergeant Major, shaking his head. He put down the
+ 201.96- 204.84  empty glass, and, sighing softly, shook it again.
+ 205.36- 210.50  "'I should like to see those old temples, and fakiers, and jugglers,' said the old man.
+ 210.50- 214.82  "'What was that you started telling me the other day, about a monkey's paw, or something,
+ 216.60- 218.26  "'Nothing,' said the soldier hastily.
+ 219.04- 220.88  "'Leastwise, nothing worth hearing.'
+ 220.88- 224.34  "'Monkey's paw?' said Mrs. White, curiously.
+ 224.68- 229.42  "'Well, it's just a bit of what you might call magic, perhaps,' said the Sergeant
+ 229.42- 230.66  Major, offhandedly.
+ 231.54- 237.28  His three listeners leaned forward eagerly. The visitor absent-mindedly put his empty
+ 237.28- 242.42  glass to his lips, and then set it down again. His host filled it for him.
+ 242.74- 246.82  "'To look at,' said the Sergeant Major, fumbling in his pocket,
+ 246.94- 250.54  "'It's just an ordinary little paw, dried to a mummy.'
+ 251.42- 257.20  He took something out of his pocket and proffered it. Mrs. White drew back with a grimace,
+ 257.20- 259.98  but her son, taking it, examined it curiously.
+ 260.50- 266.74  "'And what is there special about it?' inquired Mr. White, as he took it from his son, and,
+ 266.84- 269.22  having examined it, placed it upon the table.
+ 269.52- 273.54  "'It had a spell put on it by an old fakier,' said the Sergeant Major.
+ 273.90- 280.20  "'A very holy man. He wanted to show that fate ruled people's lives, and that those
+ 280.20- 285.72  who interfered with it did so to their sorrow. He put a spell on it, so that three
+ 285.72- 288.82  separate men could each have three wishes from it.'
+ 289.32- 294.36  His manner was so impressive that his hearers were conscious that their light laughter
+ 294.36- 295.48  jarred somewhat.
+ 296.14- 300.70  "'Well, why don't you have three, sir?' said Herbert White cleverly.
+ 301.30- 306.06  The soldier regarded him in the way that middle age is once to regard presumptuous
+ 306.06- 306.46  youth.
+ 307.02- 312.42  "'I have,' he said quietly, and his blotchy face whitened.
+ 312.42- 316.74  "'And did you really have the three wishes granted?' asked Mrs. White.
+ 317.52- 323.22  "'I did,' said the Sergeant Major, and his glass tapped against his strong teeth.
+ 323.64- 327.26  "'And has anybody else wished?' persisted the old lady.
+ 328.10- 332.26  "'The first man had his three wishes, yes,' was the reply.
+ 333.06- 337.80  "'I don't know what the first two were, but the third was for death. That's how
+ 337.80- 338.98  I got the poor.'
+ 338.98- 343.50  His tones were so grave that a hush fell upon the group.
+ 345.02- 349.22  "'If you've had your three wishes, it's no good to you now, then, Morris,' said
+ 349.22- 350.64  the old man at last.
+ 350.78- 354.24  "'What do you keep it for?' the soldier shook his head.
+ 354.96- 357.28  "'Fancy, I suppose,' he said slowly.
+ 357.92- 363.62  "'I did have some idea of selling it, but I don't think I will. It has caused enough
+ 363.62- 368.96  mischief already. Besides, people won't buy. They think it's a fairy-tale, some of them.
+ 368.96- 373.84  And those who do think anything of it want to try it first and pay me afterward.'
+ 374.60- 379.40  "'If you could have another three wishes,' said the old man, eyeing him keenly,
+ 380.08- 381.44  "'would you have them?'
+ 382.00- 383.58  "'I don't know,' said the other.
+ 384.08- 385.12  "'I don't know.'
+ 385.12- 390.92  He took the poor, and, dangling it between his forefinger and thumb, suddenly threw it
+ 390.92- 396.20  upon the fire. White, with a slight cry, stooped down and snatched it off.
+ 396.92- 400.10  "'Better let it burn,' said the soldier, solemnly.
+ 400.68- 403.08  "'If you don't want it, Morris,' said the other,
+ 403.14- 404.24  "'give it to me.'
+ 404.76- 407.34  "'I won't,' said his friend, doggedly.
+ 407.58- 412.78  "'I threw it on the fire. If you keep it, don't blame me for what happens.
+ 413.56- 415.80  Pitch it on the fire again like a sensible man.'
+ 415.80- 420.00  The other shook his head and examined his new possession closely.
+ 420.68- 423.00  "'How do you do it?' he inquired.
+ 423.64- 427.26  "'Hold it up in your right hand and wish aloud,' said the sergeant-major.
+ 427.80- 429.94  "'But I warn you of the consequences.'
+ 429.94- 435.78  "'Sounds like the Arabian Nights,' said Mrs. White, as she rose and began to set the supper.
+ 436.26- 439.52  "'Don't you think you might wish for four pairs of hands for me?'
+ 439.52- 444.94  Her husband drew the talisman from pocket, and then all three burst into laughter,
+ 445.02- 448.56  as the sergeant-major, with a look of alarm on his face, caught him by the arm.
+ 448.56- 451.34  "'If you must wish,' he said gruffly,
+ 451.54- 453.42  "'wish for something sensible.'
+ 453.42- 458.90  Mr. White dropped it back in his pocket, and, placing chairs, motioned his friend to the table.
+ 459.50- 464.92  In the business of supper the talisman was partly forgotten, and afterward the three sat
+ 464.92- 470.38  listening in an enthralled fashion to a second installment of the soldiers' adventures in India.
+ 471.18- 475.84  "'If the tale about the monkey's paw is not more truthful than those he has been telling us,'
+ 475.84- 479.22  said Herbert, as the door closed behind their guest,
+ 479.32- 481.56  just in time for him to catch the last train.
+ 481.66- 483.64  "'We shan't make much out of it.'
+ 483.64- 486.78  "'Did you give him anything for it, father?' inquired Mrs. White,
+ 486.98- 488.58  regarding her husband closely.
+ 488.92- 492.02  "'A trifle,' said he, colouring slightly.
+ 492.40- 496.96  "'He didn't want it, but I made him take it, and he pressed me again to throw it away.'
+ 498.32- 500.80  "'Likely,' said Herbert, with pretended horror.
+ 501.46- 504.28  "'Why, we're going to be rich and famous and happy.
+ 504.74- 506.68  Wish to be an emperor, father, to begin with.
+ 506.92- 508.30  Then you can't be henpecked.'
+ 508.30- 514.16  He darted round the table, pursued by the maligned Mrs. White, armed with an anti-macassar.
+ 515.48- 519.60  Mr. White took the paw from his pocket, and eyed it dubiously.
+ 520.00- 524.16  "'I don't know what to wish for, and that's a fact,' he said slowly.
+ 524.32- 526.88  "'It seems to me I've got all I want.'
+ 527.38- 530.68  "'If you only cleared the house, you'd be quite happy, wouldn't you?'
+ 530.68- 533.02  said Herbert, with his hand on his shoulder.
+ 533.26- 535.24  "'We'll wish for two hundred pounds, then.
+ 535.56- 537.20  That'll just do it.'
+ 537.20- 540.94  His father, smiling shamefaced at his own credulity,
+ 541.40- 544.12  held up the talisman as his son with a solemn face,
+ 544.52- 546.42  somewhat marred by a wink at his mother,
+ 546.90- 551.46  sat down at the piano and struck a few impressive chords.
+ 552.00- 557.66  "'I wish for two hundred pounds,' said the old man distinctly.
+ 558.22- 561.16  A fine crash from the piano greeted the words,
+ 561.46- 563.72  interrupted by a shuddering cry from the old man.
+ 564.26- 565.90  His wife and son ran towards him.
+ 566.36- 571.10  "'It moved,' he cried, with a glance of disgust at the object as it lay on the floor.
+ 571.54- 574.62  "'As I wished, it twisted in my hand like a snake.'
+ 575.26- 578.14  "'Well, I don't see the money,' said his son,
+ 578.14- 580.96  as he picked it up and placed it on the table.
+ 580.96- 582.74  "'And I bet I never shall.'
+ 583.26- 586.10  "'It must have been your fancy, father,' said his wife,
+ 586.10- 587.50  regarding him anxiously.
+ 588.16- 589.14  He shook his head.
+ 590.16- 592.28  "'Never mind, though, there's no harm done,
+ 592.28- 594.44  but it gave me a shock all the same.'
+ 594.44- 596.50  They sat down by the fire again,
+ 596.58- 598.40  while the two men finished their pipes.
+ 599.32- 601.22  Outside the wind was higher than ever,
+ 601.22- 605.38  and the old man started nervously at the sound of a door banging upstairs.
+ 606.00- 610.02  A silence unusual and depressing settled upon all three,
+ 610.26- 613.84  which lasted until the old couple rose to retire for the night.
+ 614.48- 617.76  "'I expect you'll find the cash tied up in a big bag
+ 617.76- 619.80  in the middle of your bed,' said Herbert,
+ 619.82- 621.54  as he bade them good night.
+ 622.26- 626.24  "'And something horrible squatting up on top of the wardrobe,
+ 626.56- 630.30  watching you as you pocket your ill-gotten gains.'
+ 631.12- 635.14  He sat alone in the darkness, gazing at the dying fire,
+ 635.54- 637.48  and seeing faces in it.
+ 638.06- 642.82  The last face was so horrible and so simian
+ 643.38- 645.10  that he gazed at it in amazement.
+ 645.36- 649.58  It got so vivid that, with a little uneasy laugh,
+ 650.26- 653.82  he felt on the table for a glass containing a little water to throw over it.
+ 654.02- 656.86  His hand grasped the monkey's paw,
+ 656.86- 660.12  and with a little shiver he wiped his hand on his coat,
+ 660.36- 662.34  and went up to bed.
+ 665.06- 668.32  In the brightness of the wintry sun next morning,
+ 668.50- 670.58  as it streamed over the breakfast table,
+ 670.76- 672.02  he laughed at his fears.
+ 672.66- 675.72  There was an air of prosaic wholesomeness about the room
+ 675.72- 678.50  which it had lacked on the previous night,
+ 678.50- 683.02  and the dirty, shrivelled little paw was pitched on the sideboard
+ 683.02- 687.18  with a carelessness which betokened no great belief in its virtues.
+ 688.22- 691.78  "'I suppose all old soldiers are the same,' said Mrs. White.
+ 691.78- 694.50  "'The idea of our listening to such nonsense!
+ 694.94- 697.42  How could wishes be granted in these days?
+ 697.70- 701.32  And if they could, how could two hundred pounds hurt you, father?'
+ 701.32- 705.84  "'Might drop on his head from the sky,' said the frivolous Herbert.
+ 706.74- 710.44  "'Maurice said the things happen so naturally,' said his father,
+ 710.48- 714.22  "'that you might, if you so wished, attribute it to coincidence.'
+ 714.84- 718.80  "'Well, don't break into the money before I come back,' said Herbert,
+ 719.08- 719.98  as he rose from the table."

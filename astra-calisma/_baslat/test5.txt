@@ -1,0 +1,3 @@
+Bu klasördeki muzik.mp3 dosyasını baştan sona dinle. Bu parçanın görsel bir karşılığını Three.js ile yap: müzik çalarken sahne onunla birlikte yaşasın. Ama bunu ses analizi kodu (FFT, analyser) ile yapma; parçayı sen dinle, anla ve koreografiyi kendin yaz. Bölümler, girişler, yükselişler, düşüşler, sessizlikler: her birinin saniyesini sen belirle ve sahneyi ona göre kur.
+
+Görsel dil, hikaye ve fikir tamamen senin hayal gücüne kalmış. Tek index.html, Three.js CDN'den import map ile, müzik dosyasını aynı klasörden çalsın. Önce parçayı nasıl duyduğunu saniyeleriyle bir bölüm listesi olarak yaz, sonra kodu ver.

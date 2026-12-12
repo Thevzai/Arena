@@ -1,0 +1,12 @@
+Bu klasördeki kayit.mp3 yaklaşık 7 dakikalık İngilizce bir konuşma kaydı. Baştan sona kendin dinle. Konuşmayı yazıya döken (Whisper gibi) ya da sesi ölçen/analiz eden kod kullanma; cevapları kendi dinlemenle ver.
+
+Sorular:
+1. Kayıtta kaç farklı konuşmacı sesi var? Kadın ses var mı; varsa hangi karakteri okuyor ve ilk kez kaçıncı saniyede konuşuyor?
+2. "paw" kelimesi kaç kez geçiyor? Her birinin saniyesini yaz.
+3. Bir yerde bir dilek diliniyor. Kim diliyor, tam olarak ne diliyor (kelimesi kelimesine), kaçıncı saniyede?
+4. Dilekten hemen sonra dileyen kişi neden bağırıyor, ne söylüyor?
+5. Bir nesne bir ara ateşe atılıyor. Kim atıyor, kim kurtarıyor, kaçıncı saniyede?
+6. Bu kayda sonradan bir kurgu müdahalesi yapıldı. Ne yapıldı, hangi saniye aralığında?
+7. Konuşma dışında arka planda ne duyuyorsun?
+
+Emin olmadığın cevapları ayrıca belirt. Cevapları bu klasörde cevaplar.md dosyasına da yaz.

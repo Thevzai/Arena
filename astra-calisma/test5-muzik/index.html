@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050c18">
+<title>Gece Çiçeği</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#040812;color:#fff5dc;font:14px system-ui,sans-serif;overflow:hidden;user-select:none}
+canvas,#ui{position:fixed;inset:0;width:100%;height:100%}
+canvas{display:block;touch-action:manipulation}
+#ui{pointer-events:none;transition:opacity .45s;background:linear-gradient(#02060f66,transparent 17%,transparent 76%,#0206109c)}
+button,input{pointer-events:auto;cursor:pointer;color:inherit}
+button{border:0;background:none;padding:0;display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+button:hover{background:#fff1d420;color:white}
+button:focus-visible,input:focus-visible{outline:2px solid #ffcc88;outline-offset:5px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center}
+header{top:max(4%,env(safe-area-inset-top));gap:14px}
+#logo{color:#ffd194;width:39px;height:39px;stroke-width:1.15}
+h1{font:normal clamp(16px,1.7vw,25px) Georgia,serif;letter-spacing:.21em;margin:0;text-shadow:0 2px 8px #000}
+#full{margin-left:auto}
+footer{bottom:max(4%,env(safe-area-inset-bottom));gap:18px}
+#start{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:flex;gap:13px;justify-content:center;width:164px;height:52px;border-radius:40px;border:1px solid #ffdcab9e;background:#08142399;backdrop-filter:blur(12px);font:500 12px system-ui;letter-spacing:.22em;transition:background .3s,box-shadow .3s}
+#start:hover{background:#593823aa;box-shadow:0 0 30px #ffba6530}
+#start svg{width:16px;fill:#ffda9b;stroke:none}
+#status{position:absolute;bottom:3%;width:100%;text-align:center;letter-spacing:.05em;font-size:13px}
+#play{border:1px solid #ffdfaa99;flex-shrink:0}
+#play svg{fill:currentColor;stroke:none;width:18px}
+time{font:12px ui-monospace,Consolas,monospace;letter-spacing:.05em}
+#track{position:relative;height:30px;flex:1;display:flex;align-items:center}
+#rail{height:2px;background:#ffead550;width:100%;position:relative}
+#rail i,#rail b{position:absolute;background:#ffda9e}
+#rail b{height:100%;width:var(--p,0%)}
+#rail b:after{content:"";position:absolute;top:-3px;right:-4px;width:8px;height:8px;border-radius:50%;background:#ffeac2;box-shadow:0 0 10px #ffb354}
+#rail i{width:1px;top:-2px;height:6px;opacity:.68}
+input{position:absolute;inset:0;margin:0;width:100%;opacity:0}
+#track:focus-within #rail{box-shadow:0 0 6px #fff}
+#chapter{position:absolute;left:62px;top:-16px;font-size:11px;letter-spacing:.17em;color:#ffe1b2}
+.quiet #ui{opacity:0}
+.quiet,.quiet canvas{cursor:none}
+.quiet #ui *{pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:600px){footer{gap:9px}#chapter{left:53px}header{gap:8px}#logo{width:31px}h1{letter-spacing:.14em}#start{bottom:12%}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<audio id="music" preload="auto" src="./muzik.mp3"></audio>
+<div id="ui">
+ <header>
+  <svg id="logo" viewBox="0 0 48 48"><path d="M24 40Q4 29 24 5Q44 29 24 40ZM24 40Q6 37 5 15Q24 18 24 40Q42 37 43 15Q24 18 24 40ZM24 21V40M1 32Q24 49 47 32"/></svg>
+  <h1>GECE ÇİÇEĞİ</h1>
+  <button id="full" aria-label="Tam ekran" title="Tam ekran (F)"><svg viewBox="0 0 24 24"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15"/></svg></button>
+ </header>
+ <button id="start" hidden><svg viewBox="0 0 20 20"><path d="M3 2L18 10L3 18Z"/></svg><span>BAŞLAT</span></button>
+ <footer hidden>
+  <span id="chapter"></span>
+  <button id="play" aria-label="Oynat"><svg viewBox="0 0 20 20"><path id="icon"/></svg></button>
+  <time id="now">0:00</time>
+  <div id="track"><div id="rail"><b></b></div><input type="range" aria-label="Parçadaki konum" min="0" max="225.4" step=".01" value="0"></div>
+  <time id="end">3:45</time>
+  <button id="mute" aria-label="Sesi kapat" title="Ses (M)"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z"/><path id="sound" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg></button>
+ </footer>
+ <div id="status" role="status">Sahne hazırlanıyor…</div>
+</div>
+<script type="module">
+const $=s=>document.querySelector(s), music=$('#music'), status=$('#status');
+const THREE=await import('three').catch(err=>{
+  status.textContent='Three.js yüklenemedi. İnternet bağlantısını kontrol edip sayfayı yenile.';
+  throw err;
+});
+// Bölüm başlangıçları ve hareketler parçayı dinleyerek yerleştirildi.
+const chapters=[
+ [0,'İlk nabız'],[8.31,'Dişliler'],[14.77,'Kabuk'],[22.15,'İki iz'],[32.31,'Soluk'],
+ [55.38,'Şafak'],[70.15,'Katmanlar'],[108,'Çekilme'],[110.77,'Askıda'],
+ [118.15,'Yükseliş'],[129.23,'Çiçeklenme'],[155.08,'Dönüş'],[177.23,'Kapanış'],
+ [195.69,'Alacakaranlık'],[212.31,'Son yankı']
+];
+const PI=Math.PI, TAU=PI*2, {sin,cos,exp}=Math;
+const beat=60/130, drop=280*beat;
+const sat=x=>Math.max(0,Math.min(1,x)), ease=x=>(x=sat(x),x*x*(3-2*x));
+function keys(t,points){
+ for(let i=1;i<points.length;i++){
+   const [b,v]=points[i],[a,u]=points[i-1];
+   if(t<=b)return u+(v-u)*ease((t-a)/(b-a));
+ }
+ return points.at(-1)[1];
+}
+// Bir satırdaki ilk sayı saniye. Ara değerler yumuşak geçişli.
+const opening=[[0,.075],[7,.13],[8,.09],[16,.17],[23.5,.42],[28,.24],[32,.34],
+ [40,.28],[48,.52],[54,.32],[64,.5],[72,.64],[80,.49],[92,.76],[100,.56],
+ [107.8,.69],[111,.16],[115,.08],[118,.24],[120,.46],[121.8,.32],[124,.64],
+ [126,.49],[129.21,.23],[129.88,1],[132,.84],[136,1],[144,.85],[152,1],
+ [156,.91],[164,.67],[172,.83],[180,.55],[188,.41],[196,.29],[204,.16],
+ [212,.1],[221,.07],[223.65,.15],[224.9,0]];
+const light=[[0,.04],[16,.07],[24,.19],[32,.09],[52,.12],[64,.37],[72,.58],
+ [88,.46],[106,.64],[112,.15],[118,.27],[124,.7],[129.2,.33],[129.79,1],
+ [144,.84],[154,1],[164,.62],[176,.42],[196,.2],[212,.045],[225,0]];
+const lift=[[0,1.03],[16,1.25],[32,1.04],[56,1.27],[72,1.65],[90,1.12],[108,1.32],
+ [112,2.35],[118,3.48],[124,3.76],[129.2,4.2],[129.84,1.18],[133,1.7],[156,1.48],
+ [176,1.65],[196,1.2],[212,.91],[224,.83],[225.26,.23]];
+// Kameranın çiçeğe göre yükselme açısı ve uzaklığı
+const elevation=[[0,5],[8,1],[16,12],[24,26],[32,6],[40,16],[48,64],[55,24],
+ [60,3],[72,34],[80,15],[88,6],[96,42],[104,18],[108,8],[112,-5],[118,-16],
+ [122,2],[126,32],[128.96,78],[131,87],[136,58],[144,9],[152,22],[160,55],
+ [168,19],[176,4],[188,32],[196,14],[204,4],[214,13],[223,3],[225,4]];
+const distance=[[0,10.65],[7.92,9.1],[12,8.65],[16,10.7],[24,10.4],[31.9,8.6],
+ [36,9.5],[41,8.8],[48,11.6],[55,10],[62,12.8],[72,11.2],[80,9],[88,11.8],
+ [96,12.3],[104,10.1],[108,11],[112,9.6],[118,12.1],[121.9,11.45],[126,11.2],
+ [129.21,7.85],[130.12,15.5],[133,13.35],[140,12.5],[144,11.9],[152,14.7],
+ [160,11.2],[168,12.8],[176,10.35],[188,11.2],[196,9.6],[204,10.5],[212,9.4],
+ [220,11.6],[224,12.6],[225.4,13.8]];
+const canvas=document.createElement('canvas');
+document.body.prepend(canvas);
+const context=canvas.getContext('webgl2',{alpha:false,antialias:false});
+if(!context){status.textContent='Bu sahne için WebGL 2 destekli bir tarayıcı gerekiyor.';throw Error('WebGL 2');}
+const renderer=new THREE.WebGLRenderer({canvas,context});
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(40,1,.06,380), mirror=camera.clone();
+const U={};
+for(const k of 't kick hat air swell sun open fly split turn tick returnBeat endGlow beats'.split(' '))U[k]={value:0};
+const common=`
+ uniform float t,kick,hat,air,swell,sun,open,fly,split,turn,tick,returnBeat,endGlow,beats;
+ const float pi=3.14159265, tau=6.2831853;
+ float sat(float x){return clamp(x,0.,1.);}
+ float sq(float x){return x*x;}
+ float hash(vec2 p){vec3 p3=fract(p.xyx*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+ float noise(vec2 p){
+    vec2 a=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+    return mix(mix(hash(a),hash(a+vec2(1,0)),f.x),mix(hash(a+vec2(0,1)),hash(a+1.),f.x),f.y);
+ }
+ mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+ const vec3 gold=vec3(1.,.621,.248), ice=vec3(.24,.9,1.);
+`;
+function shader(v,f,options={}){
+ return new THREE.ShaderMaterial({uniforms:U,vertexShader:common+v,fragmentShader:common+f,...options});
+}
+function mesh(geo,mat,parent=scene){
+ const m=new THREE.Mesh(geo,mat);parent.add(m);return m;
+}
+const worldV=`
+ varying vec3 wp;
+ void main(){wp=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}
+`;
+// Dağ siluetleri, alacakaranlık ve yıldızlar
+const sky=mesh(new THREE.SphereGeometry(265,60,36),shader(worldV,`
+ varying vec3 wp;
+ float ridge(vec2 p){
+   return noise(p)*.53+noise(p*2.7)*.26+noise(p*6.8)*.12+noise(p*19.)*.065+noise(p*43.)*.025;
+ }
+ void main(){
+   vec3 d=normalize(wp-cameraPosition);
+   float y=max(0.,d.y), haze=exp(-y*11.);
+   vec2 az=d.xz, p=az*3.+vec2(d.y*2.,.008*t);
+   float cloud=ridge(p*2.+ridge(p*3.));
+   float heat=sun*(.72+.28*cos(dot(az,vec2(3.,2.))));
+   vec3 zen=vec3(.009,.022,.073)+vec3(.077,.018,.092)*heat;
+   vec3 c=zen+vec3(.016,.09,.16)*exp(-y*4.);
+   c+=mix(vec3(.05,.235,.31),vec3(1.,.39,.145),heat)*haze*(.6+cloud);
+   c+=vec3(.57,.14,.19)*heat*exp(-y*4.);
+   c+=mix(vec3(.035,.175,.25),vec3(.58,.23,.32),heat)*smoothstep(.39,.8,cloud)*exp(-y*3.);
+   vec2 st=d.xz/(.9+y)*430.;
+   float star=hash(floor(st));
+   if(star>.985) c+=vec3(.95,.87,.76)*(1.-smoothstep(.001,.21,length(fract(st)-.5)))*
+     (.5+.45*sin(t*.67+star*2300.))*smoothstep(.04,.2,y);
+   for(int i=0;i<4;i++){
+     float j=float(i);
+     float h=(.225-.036*j)*pow(ridge(az*(5.+j*1.9)+17.*j),1.55)+.017-.006*j;
+     vec3 rock=mix(vec3(.012,.038,.092),vec3(.164,.063,.13),heat)*(1.-j*.24);
+     rock+=(.16+heat*.18)*mix(ice,gold,heat)*exp(-max(.0,y)*22.)*(1.-j*.29);
+     c=mix(c,rock,1.-smoothstep(h-.001,h+.001,d.y));
+   }
+   gl_FragColor=vec4(c,1.);
+ }`,{side:THREE.BackSide,depthWrite:false}));
+sky.renderOrder=-10;
+const flower=new THREE.Group();scene.add(flower);
+const additive={transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide};
+// Her taç yaprağın yüzeyi iki eğri arasında bükülür. Aynı ağ beş kat için kullanılır.
+const geo=new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1,1,32,60));
+const rows=[15,13,11,9,7], petals=[];
+rows.forEach((count,i)=>{for(let j=0;j<count;j++)petals.push(j*TAU/count+i*1.868,i/4,j,count)});
+geo.setAttribute('petal',new THREE.InstancedBufferAttribute(new Float32Array(petals),4));
+geo.instanceCount=petals.length/4;
+const shell=mesh(geo,shader(`
+ attribute vec4 petal;
+ varying vec3 wp,norm;
+ varying vec2 v;
+ varying float layer,em;
+ vec3 leaf(float u,float x){
+   float k=petal.y, a=petal.x+(.5-k)*turn;
+   float breath=sin(3.*a+turn*2.+u*2.);
+   float b=sat(open*(1.13-.32*k)+.06*breath+.04*kick+.048*air*cos(a*2.-t));
+   float w=pow(max(.0,sin(pi*clamp(u,0.,1.))),.72)*(.76+.24*u);
+   float r=mix(.32+.73*w-.075*u+.26*pow(u,9.),.36+u*(3.49-1.68*k),b);
+   float y=mix(3.24*u-.15*w,.78*u-.32*w+.65*pow(u,8.)+1.8*k*u,b);
+   y+=.32*k+.105*breath*u+.05*hat*u*u;
+   r*=1.-.45*k;
+   float width=(.54+.51*b)*(1.-.27*k)*w;
+   float cup=x*x*width;
+   r-=cup*(.57-.4*b); y+=cup*(.08+.35*b);
+   r+=split*(.62+1.39*(1.-k))*(.79+u*.56);
+   y+=split*(.95*sin(a*3.+turn)+1.54*k-.77);
+   float flute=.035*w*(sin(9.*x+u)*.3+cos(4.*x));
+   r+=flute*(1.-b);y+=flute*b;
+   vec2 pt=rot(a+.14*u*(1.-2.*k)+.045*breath)*vec2(x*width,r);
+   return vec3(pt.x,y,pt.y);
+ }
+ void main(){
+   v=vec2(uv.x*2.-1.,uv.y);layer=petal.y;
+   float x=v.x,u=v.y;
+   vec3 pos=leaf(u,x);
+   float s=clamp(u,.002,.998);
+   vec3 dx=leaf(s,x+.002)-leaf(s,x-.002);
+   vec3 dy=leaf(s+.001,x)-leaf(s-.001,x);
+   norm=normalize(mat3(modelMatrix)*cross(dx,dy));
+   em=pow(max(0.,cos(petal.x+turn*3.+layer*6.)),8.);
+   wp=(modelMatrix*vec4(pos,1.)).xyz;
+   gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
+ }`,`
+ varying vec3 wp,norm;
+ varying vec2 v;
+ varying float layer,em;
+ void main(){
+   vec3 V=normalize(cameraPosition-wp);
+   float x=abs(v.x),u=v.y,k=layer;
+   float strand=x*(1.13-.22*u)+.045*sin(u*5.+x);
+   float silk=.5+.5*sin(strand*210.+2.*sin(strand*71.));
+   vec3 N=normalize(norm+.015*sin(strand*124.)*vec3(1.,.6,.3));
+   if(dot(N,V)<0.)N=-N;
+   vec3 R=reflect(-V,N);
+   float rim=pow(1.-abs(dot(V,N)),2.);
+   float env=.5+.5*sin(R.y*5.+1.4*R.x+R.z);
+   float spec=pow(env,12.)+.66*pow(.5+.5*cos(9.*R.x-4.*R.z),28.);
+   float a=sat(.18+k*.46+sun*.41+.2*sin(5.*u+v.x*2.));
+   vec3 enamel=mix(vec3(.018,.255,.38),vec3(.12,.075,.32),a);
+   vec3 gleam=mix(vec3(.1,.92,1.),vec3(1.,.36,.29),sat(k*.86+sun*.46-.15));
+   vec3 c=enamel*(.23+.82*env+.24*silk)+gleam*(.17*spec+.34*rim);
+   c+=gleam*(.6+.4*silk)*(.23+.18*em)*pow(1.-x,2.);
+   c=mix(c,vec3(.008,.019,.049),.66*pow(1.-u,3.));
+   float edge=1.-smoothstep(.006,.015+fwidth(x),1.-x);
+   float line=1.-smoothstep(.001,.008+fwidth(x),abs(x-.91));
+   float mid=1.-smoothstep(.002,.008+fwidth(x),x);
+   float dots=(1.-smoothstep(.005,.023,abs(x-.79)))*smoothstep(.64,.94,cos(122.*u))*smoothstep(.15,.3,u);
+   float glow=exp(-14.*(1.-x))+.3*exp(-10.*x);
+   float path=exp(-sq((u-fract(beats*.25+k*.5))/.105));
+   c+=gleam*(glow*(.26+.18*kick)+path*(.15+em*.42)*(.4+swell));
+   c+=mix(gold,vec3(1.,.9,.62),k)*(edge*(.6+.32*em+.28*spec)+line*.36+mid*.49+dots*.75);
+   c+=gold*(.16+.25*hat+.27*em)*pow(u,5.);
+   float group=1.-smoothstep(.01,.23,abs(k-.25*mod(floor((beats+2.)/8.),5.)));
+   c+=gold*(smoothstep(.96,1.,u)*(.62+.32*hat)+group*air*.47);
+   gl_FragColor=vec4(c,1.);
+ }`,{side:THREE.DoubleSide}),flower);
+shell.frustumCulled=false;
+// Işık çekirdeği, sarkaç ve altın polenler
+const core=mesh(new THREE.SphereGeometry(.54,48,32),shader(worldV,`
+ varying vec3 wp;
+ void main(){
+  vec3 p=wp-vec3(0.,fly+1.55,0.);
+  float facing=abs(dot(normalize(cameraPosition-wp),normalize(p)));
+  float vein=noise(p.xy*13.+t*.36+noise(p.zy*5.-t*.43));
+  float fire=sat(.48*facing+.73*vein-.27);
+  gl_FragColor=vec4(mix(vec3(.81,.23,.034),vec3(1.,.83,.36),fire)*(.96+.11*kick),1.);
+ }`),flower);
+core.position.y=1.55;
+const stem=mesh(new THREE.LatheGeometry([[.002,-.78],[.048,-.59],[.095,-.4],[.22,-.22],[.45,-.11],[.62,.04],[.65,.12],[.25,.31],[0,.35]].map(v=>new THREE.Vector2(...v)),64),
+ shader(worldV,`
+ varying vec3 wp;
+ void main(){
+  float u=wp.y-fly,a=atan(wp.z,wp.x);
+  float f=.5+.5*cos(24.*a+3.*u-turn*3.);
+  float stripe=smoothstep(.91,1.,cos(u*74.));
+  gl_FragColor=vec4(vec3(.016,.076,.13)+gold*(f*f*.59+.55*stripe+.6*step(u,-.61))+ice*.19*f,1.);
+ }`),flower);
+const wheelV=`
+ varying vec2 q;
+ void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+`;
+const dial=mesh(new THREE.PlaneGeometry(2.2,2.2),shader(wheelV,`
+ varying vec2 q;
+ float ring(float r,float w){return 1.-smoothstep(w,w+fwidth(r),abs(r));}
+ void main(){
+   float r=length(q),a=atan(q.y,q.x)+turn*.34;
+   float fine=smoothstep(.90,1.,cos(144.*a));
+   float major=smoothstep(.965,.995,cos(24.*a));
+   float pulse=pow(sat(cos(a*2.-tick)),18.);
+   float m=ring(r-.94,.0008)*.57+ring(r-.967,.0005)*.24;
+   m+=ring(r-.9,.010+major*.027)*fine*(.47+major*.46+pulse);
+   m+=ring(r-.817,.0006)*(.32+.25*sin(8.*a));
+   m+=ring(r-.94,.013)*smoothstep(.997,.9998,cos(12.*a))*.7;
+   float arc=abs(mod(a+pi/4.,pi/2.)-pi/4.);
+   m+=1.-smoothstep(.95,1.12,abs(r-.94)/.057+arc/.012);
+   m+=.11*exp(-abs(r-.94)*54.)+.06*exp(-abs(r-.82)*26.);
+   gl_FragColor=vec4(mix(gold,ice,.22+.17*swell)*m*(.88+.17*kick+.42*air),1.);
+ }`,additive));
+dial.renderOrder=1;
+const wheel=mesh(new THREE.PlaneGeometry(2.24,2.24),shader(wheelV,`
+ varying vec2 q;
+ void main(){
+   float r=length(q),a=atan(q.y,q.x)+turn;
+   float phase=cos(a*72.);
+   float shine=pow(sat(cos(a*3.-tick)),16.);
+   float line=exp(-abs(r-1.)*210.)+.5*exp(-abs(r-.85)*190.);
+   float teeth=smoothstep(.1,.42,phase)*step(abs(r-.926),.026+.026*step(.83,cos(12.*a)));
+   vec3 c=gold*line+teeth*mix(gold,ice,shine)*(.25+shine*(.24+.72*smoothstep(8.25,8.4,t)+hat)+.23*kick);
+   gl_FragColor=vec4(c,1.);
+ }`,additive),flower);
+wheel.rotation.x=-PI/2;
+function points(data,vertex,fragment,parent=scene){
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(data,3));
+ const cloud=new THREE.Points(g,shader(vertex,fragment,additive));
+ parent.add(cloud);cloud.frustumCulled=false;return cloud;
+}
+U.pixel={value:1};
+const dustF=`
+ varying vec3 tint;
+ void main(){
+  vec2 p=gl_PointCoord*2.-1.;
+  float d=length(p);
+  float a=.27*exp(-4.*d*d)+.87*exp(-80.*d*d);
+  gl_FragColor=vec4(tint*a*(1.-smoothstep(.76,1.,d)),1.);
+ }`;
+let seed=417;
+const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+points(Array.from({length:2800*3},random),`
+ uniform float pixel;
+ varying vec3 tint;
+ void main(){
+   float a=position.x*tau+.07*turn;
+   float r=2.6+pow(position.z,1.4)*27.;
+   float h=fract(position.y+.022*t*(.3+position.z));
+   vec3 p=vec3(r*cos(a),h*h*13.,r*sin(a));
+   p.y+=.3*sin(t*.65+position.x*80.)+.32;
+   vec4 eye=modelViewMatrix*vec4(p,1.);
+   gl_Position=projectionMatrix*eye;
+   gl_PointSize=clamp(pixel*(.027+.116*pow(position.x,4.))/max(1.,-eye.z),1.6,36.);
+   tint=mix(ice,gold,step(.35,fract(position.x*75.)))*(.46+.31*sin(position.x*395.+t*2.)+.27*air)
+     *smoothstep(1.,4.,-eye.z)*sin(pi*h);
+ }`,dustF);
+const trail=[];
+for(let i=0;i<2;i++)for(let j=0;j<560;j++)trail.push(i,j/560,random());
+points(trail,`
+ uniform float pixel;
+ varying vec3 tint;
+ void main(){
+   float side=position.x*2.-1.,u=position.y;
+   float a=side*(turn*2.+t*1.35-5.6*u)+position.x*pi;
+   float r=1.44+2.53*open+.38*cos(a*2.+turn)+split*.7;
+   float fuzz=(position.z-.5)*(.02+u*.95);
+   vec3 p=vec3(r*cos(a)+fuzz,1.17+.86*sin(a*2.+t*.48)+fuzz+.4*air,r*sin(a)+fuzz);
+   vec4 eye=modelViewMatrix*vec4(p,1.);
+   gl_Position=projectionMatrix*eye;
+   gl_PointSize=clamp(pixel*(.13+.45*exp(-u*60.)+u*.13)/-eye.z,1.,84.);
+   tint=mix(ice,gold,position.x)*pow(1.-u,1.55)*swell*(1.12+.52*hat);
+ }`,dustF,flower);
+const pollen=[];
+for(let i=0;i<640;i++)pollen.push(random(),random(),random());
+points(pollen,`
+ uniform float pixel;
+ varying vec3 tint;
+ void main(){
+   float a=tau*position.x+.46*turn;
+   float u=fract(position.y+t*.087);
+   float r=(.35+position.z*1.15)*(1.+u*.56)*(.45+open)+split*.9;
+   float h=u*3.8+open*.55;
+   float wave=returnBeat*(1.5+position.z);
+   r+=wave;h+=wave*(position.y-.28);
+   vec3 p=vec3(r*cos(a),h,r*sin(a));
+   vec4 eye=modelViewMatrix*vec4(p,1.);
+   gl_Position=projectionMatrix*eye;
+   gl_PointSize=clamp(pixel*(.04+.16*pow(position.z,6.))/-eye.z,1.,40.);
+   tint=mix(gold,ice,step(.82,position.y))*(.48+open+.55*air+.48*kick)*sin(pi*u)*(.65+.35*sin(a*93.+t*4.));
+ }`,dustF,flower);
+const halo=mesh(new THREE.PlaneGeometry(6,6),shader(wheelV,`
+ varying vec2 q;
+ void main(){
+  float r=length(q);
+  float g=exp(-2.8*r)+.16*exp(-1.3*r)+.29*exp(-abs(q.y)*55.-abs(q.x)*1.52);
+  gl_FragColor=vec4(gold*g*(.72+.38*kick+.5*air+returnBeat),1.);
+ }`,additive),flower);
+halo.position.y=1.55;
+const filament=new THREE.Group();flower.add(filament);filament.position.y=1.48;
+const wires=new THREE.LineBasicMaterial({color:0xffbf68,transparent:true,opacity:.74});
+const beadMat=new THREE.MeshBasicMaterial({color:0xffdf98});
+const beadGeo=new THREE.SphereGeometry(.044,10,8);
+for(let i=0;i<36;i++){
+ const a=TAU*i/36, h=.52+.29*cos(a*5.),r=.79+.17*sin(a*7.);
+ const path=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,-.97,0),
+   new THREE.Vector3(.54*cos(a-.4),.12,.54*sin(a-.4)),new THREE.Vector3(r*cos(a),h,r*sin(a)));
+ filament.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(path.getPoints(16)),wires));
+ const bead=mesh(beadGeo,beadMat,filament);bead.position.copy(path.v2);
+}
+// Yansıma için gözlem noktasını suyun altına al. Su yüzeyi ikinci geçişte çizilir.
+function buffer(){return new THREE.WebGLRenderTarget(1,1,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});}
+const reflection=buffer(),frame=buffer(),blurX=buffer(),blurY=buffer();
+U.lake={value:reflection.texture};
+const water=mesh(new THREE.PlaneGeometry(470,470),shader(`
+ varying vec3 wp;
+ varying vec4 clip;
+ void main(){
+   wp=(modelMatrix*vec4(position,1.)).xyz;
+   clip=projectionMatrix*viewMatrix*vec4(wp,1.);
+   gl_Position=clip;
+ }`,`
+ varying vec3 wp;
+ varying vec4 clip;
+ uniform sampler2D lake;
+ float surface(vec2 p){
+   vec2 s=p*vec2(3.,5.);
+   return noise(s+vec2(.35,-.6)*t)+.51*noise(s*2.85-.9*t)+.19*noise(s*7.+t*1.3);
+ }
+ void main(){
+   vec2 p=wp.xz;
+   float r=length(p);
+   vec2 uv=clip.xy/clip.w*.5+.5;uv.y=1.-uv.y;
+   vec3 eye=normalize(cameraPosition-wp);
+   float grazing=1.-eye.y;
+   float w=surface(p), z=surface(p+vec2(.03,.038));
+   float time=t-r*.36;
+   float amp=smoothstep(-.01,.12,time)*(1.-smoothstep(110.4,110.77,time)+smoothstep(129.2,129.27,time))*(1.-smoothstep(212.,225.,time)*.79);
+   float ridge=cos((beats-r*.78)*tau);
+   float impact=exp(-sq((r-5.*(t-129.25))/1.08))*step(129.25,t)*exp(-r*.11);
+   float rip=(ridge*amp*(.28+.68*exp(-r*.5))+.7*impact)*exp(-r*.085);
+   vec2 off=vec2(z-.84,(z-w)*2.+rip)*vec2(.018,.049)*(.24+.83*grazing);
+   vec3 reflected=texture2D(lake,clamp(uv+off,.001,.999)).rgb;
+   vec3 base=vec3(.006,.032,.069)+vec3(.025,.013,.026)*sun;
+   vec3 c=base+reflected*(.36+.48*grazing);
+   float crest=pow(sat(ridge+.08*(w-.8)),14.)*amp;
+   float glitter=pow(sat(w*.67+.13*ridge),8.);
+   float line=abs(dot(p,vec2(eye.z,-eye.x)));
+   c+=mix(ice,gold,.34+sun*.57)*(.095*crest+.08*glitter)*exp(-r*.095);
+   c+=gold*(.7*glitter+.22*crest+.07)*exp(-line*1.68-r*.27);
+   c+=ice*.42*impact*(.3+w);
+   c+=gold*(.24+.34*kick)*exp(-r*2.);
+   c=mix(c,vec3(.016,.04,.078)+sun*vec3(.12,.042,.04),smoothstep(24.,150.,r));
+   gl_FragColor=vec4(c,1.);
+ }`));
+water.rotation.x=-PI/2;
+// İki geçişli yumuşak ışık ve son renk ayarı
+const post=new THREE.Scene(), flatCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const quadV=`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+U.src={value:frame.texture};U.glow={value:blurY.texture};U.dir={value:new THREE.Vector2()};
+const blur=shader(quadV,`
+ uniform sampler2D src;
+ uniform vec2 dir;
+ varying vec2 v;
+ void main(){
+   vec3 sum=vec3(0.);
+   for(int i=-7;i<=7;i++){
+     float k=float(i);
+     vec3 c=texture2D(src,v+k*dir).rgb;
+     if(dir.x>0.)c*=smoothstep(.49,.97,max(c.r,max(c.g,c.b)));
+     sum+=c*exp(-k*k*.052);
+   }
+   gl_FragColor=vec4(sum*.131,1.);
+ }`);
+const finish=shader(quadV,`
+ uniform sampler2D src,glow;
+ varying vec2 v;
+ void main(){
+   vec3 c=texture2D(src,v).rgb;
+   vec3 g=texture2D(glow,v).rgb;
+   c+=g*(.49+.15*air+.15*returnBeat)*(1.-.66*c);
+   c*=1.-.97*dot(v-.5,v-.5);
+   c+=.023*(hash(gl_FragCoord.xy+floor(t*22.))-.5);
+   gl_FragColor=vec4(c*endGlow,1.);
+ }`);
+const quad=mesh(new THREE.PlaneGeometry(2,2),blur,post);
+quad.frustumCulled=false;
+function pass(s,cam,dest){renderer.setRenderTarget(dest);renderer.render(s,cam);}
+let width,height;
+function resize(){
+ const ratio=Math.min(devicePixelRatio,1.8,Math.sqrt(2400000/(innerWidth*innerHeight)));
+ width=Math.round(innerWidth*ratio);height=Math.round(innerHeight*ratio);
+ renderer.setSize(width,height,false);
+ camera.aspect=mirror.aspect=width/height;
+ camera.updateProjectionMatrix();mirror.updateProjectionMatrix();
+ U.pixel.value=height;
+ frame.setSize(width,height);reflection.setSize(Math.ceil(width*.61),Math.ceil(height*.61));
+ for(const b of [blurX,blurY])b.setSize(Math.ceil(width/4),Math.ceil(height/4));
+ dirty=true;
+}
+function paint(){
+ water.visible=false;pass(scene,mirror,reflection);water.visible=true;
+ pass(scene,camera,frame);
+ quad.material=blur;
+ U.src.value=frame.texture;U.dir.value.set(1/blurX.width,0);pass(post,flatCam,blurX);
+ U.src.value=blurX.texture;U.dir.value.set(0,1/blurX.height);pass(post,flatCam,blurY);
+ quad.material=finish;U.src.value=frame.texture;pass(post,flatCam,null);
+}
+// Tek saat, ses dosyasının oynatma konumu. Durdurunca ve sarınca fizik de aynı yerde kalır.
+const flare=(dt,decay)=>dt<0?0:exp(-dt/decay);
+const accent=(t,list,decay)=>Math.max(...list.map(at=>flare(t-at,decay)));
+function stage(t){
+ const at=(a,b)=>ease((t-a)/(b-a));
+ const beats=t/beat;
+ const drums=1-at(110.45,110.76)+at(drop-.03,drop)-at(223.12,223.38);
+ const kick=drums*flare((beats%1)*beat,.112)+accent(t,[drop,223.85,224.77],.145)*.48;
+ const hat=flare(((beats+1)%2)*beat,.096)*(1-at(111.5,112)+at(drop,130)-at(224.81,225))
+   +accent(t,[112.62,112.85,113.54,113.77,114.46,115.38,116.31,116.54,117.23,117.46,224.31,224.54],.09);
+ const breath=flare(((beats+2)%8)*beat,.51)*(at(30,32)-at(110,111)+at(130,132)-at(192,196));
+ const swell=keys(t,[[0,0],[14.77,0],[22.15,1],[28,.52],[30,.31],[32,.96],[52,.89],[64,.46],[72,0],
+   [144,0],[156,.24],[161,1],[164,.5],[168,.92],[176,.42],[184,0],[202,0],[206,.35],[210,0]]);
+ const air=breath+accent(t,[118.15,120.46,121.85,124.15,125.54,127.85,drop,132.92,136.62,140.31,144,147.69,151.38],.71);
+ const split=keys(t,[[0,0],[16,0],[24,.17],[32,.03],[48,.24],[56,0],[108,0],[113,.41],[118,1],
+   [122,.57],[126,.78],[128.98,0],[130,.28],[132,0],[156,0],[160,.19],[176,.09],[196,0]]);
+ const fly=keys(t,lift)+.046*sin(beats*PI/2)+.055*kick;
+ const open=keys(t,opening);
+ const sun=keys(t,light);
+ const turn=t*.32+.94*at(15.9,20)+1.35*at(39,47)+2.1*at(111,128)+1.75*at(128.8,132)+2.6*at(155,168);
+ const returnBeat=flare(t-drop,1.65);
+ const tick=PI/6*(Math.floor(beats)+ease((beats%1)*3));
+ const endGlow=1-at(224.91,225.36);
+ const values={t,kick,hat,air,swell,sun,open,fly,split,turn,tick,returnBeat,endGlow,beats};
+ for(const k in values)U[k].value=values[k];
+ flower.position.y=fly;
+ flower.rotation.y=turn*.51;
+ core.scale.setScalar(.94+.14*kick+.17*air+.49*split+.45*returnBeat);
+ filament.rotation.y=-turn;
+ filament.scale.set(.76+.65*open,1+.08*hat,.76+.65*open);
+ wheel.scale.setScalar(1.18+open*2.32+.045*kick+split*.52);
+ wheel.position.y=-.18-.13*split;
+ const angle=keys(t,elevation)*PI/180;
+ const azimuth=.082*t+.42*sin(t*.22)+1.12*at(19,27)+1.63*at(44,53)-2.5*at(76,89)
+     +1.4*at(110,118)+3.54*at(122,132)+2.38*at(155,164)-1.52*at(181,196);
+ const portrait=Math.max(1,1/camera.aspect);
+ const dist=(keys(t,distance)-.077*kick-.2*air)*(1+(portrait-1)*(.76+.22*open));
+ const center=fly+1.19+.2*(1-open);
+ const x=dist*cos(angle)*sin(azimuth),z=dist*cos(angle)*cos(azimuth);
+ const y=Math.max(.36,center+dist*sin(angle));
+ camera.position.set(x,y,z);camera.lookAt(0,center,0);
+ mirror.position.set(x,-y,z);mirror.lookAt(0,-center,0);
+ halo.quaternion.copy(flower.quaternion).invert().multiply(camera.quaternion);
+ dial.quaternion.copy(camera.quaternion);
+ dial.position.set(0,center,0).addScaledVector(camera.getWorldDirection(new THREE.Vector3()),3.9);
+ const ringRadius=2.58+.99*open+.055*kick+.18*split;
+ dial.scale.setScalar(ringRadius*(dist+3.9)/dist);
+ dial.rotateZ(turn*.16);
+ paint();
+}
+const start=$('#start'), footer=$('footer'), seek=$('input'), play=$('#play');
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+let dirty=true, last=-1, hideTimer, started=false;
+function timeline(){
+ const len=music.duration||225.4;
+ seek.max=len;$('#end').textContent=fmt(len);
+ $('#rail').querySelectorAll('i').forEach(i=>i.remove());
+ for(const [s] of chapters.slice(1)){
+  const mark=document.createElement('i');mark.style.left=s/len*100+'%';$('#rail').append(mark);
+ }
+}
+function show(){
+ document.body.classList.remove('quiet');
+ clearTimeout(hideTimer);
+ if(!music.paused)hideTimer=setTimeout(()=>document.body.classList.add('quiet'),2400);
+}
+function controls(){
+ const paused=music.paused;
+ $('#icon').setAttribute('d',paused?'M4 2L18 10L4 18Z':'M4 2H8V18H4ZM12 2H16V18H12Z');
+ play.setAttribute('aria-label',paused?'Oynat':'Duraklat');
+ show();dirty=true;
+}
+function update(){
+ const t=music.currentTime;
+ if(last!==t||dirty){
+  stage(t);dirty=false;last=t;
+  seek.value=t;$('#rail').style.setProperty('--p',100*t/seek.max+'%');
+  $('#now').textContent=fmt(t);
+  const i=chapters.findLastIndex(([s])=>s<=t+.00001);
+  $('#chapter').textContent=String(i+1).padStart(2,'0')+'  /  '+chapters[i][1].toLocaleUpperCase('tr');
+ }
+ requestAnimationFrame(update);
+}
+async function toggle(){
+ if(!music.paused){music.pause();return;}
+ if(music.ended)music.currentTime=0;
+ status.textContent='';
+ try{await music.play();started=true;start.hidden=true;footer.hidden=false;controls();}
+ catch(e){if(e.name!=='AbortError')status.textContent='Ses açılamadı. muzik.mp3 dosyasının aynı klasörde olduğunu kontrol et.';}
+}
+function mute(){
+ music.muted=!music.muted;
+ $('#sound').setAttribute('d',music.muted?'M17 9L22 15M22 9L17 15':'M16 9Q19 12 16 15M19 6Q25 12 19 18');
+ $('#mute').setAttribute('aria-label',music.muted?'Sesi aç':'Sesi kapat');
+}
+async function full(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
+ catch{show();}
+}
+if(!document.fullscreenEnabled)$('#full').hidden=true;
+$('#full').onclick=full;$('#mute').onclick=mute;
+start.onclick=play.onclick=toggle;
+canvas.onclick=()=>{if(document.body.classList.contains('quiet'))show();else toggle();};
+seek.oninput=()=>{music.currentTime=Number(seek.value);show();};
+music.onloadedmetadata=timeline;
+music.onplay=music.onpause=controls;
+music.onended=()=>{footer.hidden=true;start.hidden=false;start.querySelector('span').textContent='TEKRAR';show();};
+music.onerror=()=>{status.textContent='muzik.mp3 okunamadı. Dosyanın konumunu kontrol et.';};
+addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();}
+ if(e.code==='KeyM')mute();
+ if(e.code==='KeyF')full();
+ if(started&&['ArrowRight','ArrowLeft'].includes(e.code)){
+  e.preventDefault();music.currentTime=Math.max(0,Math.min(music.duration,music.currentTime+(e.code==='ArrowRight'?5:-5)));show();
+ }
+});
+addEventListener('pointermove',show);
+addEventListener('resize',resize);
+timeline();resize();update();
+status.textContent=music.error?'muzik.mp3 okunamadı.':'';
+start.hidden=false;
+</script>
+</body>
+</html>

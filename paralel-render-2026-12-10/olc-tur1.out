@@ -1,0 +1,10 @@
+kilit alındı 22:08:17
+== SIRALI ==
+sirali: s9 çıkış=0 208641ms
+sirali: s10 çıkış=0 156500ms
+sıralı toplam: 365767 ms
+== PARALEL ==
+paralel: s9 çıkış=0 228290ms
+paralel: s10 çıkış=0 215642ms
+paralel toplam: 228735 ms
+BİTTİ çıkış=0

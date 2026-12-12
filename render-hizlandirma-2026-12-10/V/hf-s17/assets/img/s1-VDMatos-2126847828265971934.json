@@ -1,0 +1,64 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/VDMatos/status/2126847828265971934",
+  "id": "2126847828265971934",
+  "text": "I've canceled my Claude Max for Gemini Neon",
+  "raw_text": {
+   "text": "I've canceled my Claude Max for Gemini Neon",
+   "display_text_range": [
+    0,
+    43
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "VDMatos",
+   "url": "https://x.com/VDMatos",
+   "id": "1237697768103333889",
+   "followers": 1011,
+   "following": 165,
+   "likes": 4447,
+   "media_count": 360,
+   "name": "Valentin De Matos",
+   "description": "Self-Improving Software Factories - Resident @spc\nPrev @withdelphi @join_ef @arcads_ai @gladia_io",
+   "raw_description": {
+    "text": "Self-Improving Software Factories - Resident @spc\nPrev @withdelphi @join_ef @arcads_ai @gladia_io",
+    "facets": []
+   },
+   "location": "SF",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1237697768103333889/1780281467",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2097375629008363520/ZBh-KqxT_200x200.jpg",
+   "joined": "Wed Mar 11 11:12:08 +0000 2020",
+   "protected": false,
+   "website": {
+    "url": "http://thytu.com",
+    "display_url": "thytu.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 22,
+  "retweets": 10,
+  "likes": 310,
+  "bookmarks": 5,
+  "quotes": 1,
+  "created_at": "Sun Nov 29 01:16:51 +0000 2026",
+  "created_timestamp": 1795915011,
+  "views": 5765,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "en",
+  "replying_to": null,
+  "replying_to_status": null,
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}
