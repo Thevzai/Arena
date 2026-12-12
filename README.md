@@ -22,6 +22,7 @@ Süreler ve puanlar notlardan alındı. Tahmin olan yerde "tahmin" yazar. Tarihl
 
 | Test | Ne denendi | Sonuç | Tarih |
 |---|---|---|---|
+| [Miskin Sokak](miskin-sokak/) | Three.js ile tekir kedi oyunu. | Takım kurma, kovalamaca ve Kara Pati kapışması oynandı. [Oyunu aç](https://thevzai.github.io/Arena/miskin-sokak/) | 2026-12-13 |
 | [biyoluminesans](biyoluminesans/) | Codex ile biyolüminesans denizanaları Three.js sahnesi (tek dosya HTML, iki ekran kaydı, kaynak zip). | Sahne hatasız çiziliyor. Puan notu yok. | 2026-12-12 |
 | [opus-55-vs-56](opus-55-vs-56/) | Three.js için iki istem: "Bir Fikrin Doğuşu" ve "Bir Şehrin Bir Günü". | Klasörde yalnız Opus 5.5 çıktıları var. Karşılaştırma notu yok. | 2026-12-12 |
 | [opus-calisma](opus-calisma/) | Opus 5.5'e Blender'da dala asılı maymun görevi. | Tek render ve .blend üretildi. Astra'nın çıktısıyla yan yana bakılabilir. | 2026-12-12 |
