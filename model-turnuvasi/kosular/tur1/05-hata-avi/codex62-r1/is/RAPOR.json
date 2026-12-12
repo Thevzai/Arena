@@ -1,0 +1,27 @@
+[
+  {
+    "satir": 18,
+    "hata": "Genel küçük harf dönüşümü önce yapıldığı için İ nokta işaretli i'ye, I ise i'ye dönüşüyordu.",
+    "duzeltme": "İ ve I harflerini sırasıyla i ve ı ile değiştirip ardından lower() çağırdım."
+  },
+  {
+    "satir": 45,
+    "hata": "Tek bin için kullanılan özel koşul milyon basamağına uygulandığı için 1000 ‘bir bin’, 1000000 ise ‘bin’ olarak yazılıyordu.",
+    "duzeltme": "Özel koşuldaki basamak değerini 10**3 yaptım."
+  },
+  {
+    "satir": 61,
+    "hata": "Ek kümesinde -te bulunmadığı için ‘beşte’ gibi sayı sözcükleri tanınmıyordu.",
+    "duzeltme": "Tanınan ekler kümesine ‘te’ ekledim."
+  },
+  {
+    "satir": 93,
+    "hata": "‘Bir buçuk’ ifadesindeki ‘bir’, sonraki sözcük denetiminde ‘buçuk’ bulunmadığı için atlanıyordu.",
+    "duzeltme": "‘Bir’ ile sayı başlatabilen sözcükler arasına ‘buçuk’ ekledim."
+  },
+  {
+    "satir": 120,
+    "hata": "Birler hanesi eklenirken son iki basamak denetlendiği için ‘yirmi üç’ gibi sayılar bölünüyordu.",
+    "duzeltme": "Yeni bir birler sözcüğü eklemeden önce yalnızca birler hanesinin dolu olup olmadığını denetledim."
+  }
+]

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görünmeyen denemeler</title>
+  <style>
+    @font-face {
+      font-family: Rowan;
+      src: url('assets/fonts/Rowan-Bold.woff2') format('woff2');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: Etiket;
+      src: url('assets/fonts/Satoshi-Medium.ttf') format('truetype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: Etiket;
+      src: url('assets/fonts/Satoshi-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+    html, body { margin: 0; overflow: hidden; background: #181313; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    #root canvas { position: absolute; inset: 0; display: block; }
+    #etiket { z-index: 1; pointer-events: none; }
+  </style>
+  <script src="./vendor/gsap.min.js"></script>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="24.0" data-width="1920" data-height="1080">
+    <audio id="ses" class="clip" src="assets/ses/s10a.wav" data-start="0" data-duration="24.0" data-track-index="10"></audio>
+    <canvas id="webgl" width="1920" height="1080"></canvas>
+    <canvas id="etiket" width="1920" height="1080"></canvas>
+  </div>
+  <script type="module" src="./sahne.mjs"></script>
+</body>
+</html>

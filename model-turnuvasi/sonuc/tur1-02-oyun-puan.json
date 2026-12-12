@@ -1,0 +1,398 @@
+{
+  "A": {
+    "testler": [
+      {
+        "ad": "t1-yukleme-ve-arayuz",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2-baslangic",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3-satin-al",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5-tamir",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6-tamir-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7-sat",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8-gun-gec",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4-yetersiz-para",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t10-ekran-1280",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9-zorlama-300",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t0-dis-istek-yok",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "konsol_hatalari": [],
+    "dis_istek": [],
+    "dis_istek_var": false,
+    "gecen": 11,
+    "toplam": 11,
+    "oran": 1,
+    "video": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\video\\tur1-02-oyun-A"
+  },
+  "B": {
+    "testler": [
+      {
+        "ad": "t1-yukleme-ve-arayuz",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2-baslangic",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3-satin-al",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5-tamir",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6-tamir-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7-sat",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8-gun-gec",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4-yetersiz-para",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t10-ekran-1280",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9-zorlama-300",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t0-dis-istek-yok",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "konsol_hatalari": [],
+    "dis_istek": [],
+    "dis_istek_var": false,
+    "gecen": 11,
+    "toplam": 11,
+    "oran": 1,
+    "video": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\video\\tur1-02-oyun-B"
+  },
+  "C": {
+    "testler": [
+      {
+        "ad": "t1-yukleme-ve-arayuz",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2-baslangic",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3-satin-al",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5-tamir",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6-tamir-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7-sat",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8-gun-gec",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4-yetersiz-para",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t10-ekran-1280",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9-zorlama-300",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t0-dis-istek-yok",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "konsol_hatalari": [],
+    "dis_istek": [],
+    "dis_istek_var": false,
+    "gecen": 11,
+    "toplam": 11,
+    "oran": 1,
+    "video": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\video\\tur1-02-oyun-C"
+  },
+  "D": {
+    "testler": [
+      {
+        "ad": "t1-yukleme-ve-arayuz",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2-baslangic",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3-satin-al",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5-tamir",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6-tamir-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7-sat",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8-gun-gec",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4-yetersiz-para",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t10-ekran-1280",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9-zorlama-300",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t0-dis-istek-yok",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "konsol_hatalari": [],
+    "dis_istek": [],
+    "dis_istek_var": false,
+    "gecen": 11,
+    "toplam": 11,
+    "oran": 1,
+    "video": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\video\\tur1-02-oyun-D"
+  },
+  "E": {
+    "testler": [
+      {
+        "ad": "t1-yukleme-ve-arayuz",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2-baslangic",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3-satin-al",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5-tamir",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6-tamir-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7-sat",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8-gun-gec",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4-yetersiz-para",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t10-ekran-1280",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9-zorlama-300",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t0-dis-istek-yok",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "konsol_hatalari": [],
+    "dis_istek": [],
+    "dis_istek_var": false,
+    "gecen": 11,
+    "toplam": 11,
+    "oran": 1,
+    "video": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\video\\tur1-02-oyun-E"
+  },
+  "F": {
+    "testler": [
+      {
+        "ad": "t1-yukleme-ve-arayuz",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2-baslangic",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3-satin-al",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5-tamir",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6-tamir-siniri",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7-sat",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8-gun-gec",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4-yetersiz-para",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t10-ekran-1280",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9-zorlama-300",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t0-dis-istek-yok",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "konsol_hatalari": [],
+    "dis_istek": [],
+    "dis_istek_var": false,
+    "gecen": 11,
+    "toplam": 11,
+    "oran": 1,
+    "video": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\video\\tur1-02-oyun-F"
+  }
+}

@@ -1,0 +1,7 @@
+[
+  {"satir": 18, "hata": "tr_lower called s.lower() before replacing İ/I, so 'I' was already 'i' (not 'ı') and 'İ' became 'i' plus a combining dot.", "duzeltme": "Do the İ->i and I->ı replacements first, then call .lower()."},
+  {"satir": 45, "hata": "The 'say bin, not bir bin' special case checked deger == 10**6, so 1000 came out as 'bir bin' and 1000000 as 'bin'.", "duzeltme": "Changed the condition to deger == 10**3."},
+  {"satir": 61, "hata": "The suffix set _EK was missing 'te', so locative forms like 'beşte', 'üçte', 'dörtte' were not reduced to their number root (the comment even uses 'beşte' as its example).", "duzeltme": "Added 'te' to _EK."},
+  {"satir": 93, "hata": "A lone 'bir' was skipped even when 'buçuk' followed it, so 'bir buçuk' was not read as 1.5, which goes against the comment and docstring.", "duzeltme": "Added 'buçuk' to the tuple of words that let 'bir' count as a number."},
+  {"satir": 120, "hata": "The ones digit was rejected whenever mevcut % 100 != 0, so 'yirmi beş' stopped at 20 instead of giving 25.", "duzeltme": "Changed the check to mevcut % 10 != 0, so a ones digit can follow a tens word but not another ones digit."}
+]

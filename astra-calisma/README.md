@@ -20,7 +20,11 @@ Her görevin istemi `_baslat/` klasöründe ([test1.txt](_baslat/test1.txt), [te
 
 ## Test 5: Müzik koreografisi
 - Görev: [muzik.mp3](test5-muzik/muzik.mp3) parçasını dinleyip ses analizi kodu olmadan Three.js ile görsel karşılık yazmak.
-- Sonuç: [index.html](test5-muzik/index.html) ("Gece Çiçeği" adlı sahne) üretildi. Ekran kaydı `Gece-Cicegi.mp4` (869 MB) repoda yok, [Releases](https://github.com/Thevzai/Arena/releases) sayfasında olacak. Puan notu yok.
+- Sonuç: [index.html](test5-muzik/index.html) ("Gece Çiçeği" adlı sahne) üretildi. Ekran kaydı `Gece-Cicegi.mp4` (869 MB) repoda yok, aşağıda GIF önizleme ve indirme bağlantısı var. Puan notu yok.
+
+![Gece Çiçeği GIF önizleme](onizleme/gece-cicegi.gif)
+
+[Videoyu indir, 869 MB](https://github.com/Thevzai/Arena/releases/download/v1/Gece-Cicegi.mp4)
 
 ## Test 6: Blender, dala asılı maymun
 - Görev: Blender'da tek ağaç ve dala asılı maymun, 1920x1080 render. Aynı istem Opus 5.5'e de verildi: [../opus-calisma/](../opus-calisma/).

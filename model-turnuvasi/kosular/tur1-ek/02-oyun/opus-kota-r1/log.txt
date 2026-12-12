@@ -1,0 +1,6 @@
+claude-opus-5-5-high: 162s exit 3 chars 0
+agy.exe : error: Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase you
+r limits. Resets in 4h13m13s.
+At C:\Users\kullanici\.claude\skills\antigravity-cli\scripts\agy_ask.ps1:93 char:15
++     $answer = & $agy @agyArgs 2> $errPath
++               ~~~~~~~~~~~~~~~~~~~~~~~~~~~

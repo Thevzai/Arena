@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Referans galeri</title>
+<style>body{font-family:sans-serif;margin:16px}.k{display:inline-block;border:1px solid #999;padding:8px;margin:4px;width:220px}</style></head>
+<body>
+<div>Para: <b data-testid="para"></b> · Gün: <b data-testid="gun"></b> <button data-testid="gun-gec">Gün geç</button></div>
+<div data-testid="mesaj" style="min-height:1.2em;color:#a00"></div>
+<h3>Pazar</h3><div id="pazar"></div><h3>Garaj</h3><div id="garaj"></div>
+<script>
+// Gizli referans (Akıl): yalnız kuralları uygular, testlerin doğruluğunu sınamak için.
+const ADLAR = ["Şahin", "Doğan", "Kartal", "Murat 131", "Toros", "Serçe", "Tofaş Kartal", "Anadol"];
+let s = { para: 10000, gun: 1, pazar: [], garaj: [] }, sayac = 0, msg = "";
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const yeniPazar = () => { const n = rnd(4, 6); s.pazar = []; for (let i = 0; i < n; i++) s.pazar.push({ id: "a" + (++sayac), ad: ADLAR[rnd(0, ADLAR.length - 1)], fiyat: rnd(2000, 9000) }); };
+window.oyunDurumu = () => JSON.parse(JSON.stringify(s));
+function ciz() {
+  document.querySelector('[data-testid="para"]').textContent = s.para.toLocaleString("tr-TR");
+  document.querySelector('[data-testid="gun"]').textContent = s.gun;
+  document.querySelector('[data-testid="mesaj"]').textContent = msg;
+  document.getElementById("pazar").innerHTML = s.pazar.map(a => `<div class="k">${a.ad} · ${a.fiyat} ₺ <button data-testid="al-${a.id}">Al</button></div>`).join("");
+  document.getElementById("garaj").innerHTML = s.garaj.map(a => `<div class="k">${a.ad} · değer ${a.deger} · durum ${a.durum} <button data-testid="tamir-${a.id}">Tamir</button> <button data-testid="sat-${a.id}">Sat</button></div>`).join("");
+}
+document.addEventListener("click", e => {
+  const t = e.target.dataset && e.target.dataset.testid; if (!t) return; msg = "";
+  if (t === "gun-gec") { s.gun++; yeniPazar(); s.garaj.forEach(a => a.deger = Math.round(a.deger * (1 + (Math.random() * 0.1 - 0.05)))); }
+  else if (t.startsWith("al-")) { const a = s.pazar.find(x => "al-" + x.id === t); if (s.para >= a.fiyat) { s.para -= a.fiyat; s.pazar = s.pazar.filter(x => x !== a); s.garaj.push({ id: a.id, ad: a.ad, deger: a.fiyat, durum: rnd(30, 70) }); } else msg = "Para yetmiyor."; }
+  else if (t.startsWith("tamir-")) { const a = s.garaj.find(x => "tamir-" + x.id === t); if (s.para >= 500 && a.durum < 100) { s.para -= 500; a.durum = Math.min(100, a.durum + 20); a.deger += 800; } else msg = "Tamir edilemez."; }
+  else if (t.startsWith("sat-")) { const a = s.garaj.find(x => "sat-" + x.id === t); s.para += a.deger; s.garaj = s.garaj.filter(x => x !== a); }
+  ciz();
+});
+yeniPazar(); ciz();
+</script></body></html>

@@ -1,0 +1,224 @@
+{
+  "A": {
+    "testler": [
+      {
+        "ad": "t0 index.html + canvas#webgl",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t1 Math.random yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2 test modu yüklendi (__ready + seek), dış istek yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3 #webgl üstünde WebGL (preserveDrawingBuffer)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4 seek belirlenimci (5 -> 25 -> 5 aynı)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5 ?test=1 iken kendiliğinden oynamıyor",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6 hareket (saniyelerin ≥%90'ı değişiyor)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7 gündüz (9 sn) gece (22 sn) farkı ≥ 45",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8 gün batımı (15.5 sn) gündüzden sıcak (R-B +12)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9 döngü dikişsiz (0 ≈ 30)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t10 normal ziyarette kendiliğinden oynuyor",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t11 pencereyi dolduruyor (1280x720), kaydırma yok, konsol hatası yok",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "konsol_hatalari": [],
+    "dis_istek": [],
+    "olcum": {
+      "test_modu_fark": 0,
+      "belirlenimcilik_fark": 0,
+      "saniye_farklari": [
+        13.2,
+        12.7,
+        8.2,
+        13.2,
+        11.2,
+        9.2,
+        9.4,
+        8.6,
+        7.2,
+        6.9,
+        8.3,
+        7.7,
+        8.1,
+        17.5,
+        22.1,
+        18.4,
+        30.2,
+        32.5,
+        21.3,
+        9.9,
+        10.2,
+        10.6,
+        10.4,
+        11.1,
+        13.3,
+        12.6,
+        9.8,
+        33.3,
+        36.4,
+        16.6
+      ],
+      "gun_parlaklik": 189,
+      "gece_parlaklik": 71,
+      "gunbatimi_sicaklik": 54,
+      "dongu_fark": 0,
+      "canli_fark": 32.41
+    },
+    "gecen": 12,
+    "toplam": 12,
+    "oran": 1,
+    "kareler": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\video\\tur6-11-gemi-A"
+  },
+  "B": {
+    "testler": [
+      {
+        "ad": "t0 index.html + canvas#webgl",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t1 Math.random yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t2 test modu yüklendi (__ready + seek), dış istek yok",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t3 #webgl üstünde WebGL (preserveDrawingBuffer)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t4 seek belirlenimci (5 -> 25 -> 5 aynı)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t5 ?test=1 iken kendiliğinden oynamıyor",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t6 hareket (saniyelerin ≥%90'ı değişiyor)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t7 gündüz (9 sn) gece (22 sn) farkı ≥ 45",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t8 gün batımı (15.5 sn) gündüzden sıcak (R-B +12)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t9 döngü dikişsiz (0 ≈ 30)",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t10 normal ziyarette kendiliğinden oynuyor",
+        "gecti": true,
+        "neden": ""
+      },
+      {
+        "ad": "t11 pencereyi dolduruyor (1280x720), kaydırma yok, konsol hatası yok",
+        "gecti": true,
+        "neden": ""
+      }
+    ],
+    "konsol_hatalari": [],
+    "dis_istek": [],
+    "olcum": {
+      "test_modu_fark": 0,
+      "belirlenimcilik_fark": 0,
+      "saniye_farklari": [
+        25.1,
+        20.9,
+        12,
+        12.4,
+        11,
+        8.2,
+        7.9,
+        8.7,
+        8.3,
+        8.9,
+        11.3,
+        11.5,
+        9.9,
+        19.7,
+        33.6,
+        20.3,
+        26.1,
+        54.2,
+        37.7,
+        26.3,
+        21.2,
+        17.3,
+        15.5,
+        17.9,
+        21.7,
+        23.5,
+        22,
+        30.7,
+        23,
+        38.2
+      ],
+      "gun_parlaklik": 202,
+      "gece_parlaklik": 139,
+      "gunbatimi_sicaklik": 106,
+      "dongu_fark": 0,
+      "canli_fark": 23.86
+    },
+    "gecen": 12,
+    "toplam": 12,
+    "oran": 1,
+    "kareler": "C:\\Users\\kullanici\\Documents\\Agy\\arena\\video\\tur6-11-gemi-B"
+  }
+}

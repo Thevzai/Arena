@@ -1,0 +1,19 @@
+{
+  "tur": "6",
+  "alan": "11-gemi",
+  "yarismaci": "neon",
+  "model": "gemini-4-neon-high",
+  "tekrar": 1,
+  "sure_siniri": 1200,
+  "basla": "2026-12-07T22:43:23",
+  "kota_once": "2026-12-07 22:43:23 | arena neon once | Gemini Models | 5s 93% | hafta 83% | 5s sıfır 2026-12-07T23:40:23Z | hafta sıfır 2026-12-13T07:23:48Z\n2026-12-07 22:43:23 | arena neon once | Claude and GPT models | 5s 0% | hafta 50% | 5s sıfır 2026-12-07T20:11:57Z | hafta sıfır 2026-12-14T15:11:57Z",
+  "sure_sn": 955.8,
+  "cikis": 0,
+  "kota_sonra": "2026-12-07 22:59:23 | arena neon sonra | Gemini Models | 5s 83% | hafta 80% | 5s sıfır 2026-12-07T23:40:23Z | hafta sıfır 2026-12-13T07:23:48Z\n2026-12-07 22:59:23 | arena neon sonra | Claude and GPT models | 5s 0% | hafta 50% | 5s sıfır 2026-12-07T20:11:57Z | hafta sıfır 2026-12-14T15:11:57Z",
+  "ihlal_izleri": [],
+  "bekci_ret": [
+    "2026-12-07 22:44:16 | deny | run_command | Get-ChildItem -Recurse -Depth 2 | only `python <file>` or `node <file>` is allowed | is=C:\\Users\\kullanici\\Documents\\Agy\\arena\\kosular\\tur6\\11-gemi\\neon-r1\\is",
+    "2026-12-07 22:47:09 | deny | update_steps | {\"steps\": [{\"status\": \"in_progress\", \"title\": \"Create PRNG and procedural textures\"}, {\"status\": \"pending\", \"title\": \"Build sky, celestial bodies, and lighting\"}, {\"status\": \"pending\", \"title\": \"Build | tool 'update_steps' is not allowed in the arena | is=C:\\Users\\kullanici\\Documents\\Agy\\arena\\kosular\\tur6\\11-gemi\\neon-r1\\is",
+    "2026-12-07 22:56:07 | deny | run_command | node --check sahne.mjs | script must be an existing file inside the work folder: --check | is=C:\\Users\\kullanici\\Documents\\Agy\\arena\\kosular\\tur6\\11-gemi\\neon-r1\\is"
+  ]
+}

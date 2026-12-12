@@ -1,0 +1,50 @@
+[
+  {
+    "tur": "yo-yo zoom",
+    "bas": 7.0,
+    "son": 9.0,
+    "aciklama": "Defterim’den NotMax Pro’ya geçişte kamera kartlara art arda yaklaşıp uzaklaşıyor."
+  },
+  {
+    "tur": "marka dışı renk",
+    "bas": 11.0,
+    "son": 14.03,
+    "aciklama": "Sağ üst köşede parlak mavi bir dikdörtgen beliriyor."
+  },
+  {
+    "tur": "kısa kalan yazı",
+    "bas": 16.5,
+    "son": 16.83,
+    "aciklama": "İki kartın ortasındaki “indirme sayısı önemli” yazısı yaklaşık üçte bir saniye görünüyor."
+  },
+  {
+    "tur": "kesik kadraj",
+    "bas": 21.0,
+    "son": 23.53,
+    "aciklama": "Görüntü bütünüyle yukarı kayıyor, Defterim kartı ve sağdaki liste başlığı üst kenardan kesiliyor."
+  },
+  {
+    "tur": "çakışma",
+    "bas": 26.0,
+    "son": 29.03,
+    "aciklama": "“Yorum sayısı kandırır” yazısı liste satırlarının üstüne biniyor ve okumayı güçleştiriyor."
+  },
+  {
+    "tur": "ses-görüntü kayması",
+    "bas": 31.0,
+    "son": 34.0,
+    "aciklama": "Görüntü ilerlerken anlatım bir saniyelik sessizliğin ardından gecikmeli dönüyor ve 34. saniyede ileri atlıyor."
+  },
+  {
+    "tur": "boş alana iniş",
+    "bas": 36.0,
+    "son": 38.53,
+    "aciklama": "Kamera boş kâğıda yerleşiyor, güven kartı ve ardından terazinin kefeleri alt kenarın dışında kalıyor."
+  },
+  {
+    "tur": "kesik kelime",
+    "bas": 43.0,
+    "son": 46.03,
+    "aciklama": "Sağ alttaki yazının yalnızca “güven bir an” kısmı görünüyor, devamı sağ kenarda kesiliyor."
+  }
+]

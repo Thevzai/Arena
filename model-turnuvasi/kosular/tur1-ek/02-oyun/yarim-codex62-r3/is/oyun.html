@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Kontak · Oto Pazarı</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    --page: #10191c;
+    --panel: #172428;
+    --line: #334549;
+    --text: #f2eee3;
+    --muted: #b0c0bb;
+    --orange: #ffac69;
+    --mint: #aeebcc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); background: var(--page); }
+  button { color: inherit; font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #fff4d8; outline-offset: 3px; }
+  button:active { scale: .97; }
+  button, .car-card { transition: background-color .16s, border-color .16s, scale .16s; }
+  svg { display: block; }
+  h1, h2, h3, p { margin: 0; }
+  [hidden] { display: none !important; }
+
+  .wrap { width: min(calc(100% - 64px), 1184px); margin-inline: auto; }
+  .topbar { background: #0c1416; border-bottom: 1px solid #2c3b3e; }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 73px; gap: 20px; }
+  .brand, .controls, .stat, .day-button { display: flex; align-items: center; }
+  .brand { gap: 12px; }
+  .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; color: #22160f; background: var(--orange); }
+  .wordmark { font-weight: 900; font-size: 23px; letter-spacing: .085em; line-height: 1; }
+  .controls { gap: 26px; }
+  .stat { gap: 10px; }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 25px; }
+  .stat-icon { color: #a2b8ae; }
+  .stat span { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+  .stat strong { display: block; margin-top: 2px; font-size: 20px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .cash strong { color: var(--mint); }
+  .day-button { gap: 15px; padding: 0 15px; height: 42px; background: var(--orange); color: #21160f; border: 1px solid var(--orange); border-radius: 8px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .day-button:hover { background: #ffc291; }
+
+  main.wrap { padding-block: 17px 12px; }
+  .intro { position: relative; isolation: isolate; overflow: hidden; min-height: 120px; display: flex; align-items: center; padding: 15px 27px 17px; background: linear-gradient(100deg, #203734, #1a302f 52%, #243d36); border: 1px solid #3a514b; border-radius: 13px; }
+  .intro h1 { font-size: clamp(37px, 4.6vw, 55px); font-weight: 850; letter-spacing: -.055em; line-height: .99; }
+  .intro p { margin-top: 9px; color: #c7d4ca; font-size: 13px; }
+  .intro-art { position: absolute; height: 100%; width: 62%; right: 0; bottom: 0; z-index: -1; }
+
+  .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(285px, 29%); gap: 18px; margin-top: 15px; align-items: start; }
+  .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; margin-bottom: 8px; }
+  .section-heading h2 { display: flex; align-items: center; gap: 9px; font-size: 17px; letter-spacing: -.02em; white-space: nowrap; }
+  .section-heading h2 svg { color: var(--orange); }
+  .count { padding: 4px 8px; border: 1px solid var(--line); border-radius: 5px; color: #c7d3ca; font-size: 11px; font-weight: 650; white-space: nowrap; }
+  .market-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .car-card { min-width: 0; overflow: hidden; border-radius: 11px; border: 1px solid #36474b; background: var(--panel); }
+  .car-card:focus-within, .car-card:hover { border-color: var(--paint); }
+  .car-art { height: 94px; overflow: hidden; display: grid; place-items: center; position: relative; isolation: isolate; border-bottom: 1px solid #344448; background: radial-gradient(ellipse at 50% 65%, var(--haze), transparent 78%), linear-gradient(172deg, #202e31 68%, #121d21 68.6%); }
+  .car-art::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .6; background: repeating-linear-gradient(125deg, transparent 0 32px, #ffffff13 33px, transparent 34px 62px); mask-image: linear-gradient(#000, transparent 90%); }
+  .car-art::after { content: ""; position: absolute; z-index: -1; left: 10%; width: 80%; bottom: 10px; height: 1px; background: #bddad237; transform: skew(-35deg); }
+  .car-drawing { width: min(92%, 263px); height: 100%; overflow: visible; }
+  .card-body { padding: 9px 11px 10px; }
+  .car-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .car-heading h3 { font-size: 18px; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+  .car-category { margin-top: 3px; color: var(--muted); font-size: 11px; }
+  .price { color: #f4e6cc; font-size: 15px; font-weight: 750; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .buy-button { width: 100%; height: 29px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; padding-inline: 9px; border: 1px solid #5c483a; background: #312b25; border-radius: 6px; color: #ffbc86; font-size: 12px; font-weight: 750; }
+  .buy-button:hover { background: #543d2c; border-color: #a97855; }
+
+  .garage-panel { height: 374px; display: flex; flex-direction: column; background: #131f22; border: 1px solid #37494c; border-radius: 11px; }
+  .garage-content { min-height: 0; flex: 1; overflow: auto; scrollbar-color: #586d68 #172428; }
+  .garage-empty { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 7px; padding: 14px 21px; }
+  .garage-empty svg { width: min(79%, 202px); height: 109px; margin-bottom: 4px; }
+  .garage-empty h3 { font-size: 20px; letter-spacing: -.03em; }
+  .garage-empty p, .market-empty p { max-width: 239px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .garage-total { min-height: 45px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid #344448; padding: 0 13px; }
+  .garage-total span { color: var(--muted); font-size: 12px; }
+  .garage-total strong { color: var(--mint); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .garage-list { display: grid; gap: 8px; padding: 9px; }
+  .owned { padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: #1b2a2d; }
+  .owned-summary { display: flex; align-items: center; gap: 7px; }
+  .mini-car { flex: 0 0 60px; height: 34px; display: grid; place-items: center; border-radius: 5px; background: var(--haze); }
+  .mini-car .car-drawing { width: 58px; height: 30px; }
+  .owned h3 { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+  .owned .price { font-size: 13px; }
+  .condition { margin: 7px 0 8px; display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); }
+  .condition progress { flex: 1; min-width: 16px; height: 5px; appearance: none; border: 0; border-radius: 5px; overflow: hidden; background: #10191c; }
+  progress::-webkit-progress-bar { background: #10191c; }
+  progress::-webkit-progress-value { background: var(--meter); border-radius: 5px; }
+  progress::-moz-progress-bar { background: var(--meter); border-radius: 5px; }
+  .condition strong { color: var(--text); font-size: 11px; }
+  .garage-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .garage-actions button { min-width: 0; min-height: 29px; padding: 3px 5px; border: 1px solid #5a655d; border-radius: 5px; background: #29332e; color: #f2e1bd; font-size: 11px; font-weight: 750; }
+  .garage-actions button:hover { background: #404a3c; }
+  .garage-actions .sell { background: #263f35; border-color: #456f5c; color: var(--mint); }
+  .garage-actions .sell:hover { background: #365b49; }
+  .market-empty { min-height: 185px; display: grid; align-content: center; justify-items: center; gap: 6px; text-align: center; border: 1px dashed #506562; border-radius: 11px; padding: 18px; }
+  .market-empty h3 { font-size: 18px; }
+
+  .status { min-height: 37px; display: flex; align-items: center; gap: 9px; margin-top: 12px; padding: 7px 11px; border: 1px solid #3a5049; border-radius: 8px; background: #192825; color: #dce8db; font-size: 12px; }
+  .status-mark { width: 7px; height: 7px; margin-inline: 3px; border-radius: 50%; flex: 0 0 auto; background: var(--mint); box-shadow: 0 0 0 3px #aeebcc20; }
+  .status[data-kind="uyari"] { border-color: #705443; background: #2c2521; color: #ffe0c6; }
+  .status[data-kind="uyari"] .status-mark { background: var(--orange); box-shadow: 0 0 0 3px #ffac6925; }
+  .flash { animation: flash .35s ease-out; }
+  @keyframes flash { from { color: #fff; } }
+
+  @media (max-width: 1020px) {
+    .wrap { width: calc(100% - 40px); }
+    .workspace { grid-template-columns: minmax(0, 1fr) minmax(242px, 31%); gap: 13px; }
+    .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .garage-panel { height: 374px; }
+  }
+  @media (max-width: 660px) {
+    .wrap { width: calc(100% - 24px); }
+    .topbar .wrap { min-height: 62px; gap: 8px; }
+    .brand { gap: 6px; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 8px; }
+    .brand-mark svg { width: 20px; }
+    .wordmark { font-size: 14px; }
+    .controls { gap: 8px; }
+    .stat-icon { display: none; }
+    .stat strong { font-size: 14px; }
+    .stat + .stat { padding-left: 8px; }
+    .day-button { height: 34px; padding-inline: 8px; gap: 4px; font-size: 11px; }
+    .day-button svg { width: 13px; }
+    .intro { min-height: 108px; padding-inline: 15px; }
+    .intro-art { opacity: .55; }
+    .workspace { grid-template-columns: 1fr; }
+    .garage-panel { height: auto; min-height: 240px; }
+    .garage-content { max-height: 374px; }
+    .garage-empty { min-height: 194px; }
+    .status { position: sticky; bottom: 6px; z-index: 1; }
+  }
+  @media (max-width: 365px) {
+    .wordmark { display: none; }
+    .card-body { padding-inline: 7px; }
+    .car-heading h3 { font-size: 16px; }
+    .car-heading .price { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand" aria-label="Kontak">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 26 26" fill="none">
+            <path d="M8.2 20.9H5.1v-3.2l6.1-6.1a5.5 5.5 0 1 1 3.1 3.1l-1.5 1.5h-2v2H8.2v2.7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16.7" cy="9.3" r="1.4" fill="currentColor"/>
+          </svg>
+        </div>
+        <span class="wordmark">KONTAK</span>
+      </div>
+      <div class="controls">
+        <div class="stat cash">
+          <svg class="stat-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M19 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0 0 4h14v12H6a2 2 0 0 1-2-2V6m16 6h-5v4h5"/>
+          </svg>
+          <div><span>KASA</span><strong data-testid="para">10.000 ₺</strong></div>
+        </div>
+        <div class="stat">
+          <svg class="stat-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>
+          </svg>
+          <div><span>GÜN</span><strong data-testid="gun">1</strong></div>
+        </div>
+        <button type="button" class="day-button" data-testid="gun-gec">
+          Sonraki gün
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Oto Pazarı</h1>
+        <p>Aracı seç, garajda tamir et, kârla sat.</p>
+      </div>
+      <svg class="intro-art" aria-hidden="true" viewBox="0 0 680 120" preserveAspectRatio="xMaxYMid slice" fill="none">
+        <defs>
+          <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#ffbf82"/><stop offset="1" stop-color="#bc7353"/></linearGradient>
+          <linearGradient id="landscape" x2="1" y2="0"><stop stop-color="#1a302f" stop-opacity="0"/><stop offset=".42" stop-color="#1a302f" stop-opacity=".25"/><stop offset="1" stop-color="#1a302f" stop-opacity="0"/></linearGradient>
+        </defs>
+        <circle cx="555" cy="55" r="40" fill="url(#sunset)"/>
+        <path d="M509 48h92m-99 7h104m-103 7h105m-98 7h89" stroke="#253e36" stroke-opacity=".6"/>
+        <path d="M160 95 236 68l42 9 50-31 33 17 38-10 52 26 51-14 26 7 40-16 34 13 24-8 54 19v40H160Z" fill="#36554a"/>
+        <path d="m226 102 54-20 51-8 40 7 57-20 51 15 48-18 41 13 25 14 44-20 43 17v38H226Z" fill="#29483f"/>
+        <path d="M0 111c116-12 237-8 319-20 44-7 127-15 192-13l169 5v37H0Z" fill="#132726"/>
+        <path d="M680 91c-99-5-195-15-229-7-18 4-17 9 13 12 59 5 75 10 10 24H354c64-8 95-12 46-18-47-7-23-16 24-20 71-6 147-1 256 3Z" fill="#4b5b50"/>
+        <path d="M680 88c-134-8-215-13-249-5-28 6-26 12 9 16 49 6 39 11-24 21" stroke="#e2b080" stroke-dasharray="9 10" stroke-opacity=".78"/>
+        <path d="M630 85V61h26v24m-31-24 18-13 18 13m-25 24V72h14v13m9-8h10m-3 0V62m-6 0h12" stroke="#789889" stroke-width="1.2"/>
+        <path d="M0 0h500v120H0z" fill="url(#landscape)"/>
+      </svg>
+    </div>
+
+    <div class="workspace">
+      <section aria-labelledby="market-title">
+        <div class="section-heading">
+          <h2 id="market-title">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10l2-5h10l2 5m-15 9v-3m16 3v-3M5 13h2m10 0h2"/><rect x="3" y="10" width="18" height="6" rx="2"/></svg>
+            Satılık araçlar
+          </h2>
+          <span class="count" id="market-count"></span>
+        </div>
+        <div class="market-grid" id="market-list"></div>
+        <div class="market-empty" id="market-empty" hidden>
+          <h3>Bugünlük pazar boşaldı.</h3>
+          <p>Yeni ilanları görmek için sonraki güne geç.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="garage-title">
+        <div class="section-heading">
+          <h2 id="garage-title">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5v11H3V9Zm4 11V10h10v10M7 14h10m-10 3h10"/></svg>
+            Garajım
+          </h2>
+          <span class="count" id="garage-count"></span>
+        </div>
+        <div class="garage-panel">
+          <div class="garage-content">
+            <div class="garage-empty" id="garage-empty">
+              <svg aria-hidden="true" viewBox="0 0 210 113" fill="none">
+                <path d="M12 93 47 72h116l35 21-29 11H41Z" fill="#1e3334"/>
+                <path d="M37 87h136M25 95h160m-127-9-24 12m118-12 24 12" stroke="#3f5955" stroke-linecap="round"/>
+                <path d="M50 43l55-30 55 30v46H50Z" fill="#243a39" stroke="#57736a" stroke-width="1.5"/>
+                <path d="M45 46l60-33 60 33" stroke="#8da697" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M69 47h72v42H69Z" fill="#111d20" stroke="#648077" stroke-width="1.5"/>
+                <path d="M69 47h72v13H69Z" fill="#314946" stroke="#648077" stroke-width="1.5"/>
+                <path d="M72 53h66m-36-19h6m-51 30v7m95-7v7" stroke="#cca477" stroke-linecap="round"/>
+                <path d="M86 89h38l15 14H71Z" fill="#f3aa6513"/>
+                <path d="m86 89-15 14m53-14 15 14" stroke="#cb986575" stroke-dasharray="4 4"/>
+                <path d="M38 80v-17m-6 0h12v6H32m138 11v-17m-6 0h12v6h-12" stroke="#6f9183" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3>Garajın boş</h3>
+              <p>Pazardan aldığın araçlar burada. Her tamir 500 ₺ tutar ve aracın değerini 800 ₺ artırır.</p>
+            </div>
+            <div class="garage-list" id="garage-list" hidden></div>
+          </div>
+          <div class="garage-total"><span>Garaj değeri</span><strong id="garage-total">0 ₺</strong></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="status" id="status">
+      <span class="status-mark" aria-hidden="true"></span>
+      <p data-testid="mesaj" role="status" aria-live="polite" aria-atomic="true">Pazar açıldı. İlk aracını seçebilirsin.</p>
+    </div>
+  </main>
+
+<script>
+(() => {
+  "use strict";
+
+  const modeller = [
+    { ad: "Çakıl", tip: "Şehir otomobili", boya: "#e9b56e", koyu: "#ad7541", zemin: "#544436", arka: 36, on: 222, teker: [66, 190], govde: "M25 73 29 59 51 55 64 35Q70 27 85 27h45q13 0 22 8l28 18 32 6q11 2 13 12l1 10H23Z", cam: "m61 54 13-17q4-5 12-5h21v22Zm53 0V32h16q10 0 18 7l23 15Z" },
+    { ad: "Turna", tip: "Aile otomobili", boya: "#79c4a8", koyu: "#42816f", zemin: "#35564d", arka: 24, on: 234, teker: [57, 207], govde: "M18 76 22 63l30-9 27-19q10-8 24-8h39q16 0 28 8l28 20 27 4q12 3 14 13l2 9H17Z", cam: "m64 54 21-16q7-6 18-6h17v22Zm63 0V32h15q14 0 24 8l20 14Z" },
+    { ad: "Lodos", tip: "Spor otomobil", boya: "#e98776", koyu: "#aa514a", zemin: "#593d3e", arka: 24, on: 237, teker: [59, 207], govde: "M17 75 22 63l40-7 31-19q9-5 23-5h28q11 0 26 8l28 16 32 7 12 11v7H18Z", cam: "m75 54 22-14q8-4 19-4h11v17Zm59-1V36h10q12 0 24 8l15 9Z" },
+    { ad: "Sarnıç", tip: "Hafif ticari", boya: "#82add8", koyu: "#4d719b", zemin: "#384c61", arka: 21, on: 234, teker: [52, 207], govde: "M16 82V37q0-11 11-12h136q10 0 17 10l18 22 27 5q12 2 14 14v6Z", cam: "M30 35h48v22H30Zm55 0h48v22H85Zm55 0h20q9 0 14 7l14 15h-48Z" },
+    { ad: "Yelken", tip: "Üstü açık", boya: "#b2a2d6", koyu: "#79649c", zemin: "#494257", arka: 22, on: 234, teker: [53, 204], govde: "M15 76q3-11 17-14l34-5h90l-16-24h9l26 24 45 5q17 3 19 14v6H14Z", cam: "m145 36 21 21h-8Z", koltuk: "M84 59V47q0-3 4-3h10q4 0 5 4l3 11Zm33 0V47q0-3 4-3h10q4 0 5 4l3 11Z" },
+    { ad: "Yamaç", tip: "Arazi aracı", boya: "#bdd18a", koyu: "#7d9453", zemin: "#4b5541", arka: 19, on: 234, teker: [50, 205], govde: "m14 79 3-29 12-5 10-21h116l14 8 17 20 39 5 12 11v12Z", cam: "m35 50 10-20h36v20Zm53 0V30h34v20Zm41 0V30h24l12 8 11 12Z", tavan: "M42 21h113m-100 0v4m85-4v4" },
+    { ad: "Kıyı", tip: "Şehir otomobili", boya: "#79c5cf", koyu: "#457f8f", zemin: "#3b5558", arka: 37, on: 219, teker: [64, 187], govde: "M26 80q0-18 12-24l18-9 16-15q10-10 26-10h23q19 0 30 11l20 20 37 9q11 3 14 18Z", cam: "m58 51 18-16q8-8 21-8h11v24Zm57 0V27h6q16 0 26 11l13 13Z" },
+    { ad: "Bozkır", tip: "Kamyonet", boya: "#d1ab82", koyu: "#896548", zemin: "#544638", arka: 20, on: 238, teker: [51, 208], govde: "M15 56h76V31h64q12 0 19 9l14 17 38 4q14 3 17 18H15Z", cam: "M98 36h27v20H98Zm34 0h22q10 0 15 7l11 13h-48Z" },
+  ];
+
+  const tamirUcreti = 500;
+  const tamirKazanci = 800;
+  const sayi = new Intl.NumberFormat("tr-TR");
+  const tl = (deger) => `${sayi.format(deger)} ₺`;
+  const rastgeleTamSayi = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+  const bul = (id) => document.getElementById(id);
+  const kanca = (ad) => document.querySelector(`[data-testid="${ad}"]`);
+  const pazarListesi = bul("market-list");
+  const garajListesi = bul("garage-list");
+  const sonrakiGun = kanca("gun-gec");
+  const paraGosterge = kanca("para");
+  const gunGosterge = kanca("gun");
+  const mesajKutusu = kanca("mesaj");
+
+  let sonrakiId = 1;
+  let para = 10000;
+  let gun = 1;
+  let pazar = [2450, 3850, 6800, 5300, 4950, 7950]
+    .map((fiyat, sira) => ilanOlustur(modeller[sira], fiyat));
+  const garaj = [];
+
+  function ilanOlustur(model, fiyat) {
+    return { id: `arac-${sonrakiId++}`, model, fiyat };
+  }
+
+  function pazarOlustur() {
+    const secenekler = modeller.slice();
+    return Array.from({ length: rastgeleTamSayi(4, 6) }, () => {
+      const sira = rastgeleTamSayi(0, secenekler.length - 1);
+      const [model] = secenekler.splice(sira, 1);
+      return ilanOlustur(model, rastgeleTamSayi(40, 180) * 50);
+    });
+  }
+
+  function cizim(model) {
+    const { govde, cam, tavan, koltuk, teker, arka, on, boya, koyu } = model;
+    const tekerler = teker.map((x) => `
+      <g transform="translate(${x} 79)">
+        <circle r="15" fill="#10191d" stroke="#29393d" stroke-width="1.5"/>
+        <circle r="8.6" fill="#8c9a99" stroke="#c6cfcb" stroke-width="1"/>
+        <path d="M0-7v14M-6-3l12 6M-6 3l12-6" stroke="#354348" stroke-width="1.5"/>
+        <circle r="2.2" fill="#dce4df"/>
+      </g>`).join("");
+    return `<svg class="car-drawing" aria-hidden="true" viewBox="0 0 256 104" fill="none">
+      <ellipse cx="128" cy="91" rx="112" ry="8" fill="#0b1418" opacity=".72"/>
+      ${koltuk ? `<path d="${koltuk}" fill="#39474a" stroke="#627679"/>` : ""}
+      <path d="${govde}" fill="${boya}" stroke="#111b20" stroke-width="1.8" stroke-linejoin="round"/>
+      ${tavan ? `<path d="${tavan}" stroke="#a3ada1" stroke-width="2" stroke-linecap="round"/>` : ""}
+      <path d="${cam}" fill="#233b44" stroke="#12242b" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="${cam}" fill="#a0d6da" opacity=".13" transform="translate(0 1)"/>
+      <path d="M${arka} 62h${on - arka - 7}" stroke="#fff8dd" stroke-opacity=".42" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M${teker[0] + 17} 76h${teker[1] - teker[0] - 34}M${teker[0] + 17} 80h${teker[1] - teker[0] - 34}" stroke="${koyu}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M112 60v13m52-12v12m-52-7h7m45 0h6" stroke="#182329" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M${arka - 5} 67h7" stroke="#a2363b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M${on - 8} 66h7" stroke="#fff1c4" stroke-width="4" stroke-linecap="round"/>
+      ${tekerler}
+    </svg>`;
+  }
+
+  function pazariGoster() {
+    bul("market-count").textContent = `${pazar.length} araç`;
+    bul("market-empty").hidden = pazar.length !== 0;
+    pazarListesi.hidden = pazar.length === 0;
+    pazarListesi.innerHTML = pazar.map(({ id, model, fiyat }) => `
+      <article class="car-card" style="--paint:${model.boya};--haze:${model.zemin}">
+        <div class="car-art">${cizim(model)}</div>
+        <div class="card-body">
+          <div class="car-heading"><h3>${model.ad}</h3><strong class="price">${tl(fiyat)}</strong></div>
+          <p class="car-category">${model.tip}</p>
+          <button type="button" class="buy-button" data-testid="al-${id}" data-islem="al" data-id="${id}" aria-label="${model.ad} aracını satın al">
+            Satın al
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11m-4-4 4 4-4 4"/></svg>
+          </button>
+        </div>
+      </article>`).join("");
+  }
+
+  function garajiGoster() {
+    bul("garage-count").textContent = `${garaj.length} araç`;
+    bul("garage-total").textContent = tl(garaj.reduce((toplam, arac) => toplam + arac.deger, 0));
+    bul("garage-empty").hidden = garaj.length !== 0;
+    garajListesi.hidden = garaj.length === 0;
+    garajListesi.innerHTML = garaj.map(({ id, model, deger, durum }) => `
+      <article class="owned">
+        <div class="owned-summary">
+          <div class="mini-car" style="--haze:${model.zemin}">${cizim(model)}</div>
+          <h3>${model.ad}</h3><strong class="price">${tl(deger)}</strong>
+        </div>
+        <div class="condition" style="--meter:${durum >= 80 ? "var(--mint)" : "var(--orange)"}">
+          <span>Durum</span><progress value="${durum}" max="100" aria-label="${model.ad} aracının durumu"></progress><strong>%${durum}</strong>
+        </div>
+        <div class="garage-actions">
+          <button type="button" data-testid="tamir-${id}" data-islem="tamir" data-id="${id}" aria-label="${model.ad} aracını ${tl(tamirUcreti)} karşılığında tamir et">Tamir · ${tl(tamirUcreti)}</button>
+          <button type="button" class="sell" data-testid="sat-${id}" data-islem="sat" data-id="${id}" aria-label="${model.ad} aracını ${tl(deger)} karşılığında sat">Sat</button>
+        </div>
+      </article>`).join("");
+  }
+
+  function gostergeleriGuncelle() {
+    paraGosterge.textContent = tl(para);
+    gunGosterge.textContent = sayi.format(gun);
+  }
+
+  function mesajYaz(metin, tur = "bilgi") {
+    bul("status").dataset.kind = tur;
+    mesajKutusu.textContent = metin;
+    mesajKutusu.getAnimations().forEach((animasyon) => animasyon.cancel());
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      mesajKutusu.animate([{ color: "#fff" }, {}], { duration: 350 });
+    }
+  }
+
+  pazarListesi.addEventListener("click", (olay) => {
+    const dugme = olay.target.closest("button[data-id]");
+    if (!dugme) return;
+    const sira = pazar.findIndex((arac) => arac.id === dugme.dataset.id);
+    if (sira < 0) return;
+    const { id, model, fiyat } = pazar[sira];
+    if (para < fiyat) {
+      mesajYaz(`${model.ad} için kasada ${tl(fiyat - para)} eksik.`, "uyari");
+      return;
+    }
+    para -= fiyat;
+    pazar.splice(sira, 1);
+    garaj.push({ id, model, deger: fiyat, durum: rastgeleTamSayi(30, 70) });
+    gostergeleriGuncelle();
+    pazariGoster();
+    garajiGoster();
+    kanca(`tamir-${id}`).focus({ preventScroll: true });
+    mesajYaz(`${model.ad} ${tl(fiyat)} karşılığında alındı ve garaja çekildi.`);
+  });
+
+  garajListesi.addEventListener("click", (olay) => {
+    const dugme = olay.target.closest("button[data-islem]");
+    if (!dugme) return;
+    const { id, islem } = dugme.dataset;
+    const sira = garaj.findIndex((arac) => arac.id === id);
+    if (sira < 0) return;
+    const arac = garaj[sira];
+    const { model, deger, durum } = arac;
+    if (islem === "tamir") {
+      if (durum === 100) {
+        mesajYaz(`${model.ad} zaten tam durumda.`, "uyari");
+        return;
+      }
+      if (para < tamirUcreti) {
+        mesajYaz(`Tamir için kasada ${tl(tamirUcreti - para)} eksik.`, "uyari");
+        return;
+      }
+      para -= tamirUcreti;
+      arac.durum = Math.min(100, durum + 20);
+      arac.deger += tamirKazanci;
+      mesajYaz(`${model.ad} tamir edildi. Durumu %${arac.durum}, değeri ${tl(arac.deger)}.`);
+    } else {
+      para += deger;
+      garaj.splice(sira, 1);
+      mesajYaz(`${model.ad} ${tl(deger)} karşılığında satıldı.`);
+    }
+    gostergeleriGuncelle();
+    garajiGoster();
+    if (islem === "tamir") {
+      kanca(`tamir-${id}`).focus({ preventScroll: true });
+    } else {
+      const komsu = garaj[sira] || garaj[sira - 1];
+      const siradakiDugme = komsu ? kanca(`sat-${komsu.id}`) : pazarListesi.querySelector("button") || sonrakiGun;
+      siradakiDugme.focus({ preventScroll: true });
+    }
+  });
+
+  sonrakiGun.addEventListener("click", () => {
+    gun += 1;
+    pazar = pazarOlustur();
+    for (const arac of garaj) {
+      const fark = (Math.random() - 0.5) * 0.1 * arac.deger;
+      arac.deger += Math.round(fark);
+    }
+    gostergeleriGuncelle();
+    pazariGoster();
+    garajiGoster();
+    const degerMesaji = garaj.length ? " Garajdaki araçlar yeniden fiyatlandı." : "";
+    mesajYaz(`${gun}. gün başladı. Pazara ${pazar.length} yeni araç geldi.${degerMesaji}`);
+  });
+
+  window.oyunDurumu = () => ({
+    para,
+    gun,
+    pazar: pazar.map(({ id, model, fiyat }) => ({ id, ad: model.ad, fiyat })),
+    garaj: garaj.map(({ id, model, deger, durum }) => ({ id, ad: model.ad, deger, durum })),
+  });
+
+  gostergeleriGuncelle();
+  pazariGoster();
+  garajiGoster();
+})();
+</script>
+</body>
+</html>

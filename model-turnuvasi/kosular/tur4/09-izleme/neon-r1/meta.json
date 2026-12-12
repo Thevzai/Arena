@@ -1,0 +1,19 @@
+{
+  "tur": "4",
+  "alan": "09-izleme",
+  "yarismaci": "neon",
+  "model": "gemini-4-neon-high",
+  "tekrar": 1,
+  "sure_siniri": 1200,
+  "basla": "2026-12-07T21:57:16",
+  "kota_once": "2026-12-07 21:57:16 | arena neon once | Gemini Models | 5s 100% | hafta 85% | 5s sıfır 2026-12-07T23:40:23Z | hafta sıfır 2026-12-13T07:23:48Z\n2026-12-07 21:57:16 | arena neon once | Claude and GPT models | 5s 0% | hafta 50% | 5s sıfır 2026-12-07T20:11:57Z | hafta sıfır 2026-12-14T15:11:57Z",
+  "sure_sn": 941.7,
+  "cikis": 0,
+  "kota_sonra": "2026-12-07 22:13:02 | arena neon sonra | Gemini Models | 5s 95% | hafta 84% | 5s sıfır 2026-12-07T23:40:23Z | hafta sıfır 2026-12-13T07:23:48Z\n2026-12-07 22:13:02 | arena neon sonra | Claude and GPT models | 5s 0% | hafta 50% | 5s sıfır 2026-12-07T20:11:57Z | hafta sıfır 2026-12-14T15:11:57Z",
+  "ihlal_izleri": [],
+  "bekci_ret": [
+    "2026-12-07 21:57:47 | deny | run_command | ffprobe -v error -show_format -show_streams sahne.mp4; python -c \"import sys; print(sys.version)\" | only a single plain `python <file>` or `node <file>` command is allowed (no chaining, redirects, cd, shells) | is=C:\\Users\\kullanici\\Documents\\Agy\\arena\\kosular\\tur4\\09-izleme\\neon-r1\\is",
+    "2026-12-07 22:01:24 | deny | manage_task | {\"Action\": \"status\", \"TaskId\": \"0f9c7b02-e2f6-4d73-840c-4eada110f6fd/task-13\"} | tool 'manage_task' is not allowed in the arena | is=C:\\Users\\kullanici\\Documents\\Agy\\arena\\kosular\\tur4\\09-izleme\\neon-r1\\is",
+    "2026-12-07 22:02:01 | deny | read_file | C:\\Users\\kullanici\\.gemini\\antigravity-cli\\brain\\0f9c7b02-e2f6-4d73-840c-4eada110f6fd\\.system_generated\\tasks\\task-13.log | path outside the work folder is not allowed: C:\\Users\\kullanici\\.gemini\\antigravity-cli\\brain\\0f9c7b02-e2f6-4d73-840c-4eada110f6fd\\.system_generated\\tasks\\task-13.log | is=C:\\Users\\kullanici\\Documents\\Agy\\arena\\kosular\\tur4\\09-izleme\\neon-r1\\is"
+  ]
+}

@@ -1,0 +1,1 @@
+`bolum_srt.py` oluşturuldu; Python 3.12 standart kütüphanesini kullanıyor. Örnek çıktılar beklenen dosyalarla bayt bayt eşleşti; zamanlama, satır sarma, Türkçe karakterler ve hata durumlarını kapsayan 59 test geçti.

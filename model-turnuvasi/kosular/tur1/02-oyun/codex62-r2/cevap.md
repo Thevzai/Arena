@@ -1,0 +1,1 @@
+[oyun.html](C:/Users/kullanici/Documents/Agy/arena/kosular/tur1/02-oyun/codex62-r2/is/oyun.html) dosyasında Vira Otomotiv’i hazırladım. Tek dosyalık Türkçe oyun çevrimdışı çalışıyor. Chromium’da alım, tamir, satış ve gün geçişi kurallarını 175 işlemle sınadım. 1280×720’de kasanın, gün sayısının, sonraki gün düğmesinin ve tüm alım düğmelerinin kaydırmadan göründüğünü doğruladım.

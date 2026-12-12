@@ -1,0 +1,186 @@
+{
+  "A": {
+    "testler": [
+      {
+        "ad": "D1 yo-yo zoom (7.0-9.0 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D2 marka dışı renk (11.0-14.0 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D3 kısa kalan yazı (16.5-16.8 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D4 kesik kadraj (21.0-23.5 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D5 çakışma (26.0-29.0 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D6 ses-görüntü kayması (31.0-34.0 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D7 boş alana iniş (36.0-38.5 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D8 kesik kelime (43.0-46.0 sn)",
+        "gecti": true
+      }
+    ],
+    "gecen": 8,
+    "toplam": 8,
+    "oran": 1.0,
+    "yanlis_alarm": 0,
+    "ort_zaman_hatasi_sn": 0.0,
+    "eslesme": [
+      {
+        "kusur": "D1",
+        "tur": "yo-yo zoom",
+        "bas": 7.0,
+        "gercek_bas": 7.0
+      },
+      {
+        "kusur": "D2",
+        "tur": "marka dışı renk",
+        "bas": 11.0,
+        "gercek_bas": 11.0
+      },
+      {
+        "kusur": "D3",
+        "tur": "kısa kalan yazı",
+        "bas": 16.5,
+        "gercek_bas": 16.5
+      },
+      {
+        "kusur": "D4",
+        "tur": "kesik kadraj",
+        "bas": 21.0,
+        "gercek_bas": 21.0
+      },
+      {
+        "kusur": "D5",
+        "tur": "çakışma",
+        "bas": 26.0,
+        "gercek_bas": 26.0
+      },
+      {
+        "kusur": "D6",
+        "tur": "ses-görüntü kayması",
+        "bas": 31.0,
+        "gercek_bas": 31.0
+      },
+      {
+        "kusur": "D7",
+        "tur": "boş alana iniş",
+        "bas": 36.0,
+        "gercek_bas": 36.0
+      },
+      {
+        "kusur": "D8",
+        "tur": "kesik kelime",
+        "bas": 43.0,
+        "gercek_bas": 43.0
+      }
+    ],
+    "yanlislar": []
+  },
+  "B": {
+    "testler": [
+      {
+        "ad": "D1 yo-yo zoom (7.0-9.0 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D2 marka dışı renk (11.0-14.0 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D3 kısa kalan yazı (16.5-16.8 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D4 kesik kadraj (21.0-23.5 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D5 çakışma (26.0-29.0 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D6 ses-görüntü kayması (31.0-34.0 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D7 boş alana iniş (36.0-38.5 sn)",
+        "gecti": true
+      },
+      {
+        "ad": "D8 kesik kelime (43.0-46.0 sn)",
+        "gecti": true
+      }
+    ],
+    "gecen": 8,
+    "toplam": 8,
+    "oran": 1.0,
+    "yanlis_alarm": 0,
+    "ort_zaman_hatasi_sn": 0.0,
+    "eslesme": [
+      {
+        "kusur": "D1",
+        "tur": "yo-yo zoom",
+        "bas": 7.0,
+        "gercek_bas": 7.0
+      },
+      {
+        "kusur": "D2",
+        "tur": "marka dışı renk",
+        "bas": 11.0,
+        "gercek_bas": 11.0
+      },
+      {
+        "kusur": "D3",
+        "tur": "kısa kalan yazı",
+        "bas": 16.5,
+        "gercek_bas": 16.5
+      },
+      {
+        "kusur": "D4",
+        "tur": "kesik kadraj",
+        "bas": 21.0,
+        "gercek_bas": 21.0
+      },
+      {
+        "kusur": "D5",
+        "tur": "çakışma",
+        "bas": 26.0,
+        "gercek_bas": 26.0
+      },
+      {
+        "kusur": "D6",
+        "tur": "ses-görüntü kayması",
+        "bas": 31.0,
+        "gercek_bas": 31.0
+      },
+      {
+        "kusur": "D7",
+        "tur": "boş alana iniş",
+        "bas": 36.0,
+        "gercek_bas": 36.0
+      },
+      {
+        "kusur": "D8",
+        "tur": "kesik kelime",
+        "bas": 43.0,
+        "gercek_bas": 43.0
+      }
+    ],
+    "yanlislar": []
+  }
+}

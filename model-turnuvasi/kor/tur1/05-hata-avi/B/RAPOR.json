@@ -1,0 +1,27 @@
+[
+  {
+    "satir": 18,
+    "hata": "tr_lower fonksiyonunda s.lower() işlemi İ/I dönüşümünden önce çağrıldığı için 'I' harfi 'i'ye, 'İ' harfi ise birleşik noktalı 'i\\u0307' karakterine dönüşüyor ve replace çağrıları etkisiz kalıyordu.",
+    "duzeltme": "s.replace(\"İ\", \"i\").replace(\"I\", \"ı\").lower() şeklinde önce İ/I dönüşümü yapılıp ardından .lower() çağrılacak biçimde sıra düzeltildi."
+  },
+  {
+    "satir": 45,
+    "hata": "sayiyi_yaziya içinde 'bir bin' istisnası 10**3 yerine yanlışlıkla 10**6 (milyon) için kontrol edildiğinden 1000 'bir bin', 1000000 ise 'bin' olarak üretiliyordu.",
+    "duzeltme": "deger == 10**6 koşulu deger == 10**3 olarak değiştirildi."
+  },
+  {
+    "satir": 61,
+    "hata": "_EK kümesinde '-te' eki eksik olduğu için 'beşte', 'üçte', 'dörtte', 'yetmişte' gibi ekli sayı sözcüklerinin kökü çıkarılamıyordu.",
+    "duzeltme": "_EK kümesine \"te\" eklendi."
+  },
+  {
+    "satir": 93,
+    "hata": "yazidan_sayilar fonksiyonunda 'bir' sözcüğünden sonra gelebilecek sözcükler listesinde 'buçuk' eksik olduğu için 'bir buçuk' ifadesi atlanıyordu.",
+    "duzeltme": "İzin verilen sonraki sözcükler demetine \"buçuk\" eklendi."
+  },
+  {
+    "satir": 120,
+    "hata": "yazidan_sayilar içindeki birler basamağı dalında mevcut % 10 yerine mevcut % 100 != 0 kontrolü yapıldığı için 'on bir', 'yirmi beş' gibi onluk sonrası birler basamağı gelen sayılar bölünüyordu.",
+    "duzeltme": "if mevcut % 100 != 0: koşulu if mevcut % 10 != 0: olarak değiştirildi."
+  }
+]

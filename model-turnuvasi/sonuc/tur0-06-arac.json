@@ -1,0 +1,42 @@
+{
+  "neon": {
+    "n": 1,
+    "ortalama": 1.0,
+    "en_kotu": 1.0,
+    "sure_ort": 538.3,
+    "kosular": [
+      {
+        "harf": "B",
+        "kosu": "neon-r1",
+        "oran": 1.0,
+        "gecen": 26,
+        "toplam": 26,
+        "sure": 538.3,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 1,
+        "kalan": []
+      }
+    ]
+  },
+  "sonnet": {
+    "n": 1,
+    "ortalama": 1.0,
+    "en_kotu": 1.0,
+    "sure_ort": 97.4,
+    "kosular": [
+      {
+        "harf": "A",
+        "kosu": "sonnet-r1",
+        "oran": 1.0,
+        "gecen": 26,
+        "toplam": 26,
+        "sure": 97.4,
+        "cikis": 0,
+        "ihlal": [],
+        "bekci_ret": 1,
+        "kalan": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ana.gd" id="1_ana"]
+[ext_resource type="Script" path="res://tarla.gd" id="2_tarla"]
+[ext_resource type="Script" path="res://sag_panel.gd" id="3_sag"]
+
+[node name="Ana" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ana")
+
+[node name="Tarla" type="Control" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 48.0
+offset_right = 680.0
+offset_bottom = 672.0
+script = ExtResource("2_tarla")
+
+[node name="SagPanel" type="Control" parent="."]
+layout_mode = 0
+offset_left = 716.0
+offset_top = 48.0
+offset_right = 1224.0
+offset_bottom = 672.0
+script = ExtResource("3_sag")
+
+[node name="BalEtiketi" type="Label" parent="SagPanel"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 120.0
+offset_right = 336.0
+offset_bottom = 182.0
+text = "Bal: 0"
+vertical_alignment = 1
+
+[node name="YeniOyunDugme" type="Button" parent="SagPanel"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 562.0
+offset_right = 246.0
+offset_bottom = 608.0
+focus_mode = 0
+text = "Yeni Oyun (R)"
+
+[node name="AyniTarlaDugme" type="Button" parent="SagPanel"]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 562.0
+offset_right = 484.0
+offset_bottom = 608.0
+focus_mode = 0
+text = "Aynı Tarla"

@@ -1,0 +1,50 @@
+[
+  {
+    "tur": "yo-yo zoom",
+    "bas": 7.0,
+    "son": 9.0,
+    "aciklama": "Kamera önce Defterim ardından NotMax Pro kartı üzerinde 2 saniye boyunca 4 kez hızla yakınlaşıp uzaklaşıyor."
+  },
+  {
+    "tur": "marka dışı renk",
+    "bas": 11.0,
+    "son": 14.0,
+    "aciklama": "Sağ üst köşede palet dışı parlak mavi (#1D8FFF) bir dikdörtgen görünüyor."
+  },
+  {
+    "tur": "kısa kalan yazı",
+    "bas": 16.5,
+    "son": 16.8,
+    "aciklama": "Ekranın ortasında \"indirme sayısı önemli\" yazısı yalnızca 0,3 saniye belirip okunamadan kayboluyor."
+  },
+  {
+    "tur": "kesik kadraj",
+    "bas": 21.0,
+    "son": 23.5,
+    "aciklama": "Tüm görüntü yukarı kayarak üst kenardan kesiliyor; Defterim kartının üstü ve \"Birkaç saniyede bakılanlar\" başlığı kırpılıyor."
+  },
+  {
+    "tur": "çakışma",
+    "bas": 26.0,
+    "son": 29.0,
+    "aciklama": "Liste kartında \"yorum sayısı kandırır\" yazısı önce \"yorum sayısı\", ardından \"son güncelleme\" satırlarının üzerine binerek okunmaz çakışma yaratıyor."
+  },
+  {
+    "tur": "ses-görüntü kayması",
+    "bas": 31.0,
+    "son": 34.0,
+    "aciklama": "Ses 31-32. saniye arasında 1 saniye kesilip 1 saniye geç akıyor ve \"başka insanlar\" ile \"kalite\" görselleriyle senkronu bozulup 34. saniyede sert kesmeyle düzeliyor."
+  },
+  {
+    "tur": "boş alana iniş",
+    "bas": 36.0,
+    "son": 38.5,
+    "aciklama": "Kamera sol üstteki boş kağıt alanına odaklanıyor; anlatılan \"güven\" kartı ve terazi kefesi sağ alt köşede kadraj dışında kalıyor."
+  },
+  {
+    "tur": "kesik kelime",
+    "bas": 43.0,
+    "son": 46.0,
+    "aciklama": "Sağ alt köşede beliren \"güven bir an...\" yazısı sağ çerçeve kenarından kesilmiş durumda."
+  }
+]

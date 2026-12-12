@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yıldız Oto Galeri — İkinci El Araç Ticareti</title>
+  <style>
+    :root {
+      --bg-page: #ede8df;
+      --bg-panel: #fbf9f5;
+      --bg-card: #ffffff;
+      --bg-garage: #f5f2eb;
+      --bg-header: #161f30;
+      --bg-header-2: #1f2d44;
+      --border: #dfd8cc;
+      --border-strong: #cfc6b6;
+      --ink: #1b2434;
+      --ink-muted: #5a6578;
+      --ink-soft: #818b9c;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #0d9468;
+      --emerald-dark: #0a7452;
+      --emerald-soft: #e6f7f1;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --rose: #dc2626;
+      --rose-soft: #fef2f2;
+      --shadow-sm: 0 2px 6px rgba(22, 31, 48, 0.06);
+      --shadow-md: 0 6px 18px rgba(22, 31, 48, 0.09);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.07) 0, transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(13, 148, 104, 0.06) 0, transparent 42%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .uygulama {
+      width: 100%;
+      max-width: 1440px;
+      height: 100vh;
+      min-height: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ===== TOP HEADER ===== */
+    .ust-bar {
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, var(--bg-header) 0%, var(--bg-header-2) 100%);
+      color: #f8fafc;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 3px solid var(--amber);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+      position: relative;
+      z-index: 10;
+    }
+
+    .marka {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .marka-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .marka-metin h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .marka-metin p {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+      letter-spacing: 0.01em;
+    }
+
+    .istatistik-seridi {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .mini-istat {
+      display: flex;
+      flex-direction: column;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: right;
+    }
+
+    .mini-istat-etiket {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+
+    .mini-istat-deger {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-istat-deger.pozitif { color: #34d399; }
+    .mini-istat-deger.negatif { color: #f87171; }
+
+    .gosterge-grubu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gosterge-kutu {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+
+    .gosterge-kutu.kasa-kutu {
+      background: linear-gradient(135deg, rgba(13, 148, 104, 0.24), rgba(16, 185, 129, 0.14));
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+
+    .gosterge-ikon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kasa-kutu .gosterge-ikon {
+      background: rgba(52, 211, 153, 0.2);
+      color: #34d399;
+    }
+
+    .gun-kutu .gosterge-ikon {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fbbf24;
+    }
+
+    .gosterge-etiket {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #cbd5e1;
+      line-height: 1;
+    }
+
+    .gosterge-deger {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+
+    .para-birim {
+      font-size: 14px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .kasa-kutu.nabiz-artis {
+      animation: nabizYesil 0.45s ease;
+    }
+    .kasa-kutu.nabiz-azalis {
+      animation: nabizAmber 0.45s ease;
+    }
+
+    @keyframes nabizYesil {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      60% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    @keyframes nabizAmber {
+      0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+      60% { box-shadow: 0 0 0 9px rgba(251, 191, 36, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+
+    .ucan-fark {
+      position: absolute;
+      right: 10px;
+      top: 100%;
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      pointer-events: none;
+      z-index: 50;
+      white-space: nowrap;
+      animation: ucanCikis 1.15s ease-out forwards;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    .ucan-fark.artis {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .ucan-fark.azalis {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    @keyframes ucanCikis {
+      0% { opacity: 0; transform: translateY(-4px) scale(0.92); }
+      18% { opacity: 1; transform: translateY(2px) scale(1); }
+      75% { opacity: 1; transform: translateY(14px); }
+      100% { opacity: 0; transform: translateY(24px); }
+    }
+
+    .buton-gun-gec {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+      color: #161f30;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.4);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .buton-gun-gec:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 5px 16px rgba(245, 158, 11, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .buton-gun-gec:active {
+      transform: translateY(1px);
+    }
+
+    .buton-ses {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .buton-ses:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .buton-ses.kapali {
+      color: #64748b;
+    }
+
+    /* ===== MESSAGE BANNER ===== */
+    .mesaj-seridi {
+      flex: 0 0 auto;
+      padding: 8px 20px 0;
+    }
+
+    .mesaj-kutu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      box-shadow: var(--shadow-sm);
+      min-height: 38px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .mesaj-kutu.tip-basari {
+      border-left-color: var(--emerald);
+      background: #f4fcf8;
+    }
+
+    .mesaj-kutu.tip-hata {
+      border-left-color: var(--rose);
+      background: #fff6f6;
+    }
+
+    .mesaj-kutu.tip-uyari {
+      border-left-color: var(--amber-dark);
+      background: #fffbeb;
+    }
+
+    .mesaj-kutu.tip-bilgi {
+      border-left-color: var(--blue);
+      background: #f8fbff;
+    }
+
+    .mesaj-kutu.sarsil {
+      animation: hafifSarsil 0.32s ease;
+    }
+
+    @keyframes hafifSarsil {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      60% { transform: translateX(4px); }
+    }
+
+    .mesaj-ikon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tip-bilgi .mesaj-ikon { background: var(--blue-soft); color: var(--blue); }
+    .tip-basari .mesaj-ikon { background: var(--emerald-soft); color: var(--emerald); }
+    .tip-hata .mesaj-ikon { background: var(--rose-soft); color: var(--rose); }
+    .tip-uyari .mesaj-ikon { background: var(--amber-soft); color: var(--amber-dark); }
+
+    .mesaj-metin {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* ===== MAIN SPLIT WORKSPACE ===== */
+    .ana-alan {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 10px 20px 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-garaj {
+      background: var(--bg-garage);
+    }
+
+    .panel-baslik {
+      flex: 0 0 auto;
+      padding: 10px 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .panel-baslik-sol {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .panel-baslik h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .sayac-rozet {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: #e9e2d6;
+      color: #3f4a5c;
+      white-space: nowrap;
+    }
+
+    .panel-garaj .sayac-rozet {
+      background: #dce7f7;
+      color: #1e40af;
+    }
+
+    .panel-ipucu {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .garaj-toplam {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      background: var(--emerald-soft);
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ===== MARKET GRID (3x2 fits 6 cars completely in 1280x720) ===== */
+    .pazar-icerik {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 12px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .pazar-izgara {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+      align-content: start;
+    }
+
+    .arac-kart {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+    }
+
+    .arac-kart:hover {
+      border-color: #c2b6a1;
+      box-shadow: 0 7px 18px rgba(22, 31, 48, 0.1);
+    }
+
+    .arac-sahne {
+      position: relative;
+      height: 112px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #eef3f9 0%, #e4eaf2 66%, #d4dce6 67%, #e7e3db 100%);
+      border: 1px solid #e4e7ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .arac-sahne svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .govde-etiket {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(22, 31, 48, 0.72);
+      color: #f8fafc;
+    }
+
+    .renk-nokta {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .arac-bilgi {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .arac-ad {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .arac-fiyat-satir {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .arac-fiyat {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arac-etiket-fiyat {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .arac-etiket-fiyat.yetersiz {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+
+    .buton-al {
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(13, 148, 104, 0.28);
+      transition: filter 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .buton-al:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 4px 10px rgba(13, 148, 104, 0.38);
+    }
+
+    .buton-al.yetersiz {
+      background: #f1ede6;
+      color: #8b7e6d;
+      border: 1px solid #d9d0c1;
+      box-shadow: none;
+    }
+
+    .buton-al.yetersiz:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+      filter: none;
+      box-shadow: none;
+    }
+
+    .pazar-bos {
+      grid-column: 1 / -1;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+    }
+
+    .pazar-bos strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    /* ===== GARAGE LIST ===== */
+    .garaj-icerik {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 11px 12px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .garaj-bos {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px 20px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      gap: 10px;
+    }
+
+    .garaj-bos h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .garaj-bos p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      max-width: 300px;
+      line-height: 1.45;
+    }
+
+    .garaj-ipucu-kutu {
+      margin-top: 4px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      font-size: 11.5px;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .garaj-kart {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .garaj-kart:hover {
+      border-color: #bfb5a3;
+      box-shadow: 0 5px 14px rgba(22, 31, 48, 0.08);
+    }
+
+    .garaj-kart.kusursuz {
+      border-color: #86efac;
+      background: linear-gradient(180deg, #ffffff 0%, #f6fef9 100%);
+    }
+
+    .garaj-kart-ust {
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .garaj-sahne {
+      height: 68px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #eef2f7 0%, #e1e7f0 64%, #cfd7e2 65%, #e5e0d7 100%);
+      border: 1px solid #e2e7ef;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .garaj-sahne svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .garaj-detay {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .garaj-baslik-satir {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .garaj-ad {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .durum-rozet {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .durum-dusuk { background: #fee2e2; color: #b91c1c; }
+    .durum-orta { background: #fef3c7; color: #b45309; }
+    .durum-iyi { background: #dcfce7; color: #15803d; }
+    .durum-tam { background: #059669; color: #ffffff; }
+
+    .durum-cubuk-dis {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: #e7e4dd;
+      overflow: hidden;
+    }
+
+    .durum-cubuk-ic {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .garaj-deger-satir {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .garaj-deger {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .garaj-deger span.etiket-kucuk {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-right: 3px;
+    }
+
+    .degisim-etiketler {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .degisim-hap {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .degisim-hap.artis { background: #dcfce7; color: #15803d; }
+    .degisim-hap.azalis { background: #fee2e2; color: #b91c1c; }
+    .degisim-hap.notr { background: #f1f5f9; color: #475569; }
+
+    .garaj-islemler {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .buton-tamir, .buton-sat {
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: filter 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .buton-tamir {
+      border: none;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .buton-tamir:hover {
+      filter: brightness(1.08);
+    }
+
+    .buton-tamir.tam-bakimli {
+      background: #e6f7f1;
+      color: #0a7452;
+      border: 1px solid #a7f3d0;
+      box-shadow: none;
+    }
+
+    .buton-tamir.yetersiz {
+      background: #f1ede6;
+      color: #8b7e6d;
+      border: 1px solid #d9d0c1;
+      box-shadow: none;
+    }
+
+    .buton-sat {
+      border: none;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(13, 148, 104, 0.25);
+    }
+
+    .buton-sat:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Scrollbar styling */
+    .pazar-icerik::-webkit-scrollbar,
+    .garaj-icerik::-webkit-scrollbar {
+      width: 6px;
+    }
+    .pazar-icerik::-webkit-scrollbar-thumb,
+    .garaj-icerik::-webkit-scrollbar-thumb {
+      background: #cfc6b6;
+      border-radius: 99px;
+    }
+    .pazar-icerik::-webkit-scrollbar-track,
+    .garaj-icerik::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* Responsive fallback for smaller windows */
+    @media (max-width: 1080px) {
+      .uygulama {
+        height: auto;
+        min-height: 100vh;
+      }
+      .ana-alan {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .istatistik-seridi {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .pazar-izgara {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ust-bar {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="uygulama">
+    <header class="ust-bar">
+      <div class="marka">
+        <div class="marka-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3.5 14.5L5.4 9.6C5.8 8.6 6.8 8 7.9 8H16.1C17.2 8 18.2 8.6 18.6 9.6L20.5 14.5" stroke="#161f30" stroke-width="2.1" stroke-linecap="round"/>
+            <rect x="2.5" y="13.5" width="19" height="4.8" rx="2.1" fill="#161f30"/>
+            <circle cx="6.8" cy="18.2" r="2.2" fill="#fef3c7" stroke="#161f30" stroke-width="1.6"/>
+            <circle cx="17.2" cy="18.2" r="2.2" fill="#fef3c7" stroke="#161f30" stroke-width="1.6"/>
+            <circle cx="18.2" cy="5" r="1.4" fill="#161f30"/>
+          </svg>
+        </div>
+        <div class="marka-metin">
+          <h1>Yıldız Oto Galeri</h1>
+          <p>İkinci El Araç Alım · Bakım · Satım</p>
+        </div>
+      </div>
+
+      <div class="istatistik-seridi" aria-label="Galeri özeti">
+        <div class="mini-istat">
+          <span class="mini-istat-etiket">Satılan</span>
+          <span class="mini-istat-deger" id="istat-satilan">0 araç</span>
+        </div>
+        <div class="mini-istat">
+          <span class="mini-istat-etiket">Net Kâr</span>
+          <span class="mini-istat-deger" id="istat-kar">0 ₺</span>
+        </div>
+      </div>
+
+      <div class="gosterge-grubu">
+        <div class="gosterge-kutu kasa-kutu" id="kasa-kutu">
+          <div class="gosterge-ikon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <circle cx="12" cy="12" r="2.5"/>
+              <path d="M6 12h.01M18 12h.01"/>
+            </svg>
+          </div>
+          <div>
+            <div class="gosterge-etiket">Kasa</div>
+            <div class="gosterge-deger">
+              <span data-testid="para" id="para-deger">10.000</span>
+              <span class="para-birim">₺</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gosterge-kutu gun-kutu">
+          <div class="gosterge-ikon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </div>
+          <div>
+            <div class="gosterge-etiket">Gün</div>
+            <div class="gosterge-deger">
+              <span data-testid="gun" id="gun-deger">1</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="buton-gun-gec" data-testid="gun-gec" id="buton-gun-gec">
+          <span>Sonraki Gün</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+
+        <button type="button" class="buton-ses" id="buton-ses" title="Ses efektlerini aç veya kapat" aria-label="Ses efektlerini aç veya kapat">
+          <svg id="ses-ikon-acik" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="ses-ikon-kapali" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mesaj-seridi">
+      <div class="mesaj-kutu tip-bilgi" id="mesaj-kutu" role="status" aria-live="polite">
+        <span class="mesaj-ikon" id="mesaj-ikon">i</span>
+        <span class="mesaj-metin" data-testid="mesaj" id="mesaj-metin"></span>
+      </div>
+    </div>
+
+    <main class="ana-alan">
+      <section class="panel panel-pazar" aria-label="Araç Pazarı">
+        <div class="panel-baslik">
+          <div class="panel-baslik-sol">
+            <h2>Araç Pazarı</h2>
+            <span class="sayac-rozet" id="pazar-sayac">0 ilan</span>
+          </div>
+          <span class="panel-ipucu">Her yeni günde pazar tamamen yenilenir</span>
+        </div>
+        <div class="pazar-icerik">
+          <div class="pazar-izgara" id="pazar-listesi"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-garaj" aria-label="Garajım">
+        <div class="panel-baslik">
+          <div class="panel-baslik-sol">
+            <h2>Garajım</h2>
+            <span class="sayac-rozet" id="garaj-sayac">0 araç</span>
+          </div>
+          <span class="garaj-toplam" id="garaj-toplam-deger">Toplam: 0 ₺</span>
+        </div>
+        <div class="garaj-icerik" id="garaj-listesi"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var ARAC_KATALOGU = [
+        { ad: 'Tofaş Şahin S', tip: 'sedan', tipAd: 'Sedan' },
+        { ad: 'Tofaş Doğan SLX', tip: 'sedan', tipAd: 'Sedan' },
+        { ad: 'Renault Toros SW', tip: 'wagon', tipAd: 'Kombi' },
+        { ad: 'Fiat Egea Sedan', tip: 'sedan', tipAd: 'Sedan' },
+        { ad: 'Renault Clio HB', tip: 'hatchback', tipAd: 'Hatchback' },
+        { ad: 'Toyota Corolla', tip: 'sedan', tipAd: 'Sedan' },
+        { ad: 'Honda Civic VTEC', tip: 'sedan', tipAd: 'Sedan' },
+        { ad: 'Volkswagen Golf', tip: 'hatchback', tipAd: 'Hatchback' },
+        { ad: 'Ford Focus Trend', tip: 'hatchback', tipAd: 'Hatchback' },
+        { ad: 'Opel Astra HB', tip: 'hatchback', tipAd: 'Hatchback' },
+        { ad: 'Hyundai i20', tip: 'hatchback', tipAd: 'Hatchback' },
+        { ad: 'Dacia Duster', tip: 'suv', tipAd: 'SUV' },
+        { ad: 'Nissan Qashqai', tip: 'suv', tipAd: 'SUV' },
+        { ad: 'Hyundai Tucson', tip: 'suv', tipAd: 'SUV' },
+        { ad: 'Suzuki Vitara', tip: 'suv', tipAd: 'SUV' },
+        { ad: 'Peugeot 206 Plus', tip: 'hatchback', tipAd: 'Hatchback' },
+        { ad: 'Skoda Octavia SW', tip: 'wagon', tipAd: 'Kombi' },
+        { ad: 'Volkswagen Passat SW', tip: 'wagon', tipAd: 'Kombi' },
+        { ad: 'Renault Megane', tip: 'sedan', tipAd: 'Sedan' },
+        { ad: 'Fiat Linea', tip: 'sedan', tipAd: 'Sedan' },
+        { ad: 'Seat Leon FR', tip: 'hatchback', tipAd: 'Hatchback' },
+        { ad: 'BMW 320i Coupe', tip: 'coupe', tipAd: 'Coupe' },
+        { ad: 'Mercedes CLK 200', tip: 'coupe', tipAd: 'Coupe' },
+        { ad: 'Audi TT Coupe', tip: 'coupe', tipAd: 'Coupe' },
+        { ad: 'Ford Ranger', tip: 'pickup', tipAd: 'Pikap' },
+        { ad: 'Toyota Hilux', tip: 'pickup', tipAd: 'Pikap' },
+        { ad: 'Fiat Doblo Combi', tip: 'wagon', tipAd: 'Ticari' },
+        { ad: 'Citroen C3', tip: 'hatchback', tipAd: 'Hatchback' },
+        { ad: 'Kia Rio', tip: 'hatchback', tipAd: 'Hatchback' },
+        { ad: 'Anadol A1 Klasik', tip: 'coupe', tipAd: 'Klasik' }
+      ];
+
+      var BOYA_RENKLERI = [
+        { ad: 'Alev Kırmızı', ana: '#dc2626', acik: '#f87171', koyu: '#991b1b' },
+        { ad: 'İnci Beyaz', ana: '#e2e8f0', acik: '#ffffff', koyu: '#94a3b8' },
+        { ad: 'Gece Lacivert', ana: '#1e40af', acik: '#3b82f6', koyu: '#172554' },
+        { ad: 'Gümüş Gri', ana: '#94a3b8', acik: '#cbd5e1', koyu: '#475569' },
+        { ad: 'Taksi Sarısı', ana: '#eab308', acik: '#fde047', koyu: '#a16207' },
+        { ad: 'Zümrüt Yeşil', ana: '#0f766e', acik: '#2dd4bf', koyu: '#115e59' },
+        { ad: 'Bordo', ana: '#881337', acik: '#be123c', koyu: '#4c0519' },
+        { ad: 'Bakır Turuncu', ana: '#ea580c', acik: '#fb923c', koyu: '#9a3412' },
+        { ad: 'Antrasit', ana: '#334155', acik: '#64748b', koyu: '#0f172a' },
+        { ad: 'Ege Mavisi', ana: '#0284c7', acik: '#38bdf8', koyu: '#075985' }
+      ];
+
+      var sonrakiAracNo = 1;
+      var sesAcik = true;
+      var sesBaglami = null;
+
+      var durum = {
+        para: 10000,
+        gun: 1,
+        pazar: [],
+        garaj: [],
+        satilanSayisi: 0,
+        toplamKar: 0,
+        mesaj: '',
+        mesajTip: 'bilgi'
+      };
+
+      // DOM refs
+      var elPara = document.getElementById('para-deger');
+      var elGun = document.getElementById('gun-deger');
+      var elKasaKutu = document.getElementById('kasa-kutu');
+      var elMesajKutu = document.getElementById('mesaj-kutu');
+      var elMesajIkon = document.getElementById('mesaj-ikon');
+      var elMesajMetin = document.getElementById('mesaj-metin');
+      var elPazarListesi = document.getElementById('pazar-listesi');
+      var elGarajListesi = document.getElementById('garaj-listesi');
+      var elPazarSayac = document.getElementById('pazar-sayac');
+      var elGarajSayac = document.getElementById('garaj-sayac');
+      var elGarajToplam = document.getElementById('garaj-toplam-deger');
+      var elGunGec = document.getElementById('buton-gun-gec');
+      var elSesButon = document.getElementById('buton-ses');
+      var elSesAcik = document.getElementById('ses-ikon-acik');
+      var elSesKapali = document.getElementById('ses-ikon-kapali');
+      var elIstatSatilan = document.getElementById('istat-satilan');
+      var elIstatKar = document.getElementById('istat-kar');
+
+      function rastgeleTam(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function formatSayi(sayi) {
+        var tam = Math.trunc(sayi);
+        var isaret = tam < 0 ? '-' : '';
+        var metin = String(Math.abs(tam)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return isaret + metin;
+      }
+
+      function sesCal(tur) {
+        if (!sesAcik) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!sesBaglami) sesBaglami = new Ctx();
+          if (sesBaglami.state === 'suspended') sesBaglami.resume();
+
+          var simdi = sesBaglami.currentTime;
+          var notalar = [];
+          if (tur === 'al') {
+            notalar = [{ f: 440, t: 0, d: 0.08, tip: 'triangle' }, { f: 587, t: 0.07, d: 0.12, tip: 'triangle' }];
+          } else if (tur === 'tamir') {
+            notalar = [{ f: 523, t: 0, d: 0.07, tip: 'sine' }, { f: 659, t: 0.06, d: 0.07, tip: 'sine' }, { f: 784, t: 0.12, d: 0.14, tip: 'sine' }];
+          } else if (tur === 'sat') {
+            notalar = [{ f: 587, t: 0, d: 0.08, tip: 'triangle' }, { f: 740, t: 0.07, d: 0.08, tip: 'triangle' }, { f: 880, t: 0.14, d: 0.18, tip: 'sine' }];
+          } else if (tur === 'gun') {
+            notalar = [{ f: 392, t: 0, d: 0.09, tip: 'sine' }, { f: 523, t: 0.09, d: 0.15, tip: 'sine' }];
+          } else if (tur === 'hata') {
+            notalar = [{ f: 210, t: 0, d: 0.14, tip: 'sawtooth' }];
+          }
+
+          for (var i = 0; i < notalar.length; i++) {
+            var n = notalar[i];
+            var osc = sesBaglami.createOscillator();
+            var gain = sesBaglami.createGain();
+            osc.type = n.tip;
+            osc.frequency.setValueAtTime(n.f, simdi + n.t);
+            gain.gain.setValueAtTime(0.06, simdi + n.t);
+            gain.gain.exponentialRampToValueAtTime(0.001, simdi + n.t + n.d);
+            osc.connect(gain);
+            gain.connect(sesBaglami.destination);
+            osc.start(simdi + n.t);
+            osc.stop(simdi + n.t + n.d + 0.01);
+          }
+        } catch (e) {
+          // Ses desteklenmiyorsa sessizce geç
+        }
+      }
+
+      function paraFarkiGoster(miktar) {
+        if (!miktar) return;
+        elKasaKutu.classList.remove('nabiz-artis', 'nabiz-azalis');
+        void elKasaKutu.offsetWidth;
+        elKasaKutu.classList.add(miktar > 0 ? 'nabiz-artis' : 'nabiz-azalis');
+
+        var eskiler = elKasaKutu.querySelectorAll('.ucan-fark');
+        for (var i = 0; i < eskiler.length; i++) {
+          if (eskiler[i].parentNode) eskiler[i].parentNode.removeChild(eskiler[i]);
+        }
+
+        var rozet = document.createElement('span');
+        rozet.className = 'ucan-fark ' + (miktar > 0 ? 'artis' : 'azalis');
+        rozet.textContent = (miktar > 0 ? '+' : '-') + formatSayi(Math.abs(miktar)) + ' ₺';
+        elKasaKutu.appendChild(rozet);
+        setTimeout(function () {
+          if (rozet.parentNode) rozet.parentNode.removeChild(rozet);
+        }, 1200);
+      }
+
+      function mesajAyarla(metin, tip, sarsil) {
+        durum.mesaj = metin;
+        durum.mesajTip = tip || 'bilgi';
+        elMesajMetin.textContent = durum.mesaj;
+        elMesajKutu.className = 'mesaj-kutu tip-' + durum.mesajTip;
+
+        if (durum.mesajTip === 'basari') elMesajIkon.textContent = '✓';
+        else if (durum.mesajTip === 'hata') elMesajIkon.textContent = '!';
+        else if (durum.mesajTip === 'uyari') elMesajIkon.textContent = '★';
+        else elMesajIkon.textContent = 'i';
+
+        if (sarsil) {
+          void elMesajKutu.offsetWidth;
+          elMesajKutu.classList.add('sarsil');
+        }
+      }
+
+      function yeniPazarOlustur() {
+        var adet = rastgeleTam(4, 6);
+        var havuz = ARAC_KATALOGU.slice();
+        var liste = [];
+
+        for (var i = 0; i < adet; i++) {
+          var idx = rastgeleTam(0, havuz.length - 1);
+          var sablon = havuz.splice(idx, 1)[0];
+          var renk = BOYA_RENKLERI[rastgeleTam(0, BOYA_RENKLERI.length - 1)];
+          var yil = sablon.ad.indexOf('Tofaş') === 0 || sablon.ad.indexOf('Toros') !== -1
+            ? rastgeleTam(1993, 2001)
+            : sablon.ad.indexOf('Anadol') === 0
+              ? rastgeleTam(1974, 1981)
+              : rastgeleTam(2009, 2021);
+
+          // 2000 ile 9000 arasında 50'nin katı tam sayı fiyat
+          var fiyat = 2000 + rastgeleTam(0, 140) * 50;
+          var id = 'arac-' + sonrakiAracNo;
+          sonrakiAracNo += 1;
+
+          liste.push({
+            id: id,
+            ad: yil + ' ' + sablon.ad,
+            fiyat: fiyat,
+            tip: sablon.tip,
+            tipAd: sablon.tipAd,
+            renk: renk
+          });
+        }
+        return liste;
+      }
+
+      function jantCiz(cx, cy, r) {
+        var icR = r - 5.5;
+        return (
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + icR + '" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.9"/>' +
+          '<line x1="' + (cx - icR + 1.5) + '" y1="' + cy + '" x2="' + (cx + icR - 1.5) + '" y2="' + cy + '" stroke="#64748b" stroke-width="1.4"/>' +
+          '<line x1="' + cx + '" y1="' + (cy - icR + 1.5) + '" x2="' + cx + '" y2="' + (cy + icR - 1.5) + '" stroke="#64748b" stroke-width="1.4"/>' +
+          '<line x1="' + (cx - icR * 0.65) + '" y1="' + (cy - icR * 0.65) + '" x2="' + (cx + icR * 0.65) + '" y2="' + (cy + icR * 0.65) + '" stroke="#64748b" stroke-width="1.2"/>' +
+          '<line x1="' + (cx + icR * 0.65) + '" y1="' + (cy - icR * 0.65) + '" x2="' + (cx - icR * 0.65) + '" y2="' + (cy + icR * 0.65) + '" stroke="#64748b" stroke-width="1.2"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="3.4" fill="#334155"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="1.4" fill="#e2e8f0"/>'
+        );
+      }
+
+      function aracSvgOlustur(arac, durumDegeri, onEk) {
+        var gid = onEk + '-' + arac.id;
+        var r = arac.renk;
+        var govde = '';
+        var cam = '';
+        var far = '';
+        var aynaX = 152;
+        var aynaY = 41;
+        var tekerY = 74;
+        var teker1X = 58;
+        var teker2X = 160;
+        var tekerR = 15.5;
+
+        if (arac.tip === 'suv') {
+          tekerR = 17.5;
+          tekerY = 74;
+          aynaX = 165;
+          aynaY = 40;
+          govde =
+            '<path d="M24 68 L24 48 C24 44 27 42 32 41 L55 39 L74 21 C77 18 81 17 86 17 L154 17 C160 17 165 20 169 25 L182 41 L194 44 C198 46 200 50 200 55 L200 68 C200 72 197 74 192 74 L30 74 C26 74 24 72 24 68 Z" fill="url(#' + gid + ')" stroke="' + r.koyu + '" stroke-width="1.5"/>' +
+            '<path d="M78 14 L152 14" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>';
+          cam =
+            '<path d="M77 23 L112 23 L112 40 L59 40 Z" fill="#1e293b"/>' +
+            '<path d="M117 23 L152 23 L168 40 L117 40 Z" fill="#1e293b"/>' +
+            '<path d="M84 25 L98 25 L86 38 L72 38 Z" fill="#ffffff" opacity="0.22"/>';
+          far =
+            '<rect x="191" y="47" width="9" height="8" rx="2.5" fill="#fef08a"/>' +
+            '<rect x="24" y="48" width="7" height="9" rx="2" fill="#ef4444"/>';
+        } else if (arac.tip === 'hatchback') {
+          teker1X = 60;
+          teker2X = 158;
+          aynaX = 151;
+          aynaY = 41;
+          govde =
+            '<path d="M28 70 L28 53 C28 47 31 42 37 38 L52 24 C56 20 62 19 69 19 L126 19 C134 19 142 23 149 30 L166 42 L190 46 C195 47 198 51 198 57 L198 69 C198 72 195 74 191 74 L34 74 C30 74 28 72 28 70 Z" fill="url(#' + gid + ')" stroke="' + r.koyu + '" stroke-width="1.5"/>';
+          cam =
+            '<path d="M58 24 L98 24 L98 42 L44 42 Z" fill="#1e293b"/>' +
+            '<path d="M103 24 L126 24 C132 24 137 27 142 32 L154 42 L103 42 Z" fill="#1e293b"/>' +
+            '<path d="M66 26 L79 26 L67 40 L54 40 Z" fill="#ffffff" opacity="0.24"/>';
+          far =
+            '<path d="M188 49 L197 51 L197 58 L187 57 Z" fill="#fef08a"/>' +
+            '<rect x="28" y="48" width="6" height="10" rx="2" fill="#ef4444"/>';
+        } else if (arac.tip === 'coupe') {
+          tekerY = 75;
+          tekerR = 15;
+          aynaX = 160;
+          aynaY = 43;
+          govde =
+            '<path d="M22 69 L24 52 C26 47 32 45 40 44 L62 42 L86 24 C91 21 98 20 107 20 L142 20 C150 20 158 24 166 32 L180 44 L196 48 C200 50 202 54 202 59 L201 70 C200 73 197 75 193 75 L29 75 C25 75 22 72 22 69 Z" fill="url(#' + gid + ')" stroke="' + r.koyu + '" stroke-width="1.5"/>' +
+            '<path d="M22 46 L35 43" stroke="' + r.koyu + '" stroke-width="3" stroke-linecap="round"/>';
+          cam =
+            '<path d="M89 25 L138 25 C146 25 153 29 160 36 L168 44 L69 44 Z" fill="#1e293b"/>' +
+            '<path d="M98 27 L114 27 L101 42 L85 42 Z" fill="#ffffff" opacity="0.25"/>';
+          far =
+            '<path d="M189 51 L201 53 L200 59 L188 58 Z" fill="#fef08a"/>' +
+            '<rect x="23" y="51" width="9" height="6" rx="2" fill="#ef4444"/>';
+        } else if (arac.tip === 'wagon') {
+          aynaX = 158;
+          aynaY = 40;
+          govde =
+            '<path d="M22 70 L22 47 C22 41 25 36 30 31 L38 21 C41 18 45 17 51 17 L138 17 C146 17 153 21 159 28 L172 42 L194 46 C198 47 200 51 200 56 L200 69 C200 72 197 74 193 74 L28 74 C24 74 22 72 22 70 Z" fill="url(#' + gid + ')" stroke="' + r.koyu + '" stroke-width="1.5"/>';
+          cam =
+            '<path d="M40 23 L76 23 L76 41 L32 41 Z" fill="#1e293b"/>' +
+            '<path d="M81 23 L113 23 L113 41 L81 41 Z" fill="#1e293b"/>' +
+            '<path d="M118 23 L139 23 C144 23 149 26 154 31 L163 41 L118 41 Z" fill="#1e293b"/>' +
+            '<path d="M88 25 L100 25 L88 39 L76 39 Z" fill="#ffffff" opacity="0.2"/>';
+          far =
+            '<rect x="191" y="49" width="9" height="8" rx="2" fill="#fef08a"/>' +
+            '<rect x="22" y="48" width="6" height="10" rx="2" fill="#ef4444"/>';
+        } else if (arac.tip === 'pickup') {
+          tekerR = 17;
+          aynaX = 160;
+          aynaY = 40;
+          govde =
+            '<path d="M20 70 L20 45 C20 43 22 41 25 41 L92 41 L92 22 C92 19 95 17 99 17 L144 17 C150 17 155 20 159 25 L173 41 L195 45 C199 46 201 50 201 55 L201 69 C201 72 198 74 194 74 L26 74 C22 74 20 72 20 70 Z" fill="url(#' + gid + ')" stroke="' + r.koyu + '" stroke-width="1.5"/>' +
+            '<rect x="22" y="38" width="68" height="4" rx="1.5" fill="#334155"/>';
+          cam =
+            '<path d="M100 22 L143 22 C148 22 152 25 156 30 L165 41 L100 41 Z" fill="#1e293b"/>' +
+            '<path d="M112 24 L126 24 L114 39 L102 39 Z" fill="#ffffff" opacity="0.22"/>';
+          far =
+            '<rect x="192" y="48" width="9" height="9" rx="2" fill="#fef08a"/>' +
+            '<rect x="20" y="46" width="6" height="10" rx="1.5" fill="#ef4444"/>';
+        } else {
+          // sedan
+          aynaX = 158;
+          aynaY = 40;
+          govde =
+            '<path d="M22 69 L23 50 C24 45 27 43 33 42 L54 41 L75 23 C79 19 84 18 90 18 L138 18 C145 18 152 21 157 27 L172 42 L194 46 C198 47 200 51 200 56 L200 69 C200 72 197 74 193 74 L28 74 C24 74 22 72 22 69 Z" fill="url(#' + gid + ')" stroke="' + r.koyu + '" stroke-width="1.5"/>';
+          cam =
+            '<path d="M79 23 L112 23 L112 41 L61 41 Z" fill="#1e293b"/>' +
+            '<path d="M117 23 L140 23 C145 23 150 26 154 31 L164 41 L117 41 Z" fill="#1e293b"/>' +
+            '<path d="M85 25 L99 25 L87 39 L73 39 Z" fill="#ffffff" opacity="0.22"/>';
+          far =
+            '<rect x="191" y="49" width="9" height="8" rx="2.5" fill="#fef08a"/>' +
+            '<rect x="22" y="48" width="7" height="8" rx="2" fill="#ef4444"/>';
+        }
+
+        // Duruma göre görsel efektler (sadece garajda)
+        var efekt = '';
+        if (typeof durumDegeri === 'number') {
+          if (durumDegeri < 55) {
+            efekt =
+              '<path d="M108 55 L118 61 M112 52 L114 63" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>' +
+              '<circle cx="15" cy="65" r="4" fill="#94a3b8" opacity="0.45"/>' +
+              '<circle cx="8" cy="59" r="3" fill="#94a3b8" opacity="0.32"/>';
+          } else if (durumDegeri === 100) {
+            efekt =
+              '<path d="M46 14 L48 20 L54 22 L48 24 L46 30 L44 24 L38 22 L44 20 Z" fill="#f59e0b"/>' +
+              '<path d="M180 12 L181.5 16.5 L186 18 L181.5 19.5 L180 24 L178.5 19.5 L174 18 L178.5 16.5 Z" fill="#fbbf24"/>';
+          } else if (durumDegeri >= 85) {
+            efekt =
+              '<path d="M174 14 L175.5 18 L179.5 19.5 L175.5 21 L174 25 L172.5 21 L168.5 19.5 L172.5 18 Z" fill="#38bdf8" opacity="0.85"/>';
+          }
+        }
+
+        var ayna = '<rect x="' + aynaX + '" y="' + aynaY + '" width="8" height="4.5" rx="2" fill="' + r.koyu + '"/>';
+        var tekerler = '<g>' + jantCiz(teker1X, tekerY, tekerR) + jantCiz(teker2X, tekerY, tekerR) + '</g>';
+
+        return (
+          '<svg viewBox="0 0 220 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<defs>' +
+              '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="' + r.acik + '"/>' +
+                '<stop offset="48%" stop-color="' + r.ana + '"/>' +
+                '<stop offset="100%" stop-color="' + r.koyu + '"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<g transform="translate(0, 9)">' +
+              '<ellipse cx="111" cy="89" rx="88" ry="6.5" fill="#1e293b" opacity="0.18"/>' +
+              govde +
+              '<line x1="48" y1="54" x2="176" y2="54" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round"/>' +
+              '<rect x="103" y="47" width="9" height="2.4" rx="1.2" fill="#0f172a" opacity="0.45"/>' +
+              cam +
+              ayna +
+              far +
+              tekerler +
+              efekt +
+            '</g>' +
+          '</svg>'
+        );
+      }
+
+      function durumBilgisi(d) {
+        if (d >= 100) return { sinif: 'durum-tam', renk: '#059669', etiket: '%100 · Kusursuz' };
+        if (d >= 75) return { sinif: 'durum-iyi', renk: '#16a34a', etiket: '%' + d + ' · İyi' };
+        if (d >= 50) return { sinif: 'durum-orta', renk: '#d97706', etiket: '%' + d + ' · Orta' };
+        return { sinif: 'durum-dusuk', renk: '#dc2626', etiket: '%' + d + ' · Bakım Gerekli' };
+      }
+
+      // ===== ACTIONS =====
+      function aracAl(id) {
+        var idx = -1;
+        for (var i = 0; i < durum.pazar.length; i++) {
+          if (durum.pazar[i].id === id) {
+            idx = i;
+            break;
+          }
+        }
+        if (idx === -1) return;
+
+        var arac = durum.pazar[idx];
+        if (durum.para < arac.fiyat) {
+          sesCal('hata');
+          mesajAyarla(
+            arac.ad + ' için yeterli paranız yok! Gereken: ' + formatSayi(arac.fiyat) + ' ₺, kasanız: ' + formatSayi(durum.para) + ' ₺.',
+            'hata',
+            true
+          );
+          return;
+        }
+
+        durum.para -= arac.fiyat;
+        durum.pazar.splice(idx, 1);
+
+        var baslangicDurum = rastgeleTam(30, 70);
+        durum.garaj.push({
+          id: arac.id,
+          ad: arac.ad,
+          deger: arac.fiyat,
+          durum: baslangicDurum,
+          alisFiyati: arac.fiyat,
+          harcananTamir: 0,
+          sonDegisim: 0,
+          tip: arac.tip,
+          tipAd: arac.tipAd,
+          renk: arac.renk
+        });
+
+        sesCal('al');
+        mesajAyarla(
+          arac.ad + ' ' + formatSayi(arac.fiyat) + ' ₺ karşılığında alındı ve garaja çekildi! (Durum: %' + baslangicDurum + ')',
+          'basari',
+          false
+        );
+        ciz();
+        paraFarkiGoster(-arac.fiyat);
+      }
+
+      function aracTamirEt(id) {
+        var arac = null;
+        for (var i = 0; i < durum.garaj.length; i++) {
+          if (durum.garaj[i].id === id) {
+            arac = durum.garaj[i];
+            break;
+          }
+        }
+        if (!arac) return;
+
+        if (arac.durum >= 100) {
+          sesCal('hata');
+          mesajAyarla(arac.ad + ' zaten %100 durumda, ek tamire gerek yok.', 'uyari', true);
+          return;
+        }
+
+        if (durum.para < 500) {
+          sesCal('hata');
+          mesajAyarla('Tamir için yeterli paranız yok! Tamir ücreti 500 ₺.', 'hata', true);
+          return;
+        }
+
+        durum.para -= 500;
+        arac.durum = Math.min(100, arac.durum + 20);
+        arac.deger += 800;
+        arac.harcananTamir += 500;
+
+        sesCal('tamir');
+        mesajAyarla(
+          arac.ad + ' tamir edildi! Durum %' + arac.durum + ' oldu, güncel değeri ' + formatSayi(arac.deger) + ' ₺.',
+          'basari',
+          false
+        );
+        ciz();
+        paraFarkiGoster(-500);
+      }
+
+      function aracSat(id) {
+        var idx = -1;
+        for (var i = 0; i < durum.garaj.length; i++) {
+          if (durum.garaj[i].id === id) {
+            idx = i;
+            break;
+          }
+        }
+        if (idx === -1) return;
+
+        var arac = durum.garaj[idx];
+        var satisFiyati = arac.deger;
+        var maliyet = arac.alisFiyati + arac.harcananTamir;
+        var kar = satisFiyati - maliyet;
+
+        durum.para += satisFiyati;
+        durum.garaj.splice(idx, 1);
+        durum.satilanSayisi += 1;
+        durum.toplamKar += kar;
+
+        sesCal('sat');
+        var karMetni = kar >= 0
+          ? '+' + formatSayi(kar) + ' ₺ kâr'
+          : formatSayi(kar) + ' ₺ zarar';
+        mesajAyarla(
+          arac.ad + ' ' + formatSayi(satisFiyati) + ' ₺ fiyatla satıldı! (' + karMetni + ')',
+          kar >= 0 ? 'basari' : 'uyari',
+          false
+        );
+        ciz();
+        paraFarkiGoster(satisFiyati);
+      }
+
+      function gunGec() {
+        durum.gun += 1;
+        durum.pazar = yeniPazarOlustur();
+
+        for (var i = 0; i < durum.garaj.length; i++) {
+          var arac = durum.garaj[i];
+          var eskiDeger = arac.deger;
+          var maksDegisim = Math.floor(eskiDeger * 0.05);
+          var fark = rastgeleTam(-maksDegisim, maksDegisim);
+          arac.deger = eskiDeger + fark;
+          arac.sonDegisim = fark;
+        }
+
+        sesCal('gun');
+        var garajNotu = durum.garaj.length > 0
+          ? ' Garajdaki ' + durum.garaj.length + ' aracın piyasa değeri güncellendi.'
+          : '';
+        mesajAyarla(
+          durum.gun + '. güne geçildi! Pazara ' + durum.pazar.length + ' yeni araç geldi.' + garajNotu,
+          'bilgi',
+          false
+        );
+        ciz();
+      }
+
+      // ===== RENDER =====
+      function ciz() {
+        elPara.textContent = formatSayi(durum.para);
+        elGun.textContent = String(durum.gun);
+
+        elIstatSatilan.textContent = durum.satilanSayisi + ' araç';
+        elIstatKar.textContent = (durum.toplamKar > 0 ? '+' : '') + formatSayi(durum.toplamKar) + ' ₺';
+        elIstatKar.className = 'mini-istat-deger' + (durum.toplamKar > 0 ? ' pozitif' : durum.toplamKar < 0 ? ' negatif' : '');
+
+        // Pazar
+        elPazarSayac.textContent = durum.pazar.length + ' ilan';
+        elPazarListesi.innerHTML = '';
+
+        if (durum.pazar.length === 0) {
+          var bosPazar = document.createElement('div');
+          bosPazar.className = 'pazar-bos';
+          bosPazar.innerHTML = '<strong>Bugünkü tüm araçlar satıldı!</strong>Yeni ilanlar için sağ üstten "Sonraki Gün" butonuna basın.';
+          elPazarListesi.appendChild(bosPazar);
+        } else {
+          for (var i = 0; i < durum.pazar.length; i++) {
+            (function (arac) {
+              var alinabilir = durum.para >= arac.fiyat;
+              var kart = document.createElement('article');
+              kart.className = 'arac-kart';
+
+              kart.innerHTML =
+                '<div class="arac-sahne">' +
+                  '<span class="govde-etiket">' + arac.tipAd + '</span>' +
+                  '<span class="renk-nokta" style="background:' + arac.renk.ana + '" title="' + arac.renk.ad + '"></span>' +
+                  aracSvgOlustur(arac, null, 'pz') +
+                '</div>' +
+                '<div class="arac-bilgi">' +
+                  '<div class="arac-ad" title="' + arac.ad + '">' + arac.ad + '</div>' +
+                  '<div class="arac-fiyat-satir">' +
+                    '<span class="arac-fiyat">' + formatSayi(arac.fiyat) + ' ₺</span>' +
+                    '<span class="arac-etiket-fiyat' + (alinabilir ? '' : ' yetersiz') + '">' + (alinabilir ? 'Satış Fiyatı' : 'Bütçe Yetersiz') + '</span>' +
+                  '</div>' +
+                '</div>';
+
+              var btnAl = document.createElement('button');
+              btnAl.type = 'button';
+              btnAl.className = 'buton-al' + (alinabilir ? '' : ' yetersiz');
+              btnAl.setAttribute('data-testid', 'al-' + arac.id);
+              btnAl.textContent = 'Satın Al';
+              btnAl.addEventListener('click', function () {
+                aracAl(arac.id);
+              });
+
+              kart.appendChild(btnAl);
+              elPazarListesi.appendChild(kart);
+            })(durum.pazar[i]);
+          }
+        }
+
+        // Garaj
+        elGarajSayac.textContent = durum.garaj.length + ' araç';
+        var toplamGarajDegeri = 0;
+        for (var g = 0; g < durum.garaj.length; g++) {
+          toplamGarajDegeri += durum.garaj[g].deger;
+        }
+        elGarajToplam.textContent = 'Toplam: ' + formatSayi(toplamGarajDegeri) + ' ₺';
+
+        elGarajListesi.innerHTML = '';
+        if (durum.garaj.length === 0) {
+          var bosGaraj = document.createElement('div');
+          bosGaraj.className = 'garaj-bos';
+          bosGaraj.innerHTML =
+            '<svg width="78" height="58" viewBox="0 0 88 64" fill="none" aria-hidden="true">' +
+              '<path d="M6 26L44 7L82 26V58H6V26Z" fill="#ece7dd" stroke="#b9ae9b" stroke-width="2.5" stroke-linejoin="round"/>' +
+              '<rect x="18" y="31" width="52" height="27" rx="2" fill="#fbf9f5" stroke="#b9ae9b" stroke-width="2"/>' +
+              '<line x1="18" y1="39" x2="70" y2="39" stroke="#d5cdbf" stroke-width="2"/>' +
+              '<line x1="18" y1="47" x2="70" y2="47" stroke="#d5cdbf" stroke-width="2"/>' +
+            '</svg>' +
+            '<h3>Garajınız Şu An Boş</h3>' +
+            '<p>Soldaki araç pazarından bütçenize uygun bir araç satın alın, bakım yapıp değerini artırarak kârla satın.</p>' +
+            '<div class="garaj-ipucu-kutu">İpucu: Her tamir 500 ₺ tutar, durumu +%20 ve değeri +800 ₺ artırır.</div>';
+          elGarajListesi.appendChild(bosGaraj);
+        } else {
+          for (var j = 0; j < durum.garaj.length; j++) {
+            (function (arac) {
+              var dBilgi = durumBilgisi(arac.durum);
+              var kart = document.createElement('article');
+              kart.className = 'garaj-kart' + (arac.durum >= 100 ? ' kusursuz' : '');
+
+              var degisimHtml = '';
+              if (arac.sonDegisim > 0) {
+                degisimHtml = '<span class="degisim-hap artis">▲ +' + formatSayi(arac.sonDegisim) + ' ₺</span>';
+              } else if (arac.sonDegisim < 0) {
+                degisimHtml = '<span class="degisim-hap azalis">▼ ' + formatSayi(arac.sonDegisim) + ' ₺</span>';
+              }
+
+              var tahminiKar = arac.deger - (arac.alisFiyati + arac.harcananTamir);
+              var karSinif = tahminiKar > 0 ? 'artis' : tahminiKar < 0 ? 'azalis' : 'notr';
+              var karMetin = (tahminiKar > 0 ? '+' : '') + formatSayi(tahminiKar) + ' ₺';
+
+              kart.innerHTML =
+                '<div class="garaj-kart-ust">' +
+                  '<div class="garaj-sahne">' +
+                    aracSvgOlustur(arac, arac.durum, 'gr') +
+                  '</div>' +
+                  '<div class="garaj-detay">' +
+                    '<div class="garaj-baslik-satir">' +
+                      '<div class="garaj-ad" title="' + arac.ad + '">' + arac.ad + '</div>' +
+                      '<span class="durum-rozet ' + dBilgi.sinif + '">' + dBilgi.etiket + '</span>' +
+                    '</div>' +
+                    '<div class="durum-cubuk-dis">' +
+                      '<div class="durum-cubuk-ic" style="width:' + arac.durum + '%;background:' + dBilgi.renk + '"></div>' +
+                    '</div>' +
+                    '<div class="garaj-deger-satir">' +
+                      '<div class="garaj-deger"><span class="etiket-kucuk">Değer:</span>' + formatSayi(arac.deger) + ' ₺</div>' +
+                      '<div class="degisim-etiketler">' +
+                        degisimHtml +
+                        '<span class="degisim-hap ' + karSinif + '" title="Alış ve tamir maliyetine göre net kâr">Kâr: ' + karMetin + '</span>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>';
+
+              var islemler = document.createElement('div');
+              islemler.className = 'garaj-islemler';
+
+              var btnTamir = document.createElement('button');
+              btnTamir.type = 'button';
+              btnTamir.setAttribute('data-testid', 'tamir-' + arac.id);
+              if (arac.durum >= 100) {
+                btnTamir.className = 'buton-tamir tam-bakimli';
+                btnTamir.textContent = 'Tam Bakımlı (%100)';
+              } else if (durum.para < 500) {
+                btnTamir.className = 'buton-tamir yetersiz';
+                btnTamir.textContent = 'Tamir Et (500 ₺)';
+              } else {
+                btnTamir.className = 'buton-tamir';
+                btnTamir.textContent = 'Tamir Et (500 ₺)';
+              }
+              btnTamir.addEventListener('click', function () {
+                aracTamirEt(arac.id);
+              });
+
+              var btnSat = document.createElement('button');
+              btnSat.type = 'button';
+              btnSat.className = 'buton-sat';
+              btnSat.setAttribute('data-testid', 'sat-' + arac.id);
+              btnSat.textContent = 'Sat (' + formatSayi(arac.deger) + ' ₺)';
+              btnSat.addEventListener('click', function () {
+                aracSat(arac.id);
+              });
+
+              islemler.appendChild(btnTamir);
+              islemler.appendChild(btnSat);
+              kart.appendChild(islemler);
+              elGarajListesi.appendChild(kart);
+            })(durum.garaj[j]);
+          }
+        }
+      }
+
+      // ===== PUBLIC TEST HOOK =====
+      window.oyunDurumu = function () {
+        var pazarKopya = [];
+        for (var i = 0; i < durum.pazar.length; i++) {
+          pazarKopya.push({
+            id: durum.pazar[i].id,
+            ad: durum.pazar[i].ad,
+            fiyat: durum.pazar[i].fiyat
+          });
+        }
+
+        var garajKopya = [];
+        for (var j = 0; j < durum.garaj.length; j++) {
+          garajKopya.push({
+            id: durum.garaj[j].id,
+            ad: durum.garaj[j].ad,
+            deger: durum.garaj[j].deger,
+            durum: durum.garaj[j].durum
+          });
+        }
+
+        return {
+          para: durum.para,
+          gun: durum.gun,
+          pazar: pazarKopya,
+          garaj: garajKopya
+        };
+      };
+
+      // ===== EVENT BINDINGS & INIT =====
+      elGunGec.addEventListener('click', gunGec);
+
+      elSesButon.addEventListener('click', function () {
+        sesAcik = !sesAcik;
+        elSesButon.classList.toggle('kapali', !sesAcik);
+        elSesAcik.style.display = sesAcik ? 'block' : 'none';
+        elSesKapali.style.display = sesAcik ? 'none' : 'block';
+      });
+
+      durum.pazar = yeniPazarOlustur();
+      mesajAyarla(
+        'Yıldız Oto Galeri\'ye hoş geldiniz! Pazardan araç alıp tamir ederek kârla satın.',
+        'bilgi',
+        false
+      );
+      ciz();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+[
+  {
+    "tur": "ton düşüşü",
+    "bas": 2.7,
+    "son": 4.9,
+    "aciklama": "Anlatıcının sesi birkaç kelime boyunca kalınlaşıp boğuklaşıyor, ardından eski berraklığına dönüyor."
+  },
+  {
+    "tur": "kesik kelime",
+    "bas": 9.45,
+    "son": 9.62,
+    "aciklama": "Bir kelimenin sonundaki ses aniden kesiliyor."
+  },
+  {
+    "tur": "efekt sözü örtüyor",
+    "bas": 13.3,
+    "son": 15.48,
+    "aciklama": "Güçlü bir darbe sesi ve ardından gelen baslı kuyruk anlatıcının sözlerini örtüyor."
+  },
+  {
+    "tur": "müzik yüksek",
+    "bas": 16,
+    "son": 20,
+    "aciklama": "Arka plandaki ritimli müzik anlatıcının sesi kadar yükseliyor."
+  },
+  {
+    "tur": "kopma",
+    "bas": 21.82,
+    "son": 22.48,
+    "aciklama": "Cümlenin ortasında ses tamamen gidiyor ve yaklaşık üçte iki saniye sonra geri geliyor."
+  },
+  {
+    "tur": "tık",
+    "bas": 27,
+    "son": 27.003,
+    "aciklama": "Anlatım sırasında tek ve keskin bir tık duyuluyor."
+  },
+  {
+    "tur": "yankı",
+    "bas": 36.2,
+    "son": 39,
+    "aciklama": "Anlatıcının heceleri kısa gecikmelerle üst üste tekrarlanıyor ve yankı cümlenin sonunda sönüyor."
+  },
+  {
+    "tur": "hız sıçraması",
+    "bas": 43.8,
+    "son": 45.63,
+    "aciklama": "Heceler birden daha sık geliyor ve anlatıcı kısa süre sonra eski temposuna dönüyor."
+  }
+]

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oto Galeri Ustası — İkinci El Araba Pazarı</title>
+<style>
+:root{
+  --bg:#0c111c; --panel:#141b2b; --panel2:#1a2337; --line:#26324c;
+  --txt:#eaf0fb; --mut:#8a97b3; --gold:#ffc94a; --gold2:#ff9f1c;
+  --green:#3ddc97; --red:#ff5d6c; --blue:#4aa8ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow-x:hidden}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--txt);
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(255,201,74,.10), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(74,168,255,.10), transparent 60%),
+    var(--bg);
+}
+.app{width:100%;max-width:1280px;margin:0 auto;height:100vh;min-height:600px;display:flex;flex-direction:column;padding:12px 16px;gap:10px}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.logo-ikon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 6px 18px rgba(255,159,28,.35)}
+.logo h1{font-size:21px;letter-spacing:.3px;white-space:nowrap}
+.logo p{font-size:12px;color:var(--mut);white-space:nowrap}
+.stat{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 14px;min-width:118px}
+.stat small{display:block;font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+.stat .deger{font-size:22px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat .deger i{font-style:normal;font-size:15px;color:var(--mut);margin-left:3px;font-weight:600}
+.stat.para .deger{color:var(--gold)}
+.stat.flash{animation:flash .5s}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(255,201,74,.7)}100%{box-shadow:0 0 0 14px rgba(255,201,74,0)}}
+.stat.flash-red{animation:flashr .5s}
+@keyframes flashr{0%{box-shadow:0 0 0 0 rgba(255,93,108,.7)}100%{box-shadow:0 0 0 14px rgba(255,93,108,0)}}
+.hedef{min-width:150px}
+.bar{height:6px;border-radius:6px;background:#0b1020;overflow:hidden;margin-top:5px}
+.bar > span{display:block;height:100%;border-radius:6px;transition:width .5s ease}
+.hedef .bar > span{background:linear-gradient(90deg,var(--blue),var(--green))}
+.uc{position:absolute;right:10px;top:-4px;font-weight:800;font-size:15px;pointer-events:none;animation:uc 1.2s ease-out forwards;white-space:nowrap}
+.uc.arti{color:var(--green)} .uc.eksi{color:var(--red)}
+@keyframes uc{0%{opacity:0;transform:translateY(10px)}15%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+
+.btn{font:inherit;border:0;cursor:pointer;border-radius:10px;font-weight:700;transition:transform .08s, filter .15s, box-shadow .15s}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(1px) scale(.98)}
+#gunGec{padding:12px 20px;font-size:16px;color:#1c1300;white-space:nowrap;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 6px 20px rgba(255,159,28,.35)}
+#gunGec:hover{box-shadow:0 8px 26px rgba(255,159,28,.55)}
+
+/* ---------- message ---------- */
+.mesaj{display:flex;align-items:center;gap:10px;min-height:38px;padding:8px 14px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--line);font-size:14.5px}
+.mesaj .nokta{width:9px;height:9px;border-radius:50%;background:var(--blue);flex:none;box-shadow:0 0 10px var(--blue)}
+.mesaj.ok .nokta{background:var(--green);box-shadow:0 0 10px var(--green)}
+.mesaj.hata{border-color:rgba(255,93,108,.55);background:linear-gradient(90deg,rgba(255,93,108,.14),var(--panel) 60%)}
+.mesaj.hata .nokta{background:var(--red);box-shadow:0 0 10px var(--red)}
+.mesaj.titre{animation:titre .35s}
+@keyframes titre{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* ---------- panels ---------- */
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:12px;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.panel h2{display:flex;align-items:center;gap:10px;font-size:16px;padding:12px 16px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.panel h2 .rozet{margin-left:auto;font-size:12px;color:var(--mut);font-weight:600;background:#0f1524;border:1px solid var(--line);padding:3px 10px;border-radius:20px}
+.liste{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px;min-height:0}
+.liste::-webkit-scrollbar{width:8px}.liste::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+#pazarListe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+
+.kart{background:linear-gradient(180deg,var(--panel2),#151d2e);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;
+  display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.kart:hover{transform:translateY(-3px);border-color:#3a4a70;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.kart.yeni{animation:gir .45s ease-out both}
+@keyframes gir{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.sahne{height:92px;border-radius:10px;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(180deg,#1f2a44 0%,#1b2539 62%,#141b2b 62%,#121827 100%)}
+.sahne svg{width:88%;height:auto}
+.kart h3{font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alt{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut)}
+.fiyat{font-size:20px;font-weight:800;color:var(--txt);font-variant-numeric:tabular-nums}
+.fiyat i{font-style:normal;font-size:13px;color:var(--mut)}
+.durumBar{flex:1;margin-left:8px}
+.durumBar .bar > span{background:var(--c)}
+.btnAl{padding:9px;font-size:14px;color:#062014;background:linear-gradient(135deg,#55e8a8,#25b97a);margin-top:2px}
+.btnAl.pahali{background:#2a3350;color:#8a97b3}
+.etiket{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;background:#0f1524;border:1px solid var(--line);color:var(--mut)}
+.etiket.firsat{color:var(--green);border-color:rgba(61,220,151,.4)}
+
+/* garage */
+.gkart{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;padding:10px;margin-bottom:10px;
+  background:linear-gradient(180deg,var(--panel2),#151d2e);border:1px solid var(--line);border-radius:14px}
+.gkart.yeni{animation:gir .45s ease-out both}
+.gkart .sahne{height:64px}
+.gkart h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.satir{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin-top:3px}
+.gdeger{font-size:16px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.degisim{font-weight:700}
+.degisim.up{color:var(--green)} .degisim.down{color:var(--red)}
+.kar{font-weight:700}
+.kar.up{color:var(--green)} .kar.down{color:var(--red)}
+.butonlar{display:flex;gap:6px;margin-top:7px}
+.butonlar .btn{flex:1;padding:7px 6px;font-size:12.5px}
+.btnTamir{background:#24365c;color:#bcd8ff;border:1px solid #33528a !important}
+.btnTamir.tam{opacity:.5}
+.btnSat{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1c1300}
+.bos{height:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--mut);text-align:center;font-size:14px}
+.bos svg{opacity:.35}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">
+      <div class="logo-ikon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1c1300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l2-5a2 2 0 0 1 2-1.3h10A2 2 0 0 1 19 9l2 5v4h-2"/><path d="M5 18H3v-4h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>
+      </div>
+      <div><h1>Oto Galeri Ustası</h1><p>Ucuza al, tamir et, kârla sat!</p></div>
+    </div>
+    <div class="stat para" id="paraKutu"><small>Kasa</small><div class="deger"><span data-testid="para" id="para">10.000</span><i>₺</i></div></div>
+    <div class="stat" id="gunKutu"><small>Gün</small><div class="deger"><span data-testid="gun" id="gun">1</span></div></div>
+    <div class="stat"><small>Garaj Değeri</small><div class="deger"><span id="garajDeger">0</span><i>₺</i></div></div>
+    <div class="stat hedef"><small>Hedef: 50.000 ₺</small><div class="deger" style="font-size:16px"><span id="hedefYuzde">%20</span></div><div class="bar"><span id="hedefBar" style="width:20%"></span></div></div>
+    <button class="btn" id="gunGec" data-testid="gun-gec">Sonraki Gün ▶</button>
+  </header>
+
+  <div class="mesaj" id="mesajKutu"><span class="nokta"></span><span data-testid="mesaj" id="mesaj">Hoş geldin!</span></div>
+
+  <main>
+    <section class="panel">
+      <h2>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc94a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/></svg>
+        Pazardaki Arabalar <span class="rozet" id="pazarRozet">0 araba</span>
+      </h2>
+      <div class="liste" id="pazarListe"></div>
+    </section>
+    <section class="panel">
+      <h2>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4aa8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/></svg>
+        Garajım <span class="rozet" id="garajRozet">0 araba</span>
+      </h2>
+      <div class="liste" id="garajListe"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  // ---------- data ----------
+  var MODELLER = [
+    {m:'Tofaş Şahin', min:2000, max:3800}, {m:'Tofaş Doğan', min:2200, max:4200},
+    {m:'Tofaş Kartal', min:2000, max:3900}, {m:'Renault 12 Toros', min:2000, max:3500},
+    {m:'Murat 131', min:2000, max:3200}, {m:'Anadol A1', min:2500, max:5000},
+    {m:'Fiat Uno', min:2400, max:4500}, {m:'Fiat Linea', min:4500, max:7500},
+    {m:'Fiat Egea', min:6000, max:9000}, {m:'Renault Clio', min:4000, max:7000},
+    {m:'Renault Broadway', min:2300, max:4300}, {m:'Opel Astra', min:4500, max:8000},
+    {m:'Opel Vectra', min:3800, max:7000}, {m:'Ford Focus', min:5000, max:8500},
+    {m:'Ford Escort', min:2600, max:4800}, {m:'Volkswagen Passat', min:6000, max:9000},
+    {m:'Volkswagen Golf', min:5000, max:8800}, {m:'Toyota Corolla', min:5500, max:9000},
+    {m:'Hyundai Accent', min:3000, max:6000}, {m:'Honda Civic', min:5000, max:8800},
+    {m:'Peugeot 206', min:3200, max:6000}, {m:'Dacia Logan', min:3500, max:6500}
+  ];
+  var RENKLER = [
+    {ad:'Beyaz', c:'#e9edf2'}, {ad:'Siyah', c:'#2b2f38'}, {ad:'Kırmızı', c:'#e0393e'},
+    {ad:'Mavi', c:'#2f74d0'}, {ad:'Gri', c:'#8f99a8'}, {ad:'Gümüş', c:'#c3cad4'},
+    {ad:'Yeşil', c:'#2f9e5b'}, {ad:'Sarı', c:'#f2c230'}, {ad:'Turuncu', c:'#f07a2a'},
+    {ad:'Lacivert', c:'#22366b'}, {ad:'Bordo', c:'#7d1f2c'}
+  ];
+  var HEDEF = 50000;
+
+  function rastgele(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function sec(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+  function fmt(n){ n = Math.round(n); var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (n < 0 ? '−' : '') + s; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  // ---------- state ----------
+  var sayac = 0;
+  var durum = { para: 10000, gun: 1, pazar: [], garaj: [] };
+  var gorulen = {}; // rendered ids (for enter animation)
+
+  function yeniAraba(){
+    sayac += 1;
+    var mod = sec(MODELLER), renk = sec(RENKLER);
+    var fiyat = rastgele(mod.min, mod.max);
+    if (fiyat < 2000) fiyat = 2000; if (fiyat > 9000) fiyat = 9000;
+    return {
+      id: 'oto-' + durum.gun + '-' + sayac,
+      ad: renk.ad + ' ' + mod.m,
+      fiyat: fiyat,
+      renk: renk.c,
+      yil: rastgele(1985, 2016),
+      km: rastgele(60, 390) * 1000,
+      durumOn: rastgele(30, 70)
+    };
+  }
+  function pazarYenile(){
+    var n = rastgele(4, 6), liste = [];
+    for (var i = 0; i < n; i++) liste.push(yeniAraba());
+    durum.pazar = liste;
+  }
+
+  // ---------- actions ----------
+  function al(id){
+    var i = durum.pazar.findIndex(function(a){ return a.id === id; });
+    if (i < 0) return mesaj('Bu araba artık pazarda değil.', 'hata');
+    var a = durum.pazar[i];
+    if (durum.para < a.fiyat){
+      return mesaj('Paran yetmiyor! ' + a.ad + ' için ' + fmt(a.fiyat - durum.para) + ' ₺ daha lazım.', 'hata');
+    }
+    durum.para -= a.fiyat;
+    durum.pazar.splice(i, 1);
+    durum.garaj.push({ id: a.id, ad: a.ad, deger: a.fiyat, durum: a.durumOn, renk: a.renk, yil: a.yil, km: a.km, maliyet: a.fiyat, degisim: 0 });
+    ucan(-a.fiyat);
+    mesaj(a.ad + ' ' + fmt(a.fiyat) + ' ₺ karşılığında garaja çekildi. Durumu: %' + a.durumOn, 'ok');
+  }
+  function tamir(id){
+    var a = durum.garaj.find(function(x){ return x.id === id; });
+    if (!a) return mesaj('Bu araba garajda değil.', 'hata');
+    if (a.durum >= 100) return mesaj(a.ad + ' zaten kusursuz durumda, tamire gerek yok.', 'hata');
+    if (durum.para < 500) return mesaj('Tamir için 500 ₺ gerekiyor, kasada yeterli para yok!', 'hata');
+    durum.para -= 500;
+    a.durum = Math.min(100, a.durum + 20);
+    a.deger += 800;
+    a.maliyet += 500;
+    ucan(-500);
+    mesaj(a.ad + ' tamir edildi! Durum %' + a.durum + ', değeri ' + fmt(a.deger) + ' ₺ oldu.', 'ok');
+  }
+  function sat(id){
+    var i = durum.garaj.findIndex(function(x){ return x.id === id; });
+    if (i < 0) return mesaj('Bu araba garajda değil.', 'hata');
+    var a = durum.garaj[i];
+    durum.para += a.deger;
+    durum.garaj.splice(i, 1);
+    ucan(a.deger);
+    var kar = a.deger - a.maliyet;
+    mesaj(a.ad + ' ' + fmt(a.deger) + ' ₺ fiyatla satıldı. ' + (kar >= 0 ? 'Kâr: +' + fmt(kar) : 'Zarar: ' + fmt(kar)) + ' ₺', 'ok');
+  }
+  function gunGec(){
+    durum.gun += 1;
+    pazarYenile();
+    var toplam = 0;
+    durum.garaj.forEach(function(a){
+      var sinir = Math.floor(a.deger * 0.05);
+      var fark = rastgele(-sinir, sinir);
+      a.deger += fark;
+      a.degisim = fark;
+      toplam += fark;
+    });
+    var ek = durum.garaj.length ? (' Garaj değeri ' + (toplam >= 0 ? '+' : '') + fmt(toplam) + ' ₺ değişti.') : '';
+    mesaj(durum.gun + '. gün başladı! Pazara ' + durum.pazar.length + ' yeni araba geldi.' + ek, 'bilgi');
+    var gk = document.getElementById('gunKutu');
+    if (gk){ gk.classList.remove('flash'); void gk.offsetWidth; gk.classList.add('flash'); }
+  }
+
+  // ---------- ui helpers ----------
+  var sonMesaj = { t: 'Hoş geldin! 10.000 ₺ sermayenle pazardan ucuz araba al, tamir et ve kârla sat.', tip: 'bilgi' };
+  function mesaj(t, tip){ sonMesaj = { t: t, tip: tip || 'bilgi', yeni: true }; }
+
+  function ucan(miktar){
+    var kutu = document.getElementById('paraKutu');
+    if (!kutu || !document.createElement) return;
+    var s = document.createElement('span');
+    s.className = 'uc ' + (miktar >= 0 ? 'arti' : 'eksi');
+    s.textContent = (miktar >= 0 ? '+' : '−') + fmt(Math.abs(miktar)) + ' ₺';
+    kutu.appendChild(s);
+    setTimeout(function(){ if (s.remove) s.remove(); }, 1300);
+    kutu.classList.remove('flash', 'flash-red'); void kutu.offsetWidth;
+    kutu.classList.add(miktar >= 0 ? 'flash' : 'flash-red');
+  }
+
+  function durumRengi(d){ return d >= 80 ? '#3ddc97' : d >= 55 ? '#ffc94a' : d >= 40 ? '#ff9f1c' : '#ff5d6c'; }
+
+  function arabaSVG(renk, d){
+    var kir = Math.max(0, (100 - d) / 100);
+    var pas = '';
+    if (d < 90){
+      pas = '<g fill="#7a4a1e" opacity="' + (kir * 0.95).toFixed(2) + '">' +
+        '<circle cx="44" cy="56" r="5"/><circle cx="51" cy="60" r="3"/><circle cx="140" cy="58" r="4"/>' +
+        '<circle cx="168" cy="52" r="3"/><circle cx="96" cy="62" r="3.5"/><circle cx="120" cy="47" r="2.5"/></g>' +
+        (d < 60 ? '<path d="M108 44 L114 52 L110 56" stroke="#1a1a1a" stroke-width="1.6" fill="none" opacity=".6"/>' : '');
+    }
+    var parilti = d >= 90 ? '<g fill="#fff"><path d="M150 14 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" opacity=".9"/><path d="M40 30 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4z" opacity=".7"/></g>' : '';
+    return '<svg viewBox="0 0 200 92" xmlns="http://www.w3.org/2000/svg">' +
+      '<ellipse cx="100" cy="82" rx="88" ry="6" fill="rgba(0,0,0,.4)"/>' +
+      '<path d="M14 62 Q13 49 28 46 L60 41 Q78 21 100 20 L134 20 Q151 21 165 40 L182 44 Q192 47 192 58 L192 65 Q192 70 186 70 L20 70 Q14 70 14 62Z" fill="' + renk + '"/>' +
+      '<path d="M14 62 Q13 49 28 46 L60 41 L182 44 Q192 47 192 58 L192 60 L14 60Z" fill="#fff" opacity=".10"/>' +
+      '<path d="M18 63 L190 63" stroke="rgba(0,0,0,.25)" stroke-width="2"/>' +
+      '<path d="M68 41 Q83 26 100 25 L113 25 L113 41Z" fill="#a9d6f5" opacity=".9"/>' +
+      '<path d="M119 25 L133 25 Q147 26 157 41 L119 41Z" fill="#a9d6f5" opacity=".9"/>' +
+      '<path d="M74 39 Q86 29 96 28" stroke="#fff" stroke-width="2.5" opacity=".55" fill="none" stroke-linecap="round"/>' +
+      '<path d="M116 42 L116 66" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/>' +
+      '<rect x="124" y="47" width="10" height="2.6" rx="1.3" fill="rgba(0,0,0,.35)"/>' +
+      '<rect x="92" y="47" width="10" height="2.6" rx="1.3" fill="rgba(0,0,0,.35)"/>' +
+      '<path d="M182 47 Q189 49 190 54 L182 54Z" fill="#fff6c9"/>' +
+      '<path d="M15 52 L22 50 L22 56 L15 57Z" fill="#ff4a4a"/>' +
+      pas + parilti +
+      '<g><circle cx="52" cy="70" r="14" fill="#15171c"/><circle cx="52" cy="70" r="7.5" fill="#9aa3b2"/><circle cx="52" cy="70" r="2.5" fill="#4b5260"/></g>' +
+      '<g><circle cx="154" cy="70" r="14" fill="#15171c"/><circle cx="154" cy="70" r="7.5" fill="#9aa3b2"/><circle cx="154" cy="70" r="2.5" fill="#4b5260"/></g>' +
+      '</svg>';
+  }
+
+  // ---------- render ----------
+  function render(){
+    var $ = function(id){ return document.getElementById(id); };
+    $('para').textContent = fmt(durum.para);
+    $('gun').textContent = String(durum.gun);
+    var gd = durum.garaj.reduce(function(t, a){ return t + a.deger; }, 0);
+    $('garajDeger').textContent = fmt(gd);
+    var servet = durum.para + gd;
+    var yuzde = Math.min(100, Math.floor(servet / HEDEF * 100));
+    $('hedefYuzde').textContent = '%' + yuzde + (yuzde >= 100 ? ' — Usta Galerici!' : '');
+    $('hedefBar').style.width = yuzde + '%';
+
+    // message
+    var mk = $('mesajKutu');
+    $('mesaj').textContent = sonMesaj.t;
+    mk.className = 'mesaj ' + sonMesaj.tip;
+    if (sonMesaj.yeni && sonMesaj.tip === 'hata'){ void mk.offsetWidth; mk.className = 'mesaj hata titre'; }
+    sonMesaj.yeni = false;
+
+    // market
+    $('pazarRozet').textContent = durum.pazar.length + ' araba';
+    var enUcuz = Math.min.apply(null, durum.pazar.map(function(a){ return a.fiyat; }));
+    $('pazarListe').innerHTML = durum.pazar.length ? durum.pazar.map(function(a){
+      var yeni = !gorulen[a.id]; gorulen[a.id] = 1;
+      var renkD = durumRengi(a.durumOn);
+      return '<div class="kart' + (yeni ? ' yeni' : '') + '">' +
+        '<div class="sahne">' + arabaSVG(a.renk, a.durumOn) + '</div>' +
+        '<h3 title="' + esc(a.ad) + '">' + esc(a.ad) + '</h3>' +
+        '<div class="alt"><span>' + a.yil + ' · ' + fmt(a.km) + ' km</span>' +
+          (a.fiyat === enUcuz ? '<span class="etiket firsat">En ucuz</span>' : '<span class="etiket">İkinci el</span>') + '</div>' +
+        '<div class="alt"><span>Durum %' + a.durumOn + '</span><div class="durumBar"><div class="bar" style="--c:' + renkD + '"><span style="width:' + a.durumOn + '%"></span></div></div></div>' +
+        '<div class="alt"><span class="fiyat">' + fmt(a.fiyat) + ' <i>₺</i></span></div>' +
+        '<button class="btn btnAl' + (durum.para < a.fiyat ? ' pahali' : '') + '" data-testid="al-' + a.id + '">' +
+          (durum.para < a.fiyat ? 'Para yetmiyor' : 'Satın Al') + '</button>' +
+      '</div>';
+    }).join('') : '<div class="bos" style="grid-column:1/-1">Pazarda araba kalmadı. Yarın yenileri gelecek!</div>';
+
+    // garage
+    $('garajRozet').textContent = durum.garaj.length + ' araba';
+    $('garajListe').innerHTML = durum.garaj.length ? durum.garaj.map(function(a){
+      var yeni = !gorulen['g' + a.id]; gorulen['g' + a.id] = 1;
+      var kar = a.deger - a.maliyet;
+      var deg = a.degisim ? '<span class="degisim ' + (a.degisim > 0 ? 'up' : 'down') + '">' + (a.degisim > 0 ? '▲ +' : '▼ ') + fmt(a.degisim) + '</span>' : '<span></span>';
+      return '<div class="gkart' + (yeni ? ' yeni' : '') + '">' +
+        '<div class="sahne">' + arabaSVG(a.renk, a.durum) + '</div>' +
+        '<div>' +
+          '<h3 title="' + esc(a.ad) + '">' + esc(a.ad) + '</h3>' +
+          '<div class="satir"><span class="gdeger">' + fmt(a.deger) + ' ₺</span>' + deg + '</div>' +
+          '<div class="satir"><span>Durum %' + a.durum + '</span><div class="durumBar"><div class="bar" style="--c:' + durumRengi(a.durum) + '"><span style="width:' + a.durum + '%"></span></div></div>' +
+            '<span class="kar ' + (kar >= 0 ? 'up' : 'down') + '">' + (kar >= 0 ? '+' : '') + fmt(kar) + '</span></div>' +
+          '<div class="butonlar">' +
+            '<button class="btn btnTamir' + (a.durum >= 100 ? ' tam' : '') + '" data-testid="tamir-' + a.id + '">' + (a.durum >= 100 ? 'Kusursuz' : 'Tamir Et (500 ₺)') + '</button>' +
+            '<button class="btn btnSat" data-testid="sat-' + a.id + '">Sat (+' + fmt(a.deger) + ' ₺)</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('') : '<div class="bos"><svg width="90" height="44" viewBox="0 0 200 92">' +
+        '<path d="M14 62 Q13 49 28 46 L60 41 Q78 21 100 20 L134 20 Q151 21 165 40 L182 44 Q192 47 192 58 L192 65 Q192 70 186 70 L20 70 Q14 70 14 62Z" fill="none" stroke="#8a97b3" stroke-width="4" stroke-dasharray="10 8"/></svg>' +
+        'Garajın boş.<br>Pazardan bir araba satın alarak başla!</div>';
+  }
+
+  // ---------- events ----------
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button[data-testid]') : null;
+    if (!b) return;
+    var t = b.getAttribute('data-testid');
+    if (t === 'gun-gec') gunGec();
+    else if (t.indexOf('al-') === 0) al(t.slice(3));
+    else if (t.indexOf('tamir-') === 0) tamir(t.slice(6));
+    else if (t.indexOf('sat-') === 0) sat(t.slice(4));
+    else return;
+    render();
+  });
+
+  window.oyunDurumu = function(){
+    return {
+      para: durum.para,
+      gun: durum.gun,
+      pazar: durum.pazar.map(function(a){ return { id: a.id, ad: a.ad, fiyat: a.fiyat }; }),
+      garaj: durum.garaj.map(function(a){ return { id: a.id, ad: a.ad, deger: a.deger, durum: a.durum }; })
+    };
+  };
+
+  pazarYenile();
+  render();
+})();
+</script>
+</body>
+</html>

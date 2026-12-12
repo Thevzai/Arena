@@ -1,0 +1,27 @@
+[
+  {
+    "satir": 18,
+    "hata": "Genel küçük harf dönüşümü İ ve I harflerini Türkçeye özgü eşlemelerden önce dönüştürüyordu.",
+    "duzeltme": "İ → i ve I → ı eşlemelerini lower() çağrısından önce uyguladım."
+  },
+  {
+    "satir": 45,
+    "hata": "‘Bir bin’ istisnası milyon basamağında uygulandığı için 1.000 ‘bir bin’, 1.000.000 ise ‘bin’ oluyordu.",
+    "duzeltme": "İstisnayı bin basamağına bağladım."
+  },
+  {
+    "satir": 61,
+    "hata": "Ekler kümesinde ‘te’ eksik olduğu için ‘beşte’ gibi sözcüklerdeki sayı bulunamıyordu.",
+    "duzeltme": "‘te’ ekini tanınan ekler kümesine ekledim."
+  },
+  {
+    "satir": 93,
+    "hata": "‘Bir’ için yapılan sonraki sözcük kontrolü ‘buçuk’ sözcüğünü kabul etmediği için ‘bir buçuk’ atlanıyordu.",
+    "duzeltme": "‘Buçuk’ sözcüğünü ‘bir’ ile sayı oluşturan sözcükler listesine ekledim."
+  },
+  {
+    "satir": 120,
+    "hata": "Birler sözcüğünden önce son iki hanenin boş olması istendiği için ‘yirmi beş’ gibi sayılar iki ayrı sayı olarak okunuyordu.",
+    "duzeltme": "Yalnızca birler hanesinin boş olup olmadığını kontrol ettim."
+  }
+]
