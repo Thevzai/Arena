@@ -1,5 +1,10 @@
 # ses-lufs-ornek
 
+![Test gorseli](onizleme/kart.jpg)
+
+*Temsili cizim: Codex (GPT-6.3 Astra) ile uretildi, test ciktisi degil.*
+
+
 ## Amaç
 Ses işleme zincirinin eski ve yeni halini kulakla karşılaştırmak için üç örnek.
 

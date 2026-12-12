@@ -1,5 +1,10 @@
 # neon-bench
 
+![Test gorseli](onizleme/kart.jpg)
+
+*Temsili cizim: Codex (GPT-6.3 Astra) ile uretildi, test ciktisi degil.*
+
+
 ## Amaç
 Gemini 4 Neon'u (agy komut satırı üzerinden) sabit bir test setiyle ölçmek ve Opus 4.6 ile karşılaştırmak. Sonuçlar, hangi işin hangi modele verileceğine karar vermek için ölçümdür.
 
