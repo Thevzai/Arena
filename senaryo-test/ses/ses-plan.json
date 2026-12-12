@@ -1,0 +1,18 @@
+{
+  "_not": "parcala.py taslağı. Boşluk kuralı: sahne başı 0.4, paragraf arası 0.4, [durak] sonrası 0.9; sahne sonu 0.6. Her satır [parca, önceki boşluk sn]. Dinleyip elle düzelt.",
+  "onek": "06",
+  "ayar": {"stability": 0.2, "style": 0.6, "speed": 1.1, "model": "eleven_v4"},
+  "isle": {"esik_db": -40, "ic_bosluk": 0.18, "atempo": 1.087, "fade_in": 0.01, "fade_out": 0.25},
+  "sahne_son": 0.6,
+  "perde_esik_hz": 150,
+  "sahneler": {
+    "s1": [["s1a", 0.4], ["s1b", 0.9]],
+    "s2": [["s2", 0.4]],
+    "s3": [["s3a", 0.4], ["s3b", 0.4], ["s3c", 0.9], ["s3d", 0.4], ["s3e", 0.4]],
+    "s4": [["s4a", 0.4], ["s4b", 0.4], ["s4c", 0.4], ["s4d", 0.4]],
+    "s5": [["s5a", 0.4], ["s5b", 0.4], ["s5c", 0.4], ["s5d", 0.4]],
+    "s6": [["s6a", 0.4], ["s6b", 0.9], ["s6c", 0.9]],
+    "s7": [["s7a", 0.4], ["s7b", 0.4], ["s7c", 0.4]],
+    "s8": [["s8a", 0.4], ["s8b", 0.9]]
+  }
+}

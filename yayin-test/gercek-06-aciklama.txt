@@ -1,0 +1,29 @@
+16 Temmuz 1945'te ışığı görenler sesi kırk saniye sonra duydu. Yapay zekâda şu an o kırk saniyenin içindeyiz: Opus 5.6 için ışık görüldü, ses henüz gelmedi.
+
+Bu videoda üç şeye bakıyoruz: modeller neden bu kadar hızlı büyüyor (METR ölçümü), model çıktığında hangi Claude aboneliği sana ne veriyor ve çıktığı gün öne geçmek için bugünden neyi hazırlaman gerekiyor. Arada kendi ölçümümüz de var: aynı işi Opus ve Haiku'ya verdik, sonuç bizi de şaşırttı.
+
+Not: Opus 5.6, 28 Kasım 2026 itibarıyla Anthropic tarafından resmî olarak duyurulmadı. Videodaki kullanıcı karşılaştırmaları paylaşanların iddiasıdır.
+
+Model çıktığı gün ilk hangi işi deneyeceksin? Yorumlara yaz.
+
+Bölümler
+0:00 Işık görüldü, ses gelmedi
+0:42 Bu video neye bakıyor
+0:54 Domino: modeller nasıl büyüdü
+2:14 Işığı görenler: Opus 5.6 iddiaları
+3:41 Abonelik ve kota
+4:55 Güçlü model her işe lazım mı? (kendi testimiz)
+5:46 Model gelmeden hazırlık
+6:53 Kapanış
+
+Kaynaklar
+- METR, zaman ufku ölçümü ve 20 Kasım 2026 güncellemesi: https://metr.org/time-horizons/ · https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+- METR makalesi (Kwa ve ark., 2025): https://arxiv.org/abs/2503.14499
+- Claude planları ve fiyatlar: https://claude.com/pricing
+- Opus 5.5 duyurusu: https://www.anthropic.com/news/claude-opus-5-5
+- Trinity testi: https://www.lanl.gov/media/publications/national-security-science/0720-the-trinity-test · Fermi'nin ölçümü: https://www.atomicarchive.com/resources/documents/trinity/fermi.html
+- Domino 1,5 kat: https://phys.org/news/2013-01-physicist-math-maximum-incremental-domino.html
+- A/B testi haberi (TestingCatalog): https://x.com/testingcatalog/status/2125634373860933912
+- Videoda gösterilen örnek klipler (kısa kesit, sessiz; paylaşanların iddiası): https://x.com/Mr_Salio/status/2125222399809409109 · https://x.com/marcthecreatorr/status/2125254550416175477 · https://x.com/pr0mptcat/status/2125301257439170740 · https://x.com/bpthaber/status/2126350107927007542
+- Kullanıcı gönderileri: https://x.com/fluxxrider/status/2125622238481371372 · https://x.com/fluxxrider/status/2125656743493726322 · https://x.com/synthwavedd/status/2125018875217547382 · https://x.com/marcthecreatorr/status/2125254550416175477 · https://x.com/N1njaCodex/status/2125671456948597154 · https://x.com/bpthaber/status/2126350107927007542
+- Kendi ölçümlerimiz: ccusage ile son 30 günün API karşılığı; Opus/Haiku talimat testi (2 görev × 3 düzen × 3 tekrar).

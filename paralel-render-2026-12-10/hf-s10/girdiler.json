@@ -1,0 +1,15 @@
+{
+  "assets/fonts/consola.ttf": "cf00b507b3286870cc5064ebd0633c303f70b491a4af25eec2d32df413db0179",
+  "assets/fonts/Rowan-Bold.woff2": "3b0a1d0e974705d2df93044a76a6e758cef60f7b78133e57ffb4aa1316f21d6e",
+  "assets/fonts/Satoshi-Bold.ttf": "4b7a5e6f7673cf13e96ec2b8dd20897a6a1ac2e548f1bb78b475ebc4c787deaa",
+  "assets/fonts/Satoshi-Medium.ttf": "1b8add8dd01432467171646ee43f56ef035190f6f5002f80bc1766f03aa0f024",
+  "assets/img/cevap-dinleme.md": "0a81cdecd48fde086bb3973e1be9d9747f035dfdc0a6cb40c754c0acd1d759b7",
+  "assets/klip/ses.wav": "1c89b1a4137410af8c7f68e2b69d1cad695b4d61050aa05cb9c84e997108691c",
+  "assets/ortak.css": "cd1c3372a84a76a6a0f4de8e6c63bcff72bc0f1067c3ea09b112d41f073617ac",
+  "assets/ortak.js": "de5a491b307094d6ae137382e2b18be53441ec69ba4c653c24872430df5d3a8c",
+  "assets/ses/kelimeler-s10.json": "f905f2b922e5666a5426b6e4cf59c13aee8ac49f3932a075dd1dc13bdfa9145d",
+  "assets/ses/s10-zaman.txt": "0ecf8d5d5dd4536248acba012e2971379e030f40f5e3222069f63860e1a9a1f5",
+  "assets/ses/s10.wav": "e1d2db694db62ea33f7aa4e6a97a988c2cbaf797587ee7ea335efdff4e23ee5e",
+  "index.html": "a4dbcad3f4a30a7cbce667429b70030d3a396635118d6b60de7bfb0707dd9627",
+  "vendor/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+}

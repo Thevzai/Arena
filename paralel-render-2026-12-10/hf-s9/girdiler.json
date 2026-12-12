@@ -1,0 +1,16 @@
+{
+  "assets/fonts/consola.ttf": "cf00b507b3286870cc5064ebd0633c303f70b491a4af25eec2d32df413db0179",
+  "assets/fonts/Rowan-Bold.woff2": "3b0a1d0e974705d2df93044a76a6e758cef60f7b78133e57ffb4aa1316f21d6e",
+  "assets/fonts/Satoshi-Bold.ttf": "4b7a5e6f7673cf13e96ec2b8dd20897a6a1ac2e548f1bb78b475ebc4c787deaa",
+  "assets/fonts/Satoshi-Medium.ttf": "1b8add8dd01432467171646ee43f56ef035190f6f5002f80bc1766f03aa0f024",
+  "assets/img/08-retention-egri.json": "9639a56a93aa9377781eee741debd2afa2a2046d61ff00d7af866e72d1d1328f",
+  "assets/klip/08-ilk60.mp4": "0326f5b74c63b7f52cdb92c71b97d00a2c3213eed7ddfc4088ef3fbed0aa8863",
+  "assets/klip/sahne.mp4": "b3091fb11ed08f72d9216c7022c7c64a01bafc0c773e74bf2f80ce961c3785e4",
+  "assets/ortak.css": "cd1c3372a84a76a6a0f4de8e6c63bcff72bc0f1067c3ea09b112d41f073617ac",
+  "assets/ortak.js": "de5a491b307094d6ae137382e2b18be53441ec69ba4c653c24872430df5d3a8c",
+  "assets/ses/kelimeler-s9.json": "e6572d6b2f220c1364a22e1404925a2033b21bc79eb0c5d49b66604800525575",
+  "assets/ses/s9-zaman.txt": "a7fde3d9103ffe61616dbbe3f928bb64db08191ef862024645be978a6a0b87c3",
+  "assets/ses/s9.wav": "a40b051d906f702f8fce9dec0da43e2cab6e15037b54203a81005280480104db",
+  "index.html": "186ef6a970f56eabde844c384994f6560e62f9d779ec4363e99e01effdc32614",
+  "vendor/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+}

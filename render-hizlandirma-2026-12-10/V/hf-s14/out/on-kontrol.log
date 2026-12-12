@@ -1,0 +1,10 @@
+TAMAM    ses süresi: sahne 18.63 sn, ses s14.wav 18.63 sn
+TAMAM    hyperframes check (CLI 0.9.104, çıkış 0): 0 hata, 6 uyarı
+          lint composition_file_too_large This HTML composition file has 451 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+          layout content_overlap Two text blocks overlap and may render unreadable.
+          contrast contrast_aa_failure Contrast is 2.78:1; WCAG AA requires 3:1.
+          craft text_below_floor Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 10 text elements stay under it for 0.5 s or more, the smallest "1 AY TABLO ÖZETİ
+          craft line_unread The film's last line "sonuç:" (1 word) is on screen 1.67 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s
+          craft line_unread The film's last line "TERSİNE DÖNDÜ · 1. CLAUDE" (4 words) is on screen 1.03 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a w
+TAMAM    snapshot 0,9.3,18.5 → C:\Users\kullanici\Documents\Kanal-Video\deneme\render-hizlandirma-2026-12-10\V\hf-s14\out\snap (contact-sheet.jpg'yi aç)
+SONUÇ: GEÇTİ · atlanan: yok

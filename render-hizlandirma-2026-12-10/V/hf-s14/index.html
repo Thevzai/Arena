@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>S14 · Karar</title>
+  <link rel="stylesheet" href="assets/ortak.css">
+  <style>
+    @font-face { font-family: "Rowan"; src: url("assets/fonts/Rowan-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+    @font-face { font-family: "Etiket"; src: url("assets/fonts/Satoshi-Medium.ttf") format("truetype"); font-weight: 500; font-display: block; }
+    @font-face { font-family: "Etiket"; src: url("assets/fonts/Satoshi-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+
+    * { box-sizing: border-box; }
+    html, body, #root { width: 1920px; height: 1080px; margin: 0; overflow: hidden; background: #F4E2CF; }
+    #root { position: relative; }
+    #kam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+
+    /* başlık */
+    #bas { position: absolute; left: 220px; top: 108px; height: 72px; display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+    .bas-ay { display: inline-flex; align-items: center; justify-content: center; height: 60px; padding: 0 22px; border-radius: 14px;
+      border: 3px solid #181313; font: 700 36px/1 Rowan; letter-spacing: 0.5px; opacity: 0; }
+    .bas-metin { display: inline-block; font: 700 62px/1 Rowan; color: #181313; letter-spacing: -1px; opacity: 0; }
+    .bas-ozet { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 20px; margin-left: 6px;
+      border-radius: 12px; border: 2.5px solid #181313; font: 700 24px/1 Etiket; letter-spacing: 1px; opacity: 0; }
+
+    /* tablo kartı */
+    #tablo { left: 0; top: 0; width: 1480px; height: 688px; transform-origin: 0 0; opacity: 0; border: 3px solid #181313; }
+    .satir { position: absolute; left: 48px; width: 1384px; height: 162px; }
+    .satir-arka { position: absolute; left: -20px; right: -20px; top: 6px; bottom: 6px; border-radius: 16px;
+      background: rgba(24,19,19,.075); border-left: 6px solid #181313; opacity: 0; pointer-events: none; }
+    .no { position: absolute; left: 0; top: 49px; width: 48px; height: 64px; border-radius: 12px;
+      display: grid; place-items: center; font: 700 26px/1 Etiket;
+      border: 2.5px solid #181313; background: #F4E2CF; color: #5a4b42; }
+
+    .buyuk { position: absolute; left: 64px; top: 37px; height: 88px; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+    .satir-cift .buyuk { top: 14px; height: 66px; }
+    .satir-cift.satir-3 .buyuk { left: 192px; }
+
+    /* odak çipleri (aktif: dolu mürekkep veya mor, yerleşince: çerçeveli krem) */
+    .cip-is { position: relative; z-index: 0; display: inline-flex; align-items: center; justify-content: center;
+      height: 72px; padding: 0 22px; border-radius: 16px; border: 3px solid #181313;
+      font: 700 44px/1 Rowan; letter-spacing: -.5px; white-space: nowrap; opacity: 0; }
+    .satir-cift .cip-is { height: 64px; font-size: 42px; padding: 0 20px; }
+
+    .alt { position: absolute; left: 64px; top: 94px; height: 54px; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+    .satir-3 .alt { left: 192px; }
+    .spil { position: relative; z-index: 0; display: inline-flex; align-items: center; gap: 10px;
+      height: 54px; padding: 0 20px; border-radius: 14px; border: 2.5px solid #181313;
+      font: 700 29px/1 Etiket; white-space: nowrap; opacity: 0; }
+    .uyari { position: relative; z-index: 0; display: inline-flex; align-items: center; gap: 12px;
+      height: 54px; padding: 0 18px 0 20px; border-radius: 14px;
+      background: #181313; color: #FBF4EA; border: 3px solid #181313;
+      font: 700 29px/1 Etiket; letter-spacing: 0.4px; white-space: nowrap; opacity: 0; }
+    .uyari-buyuk { height: 64px; padding: 0 22px; border-radius: 14px; font-size: 28px; letter-spacing: 1px; gap: 8px; }
+    .olcer-kutu { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 38px;
+      border-radius: 8px; background: #FBF4EA; flex-shrink: 0; }
+
+    .vurgu { position: relative; z-index: 1; display: inline-block; }
+    .kalem { position: absolute; left: -4px; right: -4px; bottom: -12px; height: 9px; background: #6E0DB0; border-radius: 4px;
+      transform-origin: 0 50%; transform: scaleX(0); }
+    .ayr { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #6E0DB0; margin: 0 4px; opacity: 0; flex-shrink: 0; }
+    .cizgi { position: absolute; left: 48px; right: 48px; height: 0; border-top: 3px dotted rgba(24,19,19,.30); transform-origin: 0 50%; transform: scaleX(0); }
+
+    /* satır oku ve model yuvası */
+    .ok { position: absolute; left: 996px; top: 65px; width: 58px; height: 32px; opacity: 0; }
+    .yuva { position: absolute; right: 0; top: 28px; width: 288px; height: 106px; }
+    .halka { position: absolute; inset: 0; border: 3px dashed rgba(24,19,19,.30); border-radius: 22px; opacity: 0; }
+    .rozet { position: absolute; inset: 0; border-radius: 22px; display: flex; align-items: center; gap: 16px;
+      padding: 12px 18px 12px 14px; opacity: 0; }
+    .rozet-neon { background: #6E0DB0; color: #FBF4EA; border: 3px solid #6E0DB0; }
+    .rozet-clod { background: #181313; color: #FBF4EA; border: 3px solid #181313; }
+    .rozet-kutu { width: 76px; height: 76px; border-radius: 16px; background: #FBF4EA; display: grid; place-items: center; flex-shrink: 0; }
+    .rozet-ad { font: 700 38px/1 Rowan; letter-spacing: 0.5px; color: #FBF4EA; }
+    .rozet-clod .rozet-ad { font-size: 34px; }
+
+    .ikon { position: absolute; opacity: 0; }
+    .claude-logo { display: block; width: var(--logo-boyut); height: var(--logo-boyut); background: #181313;
+      -webkit-mask: url("assets/img/claude.svg") center / contain no-repeat;
+      mask: url("assets/img/claude.svg") center / contain no-repeat; }
+
+    /* son yarış · sol sütun */
+    #yaris { position: absolute; left: 160px; top: 196px; font: 700 104px/1 Rowan; color: #181313; letter-spacing: -1px; white-space: nowrap; opacity: 0; }
+    #k-yar { bottom: -20px; height: 10px; }
+    #sefer { position: absolute; left: 160px; top: 356px; height: 54px; padding: 0 24px; border-radius: 12px;
+      border: 3px solid #181313; display: inline-flex; align-items: center;
+      font: 700 30px/1 Etiket; white-space: nowrap; opacity: 0; }
+    #sonuc { position: absolute; left: 160px; top: 446px; width: 640px; height: 112px; }
+    #sonuc-et { position: absolute; left: 0; top: 22px; font: 700 64px/1 Rowan; color: #181313; white-space: nowrap; opacity: 0; }
+    .cip { position: absolute; top: 6px; width: 96px; height: 96px; display: grid; place-items: center; opacity: 0; }
+    .cip.krem { border-radius: 50%; background: #FBF4EA; border: 3px solid #181313; }
+    #sonuc-ok { position: absolute; left: 344px; top: 32px; width: 44px; height: 44px; border-radius: 50%;
+      border: 2.5px solid #181313; background: #FBF4EA; display: grid; place-items: center; opacity: 0; z-index: 4; }
+
+    /* 1 ay özet skor kartı */
+    #ozet-skor { position: absolute; left: 160px; top: 716px; width: 710px; height: 180px; border-radius: 20px;
+      background: #FBF4EA; border: 3px solid #181313; padding: 20px 26px;
+      display: flex; flex-direction: column; justify-content: space-between; opacity: 0; }
+    .ozet-bas { font: 700 22px/1 Etiket; letter-spacing: 1.8px; color: #5a4b42; }
+    .ozet-satir { display: flex; align-items: center; gap: 18px; }
+    .ozet-hap { flex: 1; height: 84px; border-radius: 16px; padding: 0 20px 0 14px;
+      display: flex; align-items: center; justify-content: space-between; color: #FBF4EA; }
+    .ozet-hap-n { background: #6E0DB0; border: 3px solid #6E0DB0; }
+    .ozet-hap-c { background: #181313; border: 3px solid #181313; }
+    .ozet-sol { display: flex; align-items: center; gap: 14px; }
+    .ozet-kutu { width: 54px; height: 54px; border-radius: 12px; background: #FBF4EA; display: grid; place-items: center; flex-shrink: 0; }
+    .ozet-ad { font: 700 32px/1 Rowan; letter-spacing: 0.4px; }
+    .ozet-hap-c .ozet-ad { font-size: 30px; }
+    .ozet-sayi { font: 700 44px/1 Rowan; }
+
+    /* son yarış · sağ sahne kartı */
+    #arena { position: absolute; left: 940px; top: 196px; width: 760px; height: 700px; border-radius: 22px;
+      background: #FBF4EA; border: 3px solid #181313; overflow: hidden; opacity: 0; }
+    #arena-bas { height: 84px; background: #181313; color: #FBF4EA; display: flex; align-items: center; justify-content: center;
+      font: 700 32px/1 Etiket; letter-spacing: 3px; }
+    #arena-alan { position: relative; width: 754px; height: 610px; }
+    .arena-sira { position: absolute; top: 26px; width: 292px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font: 700 26px/1 Etiket; letter-spacing: 1.5px; }
+    #rank-1 { left: 44px; background: #6E0DB0; color: #FBF4EA; border: 3px solid #6E0DB0; }
+    #rank-2 { left: 418px; background: #F4E2CF; color: #5a4b42; border: 2.5px dashed rgba(24,19,19,.32); }
+    .arena-kart { position: absolute; top: 130px; left: 0; width: 292px; height: 330px; border-radius: 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; opacity: 0; }
+    #arena-c { background: #181313; border: 3px solid #181313; z-index: 3; }
+    #arena-n { background: #6E0DB0; border: 3px solid #6E0DB0; z-index: 2; }
+    .arena-kutu { width: 164px; height: 164px; border-radius: 26px; background: #FBF4EA; display: grid; place-items: center; }
+    .arena-ad { font: 700 42px/1 Rowan; letter-spacing: 0.6px; color: #FBF4EA; }
+    #arena-swap { position: absolute; left: 338px; top: 256px; width: 78px; height: 78px; border-radius: 50%;
+      border: 3px solid #181313; display: grid; place-items: center; opacity: 0; z-index: 6; }
+    .arena-durum { position: absolute; left: 44px; right: 44px; top: 520px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font: 700 26px/1 Etiket; letter-spacing: 1.6px; }
+    #durum-once { background: #F4E2CF; color: #181313; border: 2.5px solid #181313; }
+    #durum-sonra { background: #6E0DB0; color: #FBF4EA; border: 3px solid #6E0DB0; opacity: 0; }
+
+    /* köşe yazısı */
+    #kose { right: 220px; top: 112px; font-size: 28px; opacity: 0; z-index: 30; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="18.63" data-width="1920" data-height="1080">
+    <audio id="ses" class="clip" src="assets/ses/s14.wav" data-start="0" data-duration="18.63" data-volume="1" data-track-index="10"></audio>
+
+    <!-- ortak noktalı tarama desenleri (halftone) -->
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <pattern id="nokta" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="#181313"/></pattern>
+        <pattern id="kum" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><circle cx="2.25" cy="2.25" r="1.5" fill="#181313"/></pattern>
+      </defs>
+    </svg>
+
+    <div id="kam">
+      <div id="bas">
+        <span class="bas-ay" id="b-ay">1 AY</span>
+        <span class="bas-metin" id="b-bir">Bir ayın <span class="vurgu">sonunda<i class="kalem" id="k-son"></i></span></span>
+        <span class="bas-ozet" id="b-ozet">4 GÖREV · 2 MODEL</span>
+      </div>
+
+      <div id="tablo" class="kart">
+        <div class="cizgi" id="c1" style="top:182px"></div>
+        <div class="cizgi" id="c2" style="top:344px"></div>
+        <div class="cizgi" id="c3" style="top:506px"></div>
+
+        <!-- 1 · izleme / dinleme / araştırma → Neon -->
+        <div class="satir" id="r1" style="top:20px">
+          <div class="satir-arka" id="ra1"></div>
+          <div class="no" id="n1">01</div>
+          <div class="buyuk">
+            <span class="cip-is" id="w-izle">İzleme</span>
+            <span class="ayr" id="d1"></span>
+            <span class="cip-is" id="w-dinle">Dinleme</span>
+            <span class="ayr" id="d2"></span>
+            <span class="cip-is" id="w-aras">Araştırma</span>
+          </div>
+          <svg class="ok" id="ok1" viewBox="0 0 58 32"><path d="M4 16 H48 M37 6 L49 16 L37 26" fill="none" stroke="#181313" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="yuva">
+            <div class="halka" id="h1"></div>
+            <div class="rozet rozet-neon" id="b1">
+              <div class="rozet-kutu"><svg viewBox="0 0 64 64" width="58" height="58"><image href="assets/img/gemini-resmi.png" x="2" y="2" width="60" height="60"/></svg></div>
+              <span class="rozet-ad">NEON</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 · kod + hata ayıklama → Neon -->
+        <div class="satir satir-cift" id="r2" style="top:182px">
+          <div class="satir-arka" id="ra2"></div>
+          <div class="no" id="n2">02</div>
+          <div class="buyuk">
+            <span class="cip-is" id="w-kod">Kod</span>
+            <span class="cip-is" id="w-hata">+ hata ayıklama</span>
+          </div>
+          <div class="alt" id="alt2">
+            <span class="spil" id="a-test">
+              <svg id="tik" viewBox="0 0 32 28" width="26" height="22"><path id="tik-yol" d="M3 15 L12 23 L29 4" fill="none" stroke="#FBF4EA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="44" stroke-dashoffset="44"/></svg>
+              <span>Hata avı: eksiksiz</span>
+            </span>
+            <span class="uyari" id="a-yav">
+              <span>Daha yavaş</span>
+              <span class="olcer-kutu">
+                <svg id="olcer" viewBox="0 0 64 44" width="44" height="32">
+                  <path d="M6 38 A26 26 0 0 1 58 38" fill="none" stroke="#181313" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M6 38 A26 26 0 0 1 13.6 19.6" fill="none" stroke="#6E0DB0" stroke-width="6.5" stroke-linecap="round"/>
+                  <line id="ibre" x1="32" y1="38" x2="32" y2="15" stroke="#181313" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle cx="32" cy="38" r="4.5" fill="#181313"/>
+                </svg>
+              </span>
+            </span>
+          </div>
+          <svg class="ok" id="ok2" viewBox="0 0 58 32"><path d="M4 16 H48 M37 6 L49 16 L37 26" fill="none" stroke="#181313" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="yuva">
+            <div class="halka" id="h2"></div>
+            <div class="rozet rozet-neon" id="b2">
+              <div class="rozet-kutu"><svg viewBox="0 0 64 64" width="58" height="58"><image href="assets/img/gemini-resmi.png" x="2" y="2" width="60" height="60"/></svg></div>
+              <span class="rozet-ad">NEON</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 · Claude kotası azalınca Sonnet işleri → Neon -->
+        <div class="satir satir-cift satir-3" id="r3" style="top:344px">
+          <div class="satir-arka" id="ra3"></div>
+          <div class="no" id="n3">03</div>
+          <div class="ikon" id="i-clod" style="left:64px;top:22px"><span class="claude-logo" style="--logo-boyut:52px" role="img" aria-label="Claude"></span></div>
+          <svg class="ikon" id="i-kum" viewBox="0 0 70 100" width="50" height="72" style="left:124px;top:14px">
+            <ellipse cx="35" cy="97" rx="30" ry="3" fill="url(#nokta)"/>
+            <path d="M14 12 C14 34 30 42 30 50 C30 58 14 66 14 88 L56 88 C56 66 40 58 40 50 C40 42 56 34 56 12 Z" fill="#FBF4EA" stroke="#181313" stroke-width="4" stroke-linejoin="round"/>
+            <polygon id="kum-ust" fill="url(#kum)"/>
+            <polygon id="kum-alt" fill="url(#kum)"/>
+            <line id="kum-akis" x1="35" y1="50" x2="35" y2="84" stroke="#181313" stroke-width="2.5" opacity="0"/>
+            <rect x="6" y="4" width="58" height="9" rx="3" fill="#181313"/>
+            <rect x="6" y="87" width="58" height="9" rx="3" fill="#181313"/>
+          </svg>
+          <div class="buyuk">
+            <span class="cip-is" id="w-kota">Claude kotası</span>
+            <span class="uyari uyari-buyuk" id="w-azal">
+              <span>AZALINCA</span>
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4 V19 M6 13 L12 20 L18 13" fill="none" stroke="#FBF4EA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <div class="alt" id="alt3">
+            <span class="spil" id="a-sonnet">Sonnet seviyesi işler</span>
+          </div>
+          <svg class="ok" id="ok3" viewBox="0 0 58 32"><path d="M4 16 H48 M37 6 L49 16 L37 26" fill="none" stroke="#181313" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="yuva">
+            <div class="halka" id="h3"></div>
+            <div class="rozet rozet-neon" id="b3">
+              <div class="rozet-kutu"><svg viewBox="0 0 64 64" width="58" height="58"><image href="assets/img/gemini-resmi.png" x="2" y="2" width="60" height="60"/></svg></div>
+              <span class="rozet-ad">NEON</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 · iş bölüşümü + son kontrol → Claude -->
+        <div class="satir" id="r4" style="top:506px">
+          <div class="satir-arka" id="ra4"></div>
+          <div class="no" id="n4">04</div>
+          <div class="buyuk">
+            <span class="cip-is" id="w-is">İş bölüşümü</span>
+            <span class="cip-is" id="w-kon">+ son kontrol</span>
+          </div>
+          <svg class="ok" id="ok4" viewBox="0 0 58 32"><path d="M4 16 H48 M37 6 L49 16 L37 26" fill="none" stroke="#181313" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="yuva">
+            <div class="halka" id="h4"></div>
+            <div class="rozet rozet-clod" id="b4">
+              <div class="rozet-kutu"><span class="claude-logo" style="--logo-boyut:54px" role="img" aria-label="Claude"></span></div>
+              <span class="rozet-ad">CLAUDE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="yaris">Son bir <span class="vurgu">yarış<i class="kalem" id="k-yar"></i></span></div>
+      <div id="sefer">ve bu sefer</div>
+      <div id="sonuc">
+        <div id="sonuc-et">sonuç:</div>
+        <div class="cip" id="cip-n" data-neon="96"></div>
+        <div id="sonuc-ok">
+          <svg id="sonuc-ok-svg" viewBox="0 0 44 44" width="26" height="26">
+            <path d="M9 16 H35 M27 9 L35 16 L27 23 M35 28 H9 M17 21 L9 28 L17 35" fill="none" stroke="#181313" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="cip krem" id="cip-c"><span class="claude-logo" style="--logo-boyut:60px" role="img" aria-label="Claude"></span></div>
+      </div>
+
+      <div id="ozet-skor">
+        <div class="ozet-bas">1 AY TABLO ÖZETİ</div>
+        <div class="ozet-satir">
+          <div class="ozet-hap ozet-hap-n">
+            <div class="ozet-sol">
+              <div class="ozet-kutu"><svg viewBox="0 0 64 64" width="42" height="42"><image href="assets/img/gemini-resmi.png" x="2" y="2" width="60" height="60"/></svg></div>
+              <span class="ozet-ad">NEON</span>
+            </div>
+            <span class="ozet-sayi">3</span>
+          </div>
+          <div class="ozet-hap ozet-hap-c">
+            <div class="ozet-sol">
+              <div class="ozet-kutu"><span class="claude-logo" style="--logo-boyut:38px" role="img" aria-label="Claude"></span></div>
+              <span class="ozet-ad">CLAUDE</span>
+            </div>
+            <span class="ozet-sayi">1</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="arena">
+        <div id="arena-bas">SON YARIŞ</div>
+        <div id="arena-alan">
+          <div class="arena-sira" id="rank-1">1. SIRA</div>
+          <div class="arena-sira" id="rank-2">2. SIRA</div>
+          <div class="arena-kart" id="arena-n">
+            <div class="arena-kutu"><svg viewBox="0 0 120 120" width="114" height="114"><image href="assets/img/gemini-resmi.png" x="4" y="4" width="112" height="112"/></svg></div>
+            <span class="arena-ad">NEON</span>
+          </div>
+          <div class="arena-kart" id="arena-c">
+            <div class="arena-kutu"><span class="claude-logo" style="--logo-boyut:108px" role="img" aria-label="Claude"></span></div>
+            <span class="arena-ad">CLAUDE</span>
+          </div>
+          <div id="arena-swap">
+            <svg id="arena-swap-svg" viewBox="0 0 44 44" width="40" height="40">
+              <path d="M9 16 H35 M27 9 L35 16 L27 23 M35 28 H9 M17 21 L9 28 L17 35" fill="none" stroke="#181313" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="arena-durum" id="durum-once">1. NEON · 2. CLAUDE</div>
+          <div class="arena-durum" id="durum-sonra">TERSİNE DÖNDÜ · 1. CLAUDE</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="kose" class="hap"><span class="ik"></span>Karar</div>
+    <canvas id="doku" width="1920" height="1080"></canvas>
+  </div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="assets/ortak.js"></script>
+  <script>
+    const C = {
+      bir: 0.36,        // "Bir ayın sonunda" + 1 AY + Karar
+      tablo: 1.28,      // "tablo şu." · kart + çizgiler + boş yuvalar
+      izleme: 2.10,     // "İzleme,"
+      dinleme: 2.70,    // "dinleme"
+      arastirma: 3.30,  // "araştırma"
+      neon1: 3.84,      // "neonda."
+      kod: 4.42,        // "Kod ve hata ayıklamayı"
+      neon2: 5.58,      // "neon yapıyor."
+      test: 6.32,       // "Testlerimde hata avını eksiksiz bitirdi." · odak yaklaşması
+      yavas: 8.62,      // "daha yavaş." · etiket + kadran birlikte
+      kota: 9.48,       // "Clod'un kotası azalınca" · kum akışı
+      sonnet: 10.58,    // "sonet seviyesindeki işler"
+      neon3: 11.88,     // "ona gidiyor."
+      bolus: 12.48,     // "İşi bölüştüren" · kamera genişler
+      kontrol: 13.38,   // "son kontrolü"
+      clod2: 14.36,     // "Clod."
+      yaris: 15.10,     // "Ama son bir yarış var." · tablo çıkar, başlık + özet + arena girer
+      sefer: 16.24,     // "Ve bu sefer"
+      sonuc: 16.88,     // "sonuç"
+      ters: 17.28,      // "tersine döndü." · yer değiştirme
+      son: 18.63        // sahne sonu
+    };
+
+    const $ = Ortak.$, EP = Ortak.EP;
+    const C_INK = [24, 19, 19];
+    const C_KREM = [251, 244, 234];
+    const C_KAGIT = [244, 226, 207];
+    const C_SOLUK = [90, 75, 66];
+    const C_MOR = [110, 13, 176];
+
+    function mix(a, b, p) {
+      return `rgb(${Math.round(a[0] + (b[0] - a[0]) * p)},${Math.round(a[1] + (b[1] - a[1]) * p)},${Math.round(a[2] + (b[2] - a[2]) * p)})`;
+    }
+
+    function neonSVG(px) {
+      return `<svg viewBox="0 0 110 110" width="${px}" height="${px}">
+        <rect x="5" y="5" width="100" height="100" rx="24" fill="#FBF4EA" stroke="#6E0DB0" stroke-width="6"/>
+        <image href="assets/img/gemini-resmi.png" x="20" y="20" width="70" height="70"/>
+      </svg>`;
+    }
+    document.querySelectorAll('[data-neon]').forEach(el => el.innerHTML = neonSVG(+el.dataset.neon));
+
+    const gir = (id, t, a, d = 0.16, dy = 16) => Ortak.gir(typeof id === 'string' ? $(id) : id, t, a, d, dy);
+
+    function pop(id, t, a, d = 0.16) {
+      const el = $(id), p = EP(t, a, a + d);
+      el.style.opacity = p;
+      el.style.transform = `translateY(${(1 - p) * 14}px) scale(${0.86 + 0.14 * p})`;
+      return p;
+    }
+
+    function odakCip(id, t, enterT, settleT, dur = 0.16, aktifBg = C_INK) {
+      const el = $(id);
+      const p = EP(t, enterT, enterT + dur);
+      const q = settleT != null ? EP(t, settleT, settleT + dur) : 0;
+      el.style.opacity = p;
+      el.style.transform = `translateY(${(1 - p) * 14}px) scale(${0.92 + 0.08 * p})`;
+      el.style.backgroundColor = mix(aktifBg, C_KREM, q);
+      el.style.color = mix(C_KREM, C_INK, q);
+      el.style.borderColor = mix(aktifBg, C_INK, q);
+      return { p, q };
+    }
+
+    function satirNo(id, t, aktifT, dur = 0.16) {
+      const el = $(id);
+      const p = EP(t, aktifT, aktifT + dur);
+      el.style.backgroundColor = mix(C_KAGIT, C_INK, p);
+      el.style.color = mix(C_SOLUK, C_KREM, p);
+    }
+
+    function satirArka(id, t, onT, offT, dur = 0.16) {
+      const on = EP(t, onT, onT + dur);
+      const off = EP(t, offT, offT + dur);
+      $(id).style.opacity = on * (1 - off);
+    }
+
+    const kalem = (id, t, a, d = 0.24) => { $(id).style.transform = `scaleX(${EP(t, a, a + d)}) skewX(-12deg)`; };
+
+    window.seek = function (t) {
+      // kamera: 02-03. satır detayında tek kez 1.16x yumuşak odak yaklaşması
+      const zIn = EP(t, C.test, C.test + 0.45);
+      const zOut = EP(t, C.bolus, C.bolus + 0.45);
+      const z = zIn * (1 - zOut);
+      const ks = 1 + 0.16 * z;
+      const kx = 960 * (1 - ks);
+      const ky = 576 * (1 - ks);
+      $('kam').style.transform = `translate(${kx}px, ${ky}px) scale(${ks})`;
+
+      // köşe yazısı + başlık "1 AY · Bir ayın sonunda · 4 GÖREV · 2 MODEL"
+      gir('kose', t, C.bir, 0.16, 14);
+      odakCip('b-ay', t, C.bir, C.tablo, 0.16, C_INK);
+      gir('b-bir', t, C.bir, 0.16, 16);
+      kalem('k-son', t, C.bir + 0.18, 0.36);
+      odakCip('b-ozet', t, C.tablo, C.izleme, 0.16, C_INK);
+
+      // tablo + başlık temiz çıkışı (14.96 -> 15.10, boş ekran bırakmadan bayrak devri)
+      const cik = EP(t, C.yaris - 0.14, C.yaris);
+      $('bas').style.opacity = (1 - z) * (1 - cik);
+      $('bas').style.transform = `translateY(${-16 * z - 20 * cik}px)`;
+
+      const tg = EP(t, C.tablo, C.tablo + 0.18);
+      const tx = 220;
+      const ty = 232 + (1 - tg) * 28 - 20 * cik;
+      $('tablo').style.opacity = tg * (1 - cik);
+      $('tablo').style.transform = `translate(${tx}px, ${ty}px)`;
+
+      // satır çizgileri ve boş model yuvaları
+      ['c1', 'c2', 'c3'].forEach(id => { $(id).style.transform = `scaleX(${tg})`; });
+      const varis = [C.neon1, C.neon2, C.neon3, C.clod2];
+      ['h1', 'h2', 'h3', 'h4'].forEach((id, i) => {
+        $(id).style.opacity = tg * (1 - EP(t, varis[i], varis[i] + 0.16));
+      });
+
+      // odak sırasında pasif satırları yumuşakça geri çek
+      const r3Foc = EP(t, C.kota, C.kota + 0.30) * (1 - zOut);
+      $('r1').style.opacity = 1 - 0.52 * z;
+      $('r2').style.opacity = 1 - 0.38 * r3Foc;
+      $('r3').style.opacity = 1;
+      $('r4').style.opacity = 1;
+
+      // satır odak bantları ve numaraları
+      satirArka('ra1', t, C.izleme, C.kod);
+      satirArka('ra2', t, C.kod, C.kota);
+      satirArka('ra3', t, C.kota, C.bolus);
+      satirArka('ra4', t, C.bolus, C.yaris - 0.14);
+      satirNo('n1', t, C.izleme);
+      satirNo('n2', t, C.kod);
+      satirNo('n3', t, C.kota);
+      satirNo('n4', t, C.bolus);
+
+      // 1 · İzleme, Dinleme, Araştırma → NEON
+      odakCip('w-izle', t, C.izleme, C.dinleme);
+      gir('d1', t, C.dinleme, 0.16, 8);
+      odakCip('w-dinle', t, C.dinleme, C.arastirma);
+      gir('d2', t, C.arastirma, 0.16, 8);
+      odakCip('w-aras', t, C.arastirma, C.neon1);
+      gir('ok1', t, C.neon1, 0.16, 0);
+      pop('b1', t, C.neon1);
+
+      // 2 · Kod + hata ayıklama → NEON
+      odakCip('w-kod', t, C.kod, C.neon2);
+      odakCip('w-hata', t, C.kod, C.neon2);
+      gir('ok2', t, C.neon2, 0.16, 0);
+      pop('b2', t, C.neon2);
+
+      // 02 alt şerit: iki okunaklı özet etiket, kadran yalnızca "daha yavaş" ile gelir
+      const testDurum = odakCip('a-test', t, C.test, C.yavas, 0.18, C_MOR);
+      const tp = EP(t, C.test + 0.08, C.test + 0.40);
+      $('tik-yol').setAttribute('stroke-dashoffset', 44 * (1 - tp));
+      $('tik-yol').setAttribute('stroke', mix(C_KREM, C_INK, testDurum.q));
+
+      pop('a-yav', t, C.yavas, 0.18);
+      const yp = EP(t, C.yavas, C.yavas + 0.34);
+      $('ibre').setAttribute('transform', `rotate(${52 + (-60 - 52) * yp} 32 38)`);
+
+      // 3 · Claude kotası azalınca → Sonnet seviyesi işler → NEON
+      const pKota = EP(t, C.kota, C.kota + 0.18);
+      $('i-clod').style.opacity = pKota;
+      $('i-clod').style.transform = `translateY(${(1 - pKota) * 14}px)`;
+      $('i-kum').style.opacity = pKota;
+      $('i-kum').style.transform = `translateY(${(1 - pKota) * 14}px)`;
+
+      odakCip('w-kota', t, C.kota, C.sonnet);
+      pop('w-azal', t, C.kota, 0.18);
+
+      const qKum = EP(t, C.kota, C.kota + 0.72);
+      const hKum = 22 + 24 * qKum, wKum = 2 + 16 * (48 - hKum) / 34;
+      $('kum-ust').setAttribute('points', `${35 - wKum},${hKum} ${35 + wKum},${hKum} 36.5,48 33.5,48`);
+      const kKum = 8 + 22 * qKum;
+      $('kum-alt').setAttribute('points', `18,86 52,86 35,${86 - kKum}`);
+      $('kum-akis').setAttribute('opacity', Math.sin(Math.PI * qKum));
+
+      odakCip('a-sonnet', t, C.sonnet, C.neon3, 0.18, C_MOR);
+      gir('ok3', t, C.neon3, 0.16, 0);
+      pop('b3', t, C.neon3, 0.16);
+
+      // 4 · İş bölüşümü + son kontrol → CLAUDE
+      odakCip('w-is', t, C.bolus, C.kontrol);
+      odakCip('w-kon', t, C.kontrol, C.clod2);
+      gir('ok4', t, C.clod2, 0.16, 0);
+      pop('b4', t, C.clod2);
+
+      // son bir yarış · başlık + 1 ay özet skoru + sağ arena kartı eşzamanlı girer (15.10)
+      const pYaris = EP(t, C.yaris, C.yaris + 0.20);
+      gir('yaris', t, C.yaris, 0.20, 20);
+      kalem('k-yar', t, C.yaris + 0.08, 0.28);
+      gir('ozet-skor', t, C.yaris, 0.20, 20);
+      gir('arena', t, C.yaris, 0.20, 22);
+
+      // ve bu sefer (16.24) · sonuç: (16.88) · tersine döndü (17.28 -> 17.86)
+      odakCip('sefer', t, C.sefer, C.sonuc, 0.16, C_INK);
+      gir('sonuc-et', t, C.sonuc, 0.16, 14);
+      const pSonuc = EP(t, C.sonuc, C.sonuc + 0.16);
+      const sw = EP(t, C.ters, C.ters + 0.58);
+      const arc = Math.sin(Math.PI * sw);
+
+      // sonuç satırı rozetleri: önce NEON sol / CLAUDE sağ, "tersine döndü"de yer değiştirir
+      const xa = 228, xb = 408;
+      const cn = $('cip-n'), cc = $('cip-c');
+      cn.style.opacity = pSonuc;
+      cn.style.transform = `translate(${xa + (xb - xa) * sw}px, ${(1 - pSonuc) * 14 + 30 * arc}px) scale(${(0.86 + 0.14 * pSonuc) * (1 - 0.06 * arc)})`;
+      cc.style.opacity = pSonuc;
+      cc.style.transform = `translate(${xb + (xa - xb) * sw}px, ${(1 - pSonuc) * 14 - 34 * arc}px) scale(${(0.86 + 0.14 * pSonuc) * (1 + 0.10 * arc)})`;
+      cc.style.zIndex = sw > 0.02 ? 3 : 2;
+      cn.style.zIndex = 2;
+
+      const sok = $('sonuc-ok');
+      sok.style.opacity = pSonuc;
+      sok.style.backgroundColor = mix(C_KREM, C_MOR, sw);
+      sok.style.borderColor = mix(C_INK, C_MOR, sw);
+      sok.style.transform = `scale(${0.86 + 0.14 * pSonuc}) rotate(${180 * sw}deg)`;
+      $('sonuc-ok-svg').querySelector('path').setAttribute('stroke', mix(C_INK, C_KREM, sw));
+
+      // sağ arena kartları: baştan görünür (NEON 1. sıra sol, CLAUDE 2. sıra sağ), "tersine döndü"de net yer değiştirir
+      const axa = 44, axb = 418;
+      const an = $('arena-n'), ac = $('arena-c');
+      an.style.opacity = pYaris;
+      an.style.transform = `translate(${axa + (axb - axa) * sw}px, ${(1 - pYaris) * 18 + 44 * arc}px) scale(${(0.90 + 0.10 * pYaris) * (1 - 0.05 * arc)})`;
+      ac.style.opacity = pYaris;
+      ac.style.transform = `translate(${axb + (axa - axb) * sw}px, ${(1 - pYaris) * 18 - 46 * arc}px) scale(${(0.90 + 0.10 * pYaris) * (1 + 0.05 * arc)})`;
+
+      const swapEl = $('arena-swap');
+      swapEl.style.opacity = pYaris;
+      swapEl.style.backgroundColor = mix(C_KREM, C_MOR, sw);
+      swapEl.style.borderColor = mix(C_INK, C_MOR, sw);
+      swapEl.style.transform = `scale(${(0.86 + 0.14 * pYaris) * (1 + 0.12 * arc)}) rotate(${180 * sw}deg)`;
+      $('arena-swap-svg').querySelector('path').setAttribute('stroke', mix(C_INK, C_KREM, sw));
+
+      $('rank-1').style.backgroundColor = mix(C_MOR, C_INK, sw);
+      $('rank-1').style.borderColor = mix(C_MOR, C_INK, sw);
+      $('durum-once').style.opacity = 1 - sw;
+      $('durum-sonra').style.opacity = sw;
+    };
+
+    Ortak.doku();
+    document.fonts.ready.then(() => {
+      seek(0);
+      const tl = gsap.timeline({ paused: true });
+      tl.to({ v: 0 }, { v: 1, duration: C.son, ease: "none", onUpdate() { window.seek(tl.time()); } }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    });
+  </script>
+</body>
+</html>

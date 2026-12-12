@@ -1,0 +1,43 @@
+{
+  "mode": "hardware",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "startupMs": 1148,
+  "result": [
+    {
+      "frame": 126,
+      "seconds": 4.2,
+      "repeatedPixelsMatch": true,
+      "freshPixelsMatch": true,
+      "cornerAlpha": 0,
+      "transparentPixels": 1894521,
+      "opaquePixels": 168390
+    },
+    {
+      "frame": 15,
+      "seconds": 0.5,
+      "repeatedPixelsMatch": true,
+      "freshPixelsMatch": true,
+      "cornerAlpha": 0,
+      "transparentPixels": 1778101,
+      "opaquePixels": 276449
+    },
+    {
+      "frame": 177,
+      "seconds": 5.9,
+      "repeatedPixelsMatch": true,
+      "freshPixelsMatch": true,
+      "cornerAlpha": 0,
+      "transparentPixels": 1806711,
+      "opaquePixels": 251815
+    },
+    {
+      "frame": 63,
+      "seconds": 2.1,
+      "repeatedPixelsMatch": true,
+      "freshPixelsMatch": true,
+      "cornerAlpha": 0,
+      "transparentPixels": 1810344,
+      "opaquePixels": 246267
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+You are the independent code reviewer for one finished stage of a Godot 4 (GDScript) mobile game about a used-car trader. Read two files in the current folder with your file-reading tool: `stage.diff` (the whole stage: backend, save migration, UI, tests, economy sim) and `criteria.md` (the stage's numbered acceptance criteria in Turkish, plus analyst findings A1-A6). Do not run shell commands and do not edit or create files.
+
+The feature: a coffee-house tea seller sells one tea a day (₺500); with it comes a rumor about a market event 2-3 days ahead, read from the real seeded event plan (sometimes made up). The rumor settles on its target morning ("came true" / "did not"), the last 5 outcomes form a track record, rumors live in the save (v60 → v61). An economy sim measures whether acting on rumors pays.
+
+Project rules that matter: money is int lira and always moves through `Economy` (ledger); randomness only from seeded RNGs; day events run once per game day behind day guards and a clock jump over several days must run each day's events exactly once, in order; a save change needs a migration and must survive damaged values; every rule needs a test, including reload, clock jumps and refusals; UI only reads state and calls systems.
+
+Find real defects: wrong behaviour, a criterion the code or its tests do not actually prove, a test that cannot fail, a measurement that is computed wrongly, a crash path. Weigh each against the diff before reporting it. No style nits, no feature ideas.
+
+Answer as a numbered list, most severe first, at most 10 items. Each item: `P1` (breaks a rule or data) / `P2` (real gap or bug, smaller) / `P3` (minor); file and line(s) in the diff; what goes wrong in one or two sentences, with the concrete case; the fix in one sentence. If you find nothing, say "none".

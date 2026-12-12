@@ -1,0 +1,13 @@
+2026-12-10 21:56:24 s16 değişmedi, atlandı
+2026-12-10 21:58:37 s17 on-kontrol KALDI (çıkış 1, 27.9 sn): render edilmedi. Sebep (/c/Users/kullanici/Documents/Kanal-Video/deneme/render-hizlandirma-2026-12-10/V/hf-s17/out/on-kontrol.log):
+    HATA     eksik varlık: assets/fonts/Rowan-Bold.woff2
+    HATA     hyperframes check (CLI 0.9.104, çıkış 1): 2 hata, 13 uyarı
+    SONUÇ: KALDI · atlanan: yok
+2026-12-10 21:58:38 KALAN SAHNELER (render edilmedi ya da başarısız): s17 (on-kontrol KALDI)
+2026-12-10 22:01:17 s16 değişmedi, atlandı
+2026-12-10 22:01:54 s17 on-kontrol KALDI (çıkış 1, 26.7 sn): render edilmedi. Sebep (/c/Users/kullanici/Documents/Kanal-Video/deneme/render-hizlandirma-2026-12-10/V/hf-s17/out/on-kontrol.log):
+    HATA     eksik varlık: assets/fonts/Rowan-Bold.woff2
+    HATA     hyperframes check (CLI 0.9.104, çıkış 1): 2 hata, 13 uyarı
+    SONUÇ: KALDI · atlanan: yok
+2026-12-10 22:01:54 KALAN SAHNELER (render edilmedi ya da başarısız): s17 (on-kontrol KALDI)
+2026-12-10 22:34:28 s16 değişmedi, atlandı

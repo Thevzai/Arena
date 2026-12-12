@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>V2e örnek sahne · köşe adım kartı (dik, koyu, kalemli)</title>
+<style>
+@font-face { font-family: Rowan; font-weight: 700; src: url("font/Rowan-Bold.woff2") format("woff2"); }
+@font-face { font-family: Etiket; font-weight: 500; src: url("font/Satoshi-Medium.ttf"); }
+@font-face { font-family: Etiket; font-weight: 700; src: url("font/Satoshi-Bold.ttf"); }
+:root { --kagit:#F4E2CF; --murekkep:#181313; --mor:#6E0DB0; --krem:#FBF4EA; --damga:#C8261E; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1920px; height:1080px; overflow:hidden; background:var(--kagit); }
+#sahne { position:absolute; inset:0; overflow:hidden; background:var(--kagit); }
+
+/* --- kart: kontur yok, kose az yuvarlak, genis yumusak golge --- */
+#kart { position:absolute; left:150px; top:170px; width:1010px; height:700px; background:var(--krem);
+  border-radius:14px;
+  box-shadow: 0 2px 3px rgba(70,40,20,.10), 0 18px 40px rgba(70,40,20,.16), 0 40px 90px rgba(70,40,20,.12); }
+#soru { position:absolute; left:70px; top:64px; font:700 64px/1.1 Rowan; color:var(--murekkep); letter-spacing:-.5px; white-space:nowrap; }
+#soru .k { display:inline-block; }
+#vurgu-kelime { position:relative; display:inline-block; }
+#kalem { position:absolute; left:-10px; bottom:2px; height:30px; width:calc(100% + 20px); z-index:-1; overflow:visible; }
+#rakam { position:absolute; left:62px; top:170px; font:700 236px/1 Rowan; color:var(--murekkep); letter-spacing:-6px;
+  font-variant-numeric: tabular-nums; }
+#alt { position:absolute; left:72px; top:432px; font:500 30px/1.3 Etiket; color:#4a3d36; }
+
+.hap { position:absolute; top:500px; height:58px; display:flex; align-items:center; gap:12px; padding:0 26px 0 18px;
+  border-radius:29px; background:var(--krem); font:700 26px Etiket; color:var(--murekkep); white-space:nowrap;
+  box-shadow: 0 1px 2px rgba(70,40,20,.12), 0 8px 18px rgba(70,40,20,.16); }
+.hap .ik { width:30px; height:30px; border-radius:50%; background:var(--mor); display:grid; place-items:center; }
+.hap .say { font-weight:500; color:#5a4b42; }
+#hap1 { left:70px; } #hap2 { left:470px; }
+
+/* kaynak seridi: koyu kucuk serit, krem mono */
+#kaynak { position:absolute; left:70px; bottom:52px; height:46px; padding:0 20px; display:flex; align-items:center;
+  background:var(--murekkep); color:var(--kagit); font:400 22px Consolas, monospace; border-radius:4px; white-space:nowrap; }
+
+/* damga */
+#damga { position:absolute; left:770px; top:150px; width:330px; height:160px; transform-origin:50% 50%; }
+
+/* maskot + iki katman golge */
+#maskot-kutu { position:absolute; left:1330px; top:150px; width:495px; height:860px; }
+#maskot { position:absolute; left:0; bottom:0; width:495px; height:860px; transform-origin:60% 100%; }
+#golge-yumusak { position:absolute; left:-150px; bottom:-30px; width:560px; height:90px; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(60,35,20,.30), rgba(60,35,20,0)); transform: skewX(-35deg); filter: blur(6px); }
+#golge-temas { position:absolute; left:110px; bottom:-14px; width:330px; height:30px; filter: blur(2px);
+  background:
+    radial-gradient(70px 13px at 75px 15px, rgba(24,19,19,.60), rgba(24,19,19,0)),
+    radial-gradient(85px 13px at 240px 15px, rgba(24,19,19,.60), rgba(24,19,19,0)),
+    radial-gradient(closest-side, rgba(24,19,19,.25), rgba(24,19,19,0)); }
+
+
+/* kose adim karti (v2e): YATAY, kare koseli, koyu; solda mor sekme ("1 ADIM"), sagda baslik + iki kisa cumle. Taraf: ADIM_TARAF sag|sol */
+#adim { position:absolute; left:150px; bottom:50px; width:624px; display:flex; border-radius:5px; background:#D2B48C; z-index:20;
+  font:500 25px/1.28 Etiket; color:var(--murekkep); isolation:isolate;
+  box-shadow: 0 2px 3px rgba(70,40,20,.18), 0 14px 28px rgba(70,40,20,.26), 0 30px 56px rgba(70,40,20,.18); }
+#adim .sekme { width:92px; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  background:#58098F; color:#FBF4EA; border-radius:5px 0 0 5px; font:700 17px Etiket; letter-spacing:2.5px; }
+#adim .sekme b { font:700 54px/1 Etiket; letter-spacing:0; }
+#adim .govde { padding:20px 28px 22px 28px; }
+#adim .bas { font:700 33px/1.15 Etiket; letter-spacing:-.2px; margin-bottom:10px; }
+#adim .bas .vrg { position:relative; display:inline-block; white-space:nowrap; }
+#adim .bas .vrg svg { position:absolute; left:-4px; bottom:3px; width:calc(100% + 8px); height:19px; z-index:-1; overflow:visible; }
+#adim p { color:#3a2e27; }
+#adim p + p { margin-top:4px; }
+
+/* sabit kagit dokusu: en ustte, hafif, kare kare degismez */
+#doku { position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.38; z-index:50; }
+</style>
+<script>window.DURATION = window.DURATION || 7;</script>
+</head>
+<body>
+<div id="sahne">
+  <div id="maskot-kutu">
+    <div id="golge-yumusak"></div>
+    <div id="golge-temas"></div>
+    <img id="maskot" src="gorsel/isaret-ince.png" alt="">
+  </div>
+
+  <div id="kart">
+    <div id="soru"><span class="k">İşin</span> <span class="k">çoğu</span> <span class="k" id="vurgu-kelime"><svg id="kalem" viewBox="0 0 400 30" preserveAspectRatio="none">
+        <defs><clipPath id="kalem-kirp"><rect id="kalem-rect" x="0" y="0" width="0" height="30"/></clipPath></defs>
+        <path clip-path="url(#kalem-kirp)" d="M4 9 C 80 5, 160 8, 240 6 S 360 9, 396 7 L 398 25 C 330 27, 250 24, 170 26 S 60 24, 2 26 Z" fill="#6E0DB0" opacity=".55"/>
+      </svg>ana oturumda</span> <span class="k">mı?</span></div>
+    <div id="rakam">%0,0</div>
+    <div id="alt">araç çağrılarının ana oturumda kalan payı</div>
+    <div class="hap" id="hap1"><span class="ik"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3" fill="#FBF4EA"/><path d="M2 15c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5z" fill="#FBF4EA"/></svg></span>ana oturum <span class="say">19.246 çağrı</span></div>
+    <div class="hap" id="hap2"><span class="ik"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="4.5" cy="6" r="2.4" fill="#FBF4EA"/><circle cx="11.5" cy="6" r="2.4" fill="#FBF4EA"/><path d="M0.5 14c0-2.6 1.8-4 4-4s4 1.4 4 4zM7.5 14c0-2.6 1.8-4 4-4s4 1.4 4 4z" fill="#FBF4EA"/></svg></span>alt ajanlar <span class="say">3.097 çağrı</span></div>
+    <div id="kaynak">Kaynak: Car Dealer Game deposu · chief_share.py ölçümü · 2026-11-23</div>
+
+    <svg id="damga" viewBox="0 0 330 160">
+      <defs>
+        <filter id="murekkep" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="g"/>
+          <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.55" result="m"/>
+          <feComposite in="SourceGraphic" in2="m" operator="in" result="d"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="b"/>
+          <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.45" result="bm"/>
+          <feComposite in="d" in2="bm" operator="in"/>
+        </filter>
+      </defs>
+      <g filter="url(#murekkep)" fill="none" stroke="#C8261E">
+        <rect x="10" y="10" width="310" height="140" rx="10" stroke-width="9"/>
+        <rect x="24" y="24" width="282" height="112" rx="5" stroke-width="3"/>
+        <text x="165" y="114" text-anchor="middle" fill="#C8261E" stroke="none"
+              style="font:700 86px Rowan; letter-spacing:8px">EVET</text>
+      </g>
+    </svg>
+  </div>
+
+  <div id="adim">
+    <div class="sekme"><b>1</b>ADIM</div>
+    <div class="govde">
+      <div class="bas">Okumayı <span class="vrg"><svg viewBox="0 0 200 17" preserveAspectRatio="none"><defs><clipPath id="adim-kirp"><rect id="adim-rect" x="0" y="0" width="0" height="17"/></clipPath></defs><path clip-path="url(#adim-kirp)" d="M3 5 C 50 2, 110 5, 160 3 S 190 5, 198 4 L 199 14 C 150 16, 100 13, 50 15 S 12 14, 2 15 Z" fill="#6E0DB0" opacity=".55"/></svg>alt ajana</span> ver</div>
+      <p>Arama, dosya okuma ve log tarama Sonnet’e gider.</p>
+      <p>Ana model yalnız karar verir.</p>
+    </div>
+  </div>
+
+  <canvas id="doku" width="1920" height="1080"></canvas>
+</div>
+
+<script>
+// ---------- sabit kagit dokusu (tohumlu, bir kez cizilir) ----------
+(function(){
+  const c = document.getElementById('doku'), x = c.getContext('2d');
+  let s = 20261125; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  // ince gren: yarim cozunurlukte uret, buyut
+  const w = 960, h = 540, o = new OffscreenCanvas(w, h), ox = o.getContext('2d');
+  const id = ox.createImageData(w, h);
+  for (let i = 0; i < w * h; i++) {
+    const n = (r() + r() + r()) / 3;           // yaklasik normal
+    const v = 255 - Math.max(0, (0.62 - n)) * 120;
+    id.data[i*4] = v; id.data[i*4+1] = v * 0.985; id.data[i*4+2] = v * 0.96; id.data[i*4+3] = 255;
+  }
+  ox.putImageData(id, 0, 0);
+  x.imageSmoothingEnabled = true; x.drawImage(o, 0, 0, 1920, 1080);
+  // birkac genis lif/leke: kagit hissi
+  for (let i = 0; i < 260; i++) {
+    x.strokeStyle = `rgba(120,80,50,${0.025 + r()*0.03})`; x.lineWidth = 0.6 + r();
+    const px = r()*1920, py = r()*1080, a = r()*Math.PI, L = 8 + r()*26;
+    x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a)*L*.5 + (r()-.5)*6, py + Math.sin(a)*L*.5 + (r()-.5)*6, px + Math.cos(a)*L, py + Math.sin(a)*L); x.stroke();
+  }
+  // kenarlara cok hafif koyulasma (vinyet degil, kagit kenari)
+  const g = x.createRadialGradient(960, 540, 500, 960, 540, 1150);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(150,110,80,0.10)');
+  x.fillStyle = g; x.fillRect(0, 0, 1920, 1080);
+})();
+
+// ---------- zaman cizelgesi ----------
+window.DURATION = 7.0;
+const ADIM_TARAF = 'sol';   // sahneye gore 'sag' ya da 'sol'
+const E = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;      // tek yumusatma egrisi
+const P = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const $ = id => document.getElementById(id);
+const kart = $('kart'), maskot = $('maskot'), mk = $('maskot-kutu'), damga = $('damga');
+const kelimeler = [...document.querySelectorAll('#soru .k')];
+const tr = v => '%' + v.toFixed(1).replace('.', ',');
+
+function cikis(t, a) { return E(P(t, a, a + 0.6)); }   // 0 -> 1 cikis
+
+window.seek = function (t) {
+  // kart girisi + cikisi
+  const ki = E(P(t, 0.0, 0.7)), ko = cikis(t, 6.25);
+  kart.style.opacity = ki * (1 - ko);
+  kart.style.transform = `translateY(${(1 - ki) * 60 - ko * 80}px) scale(${0.97 + 0.03 * ki})`;
+
+  // soru: kelime kelime
+  kelimeler.forEach((k, i) => {
+    const p = E(P(t, 0.8 + i * 0.12, 1.25 + i * 0.12));
+    k.style.opacity = p; k.style.transform = `translateY(${(1 - p) * 18}px)`;
+  });
+
+  // rakam sayar
+  const rp = E(P(t, 1.3, 2.6));
+  $('rakam').textContent = tr(86.1 * rp);
+  $('rakam').style.opacity = E(P(t, 1.2, 1.5));
+  const ap = E(P(t, 1.8, 2.3));
+  $('alt').style.opacity = ap; $('alt').style.transform = `translateY(${(1 - ap) * 14}px)`;
+
+  // mor kalem cizgisi soldan saga
+  document.getElementById('kalem-rect').setAttribute('width', 400 * E(P(t, 2.6, 3.15)));
+
+  // haplar
+  ['hap1', 'hap2'].forEach((h, i) => {
+    const p = E(P(t, 3.0 + i * 0.18, 3.45 + i * 0.18));
+    $(h).style.opacity = p; $(h).style.transform = `translateY(${(1 - p) * 22}px) scale(${0.9 + 0.1 * p})`;
+  });
+
+  // kaynak seridi soldan acilir
+  const sp = E(P(t, 3.5, 3.95));
+  $('kaynak').style.clipPath = `inset(0 ${(1 - sp) * 100}% 0 0)`;
+
+  // damga: buyukten hizla iner, kucuk sarsinti
+  // inis 0,1 sn erken baslar: ilk karelerde soluk ve sagda, "bir anda belirme" olmaz
+  const d0 = 4.3, dp = P(t, d0 - 0.1, d0 + 0.16);
+  if (t < d0 - 0.1) { damga.style.opacity = 0; }
+  else {
+    const sc = 1 + (1 - dp) * 0.5;
+    const titre = t > d0 + 0.16 && t < d0 + 0.42 ? Math.sin((t - d0) * 90) * (1 - P(t, d0 + 0.16, d0 + 0.42)) * 4 : 0;
+    damga.style.opacity = dp * dp;
+    damga.style.transform = `translateX(${(1 - dp) * 30}px) rotate(-9deg) scale(${sc}) translate(${titre}px, ${titre * 0.5}px)`;
+  }
+  if (t >= d0 + 0.16 && t < d0 + 0.4) {           // kart da hafif sarsilir
+    const k = Math.sin((t - d0) * 110) * (1 - P(t, d0 + 0.16, d0 + 0.4)) * 2.5;
+    kart.style.transform += ` translate(${k}px, ${k * 0.6}px)`;
+  }
+
+  // maskot: sagdan girer, nefes alir, saga cikar
+  const mi = E(P(t, 0.4, 1.1)), mo = cikis(t, 6.05);
+  mk.style.opacity = mi * (1 - mo);
+  mk.style.transform = `translateX(${(1 - mi) * 140 + mo * 160}px)`;
+  // nefes: yeniden ornekleme yok, tam piksel kayma (noktalar sabit izgarada kalir)
+  const nefes = Math.round(Math.sin(t * 2 * Math.PI / 3.2) * 2);
+  maskot.style.transform = `translateY(${-nefes}px)`;
+  // kose adim karti: sag dis kenardan girer (TARAF='sol' ise soldan), durur, ayni yoldan cikar; tek egri
+  const ai = E(P(t, 4.9, 5.5)), ao = E(P(t, 6.3, 6.8));
+  const gec = ai * (1 - ao);                          // 0 = ekran disi, 1 = yerinde
+  const yon = ADIM_TARAF === 'sag' ? 1 : -1;
+  $('adim').style.opacity = gec > 0 ? 1 : 0;
+  $('adim').style.transform = `translateX(${yon * (1 - gec) * 900}px)`;
+  document.getElementById('adim-rect').setAttribute('width', 200 * E(P(t, 5.6, 6.05)));
+};
+
+const imgs = [...document.images].map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = r; im.onerror = r; }));
+Promise.all([document.fonts.ready, ...imgs]).then(() => { window.seek(0); window.__ready = true; });
+</script>
+</body>
+</html>

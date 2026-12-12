@@ -1,0 +1,14 @@
+tarih_saat,sahne,asama,saniye,sonuc
+2026-12-10 21:55:23,s16,kontrol,27.3,gecti
+2026-12-10 21:56:15,s16,render,52.0,tamam
+2026-12-10 21:56:24,s16,atlandi,0.6,degismedi
+2026-12-10 21:56:57,s16,kontrol,27.5,gecti
+2026-12-10 21:57:52,s16,render,54.6,tamam
+2026-12-10 21:58:37,s17,kontrol,27.9,kaldi
+2026-12-10 21:59:04,s14,kontrol,24.7,gecti
+2026-12-10 22:00:17,s14,render,72.8,tamam
+2026-12-10 22:01:18,s16,atlandi,0.6,degismedi
+2026-12-10 22:01:53,s17,kontrol,26.7,kaldi
+2026-12-10 22:03:15,s16,kontrol,26.7,gecti
+2026-12-10 22:04:04,s16,render,48.9,tamam
+2026-12-10 22:34:28,s16,atlandi,0.6,degismedi

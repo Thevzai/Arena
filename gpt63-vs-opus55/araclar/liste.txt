@@ -1,0 +1,7 @@
+file 'C:/Users/kullanici/Documents/Kanal-Video/deneme/gpt63-vs-opus55/girdi/test4-video/parca/HD-DL-3_2022_001_0120_09330_1573086.mp4'
+file 'C:/Users/kullanici/Documents/Kanal-Video/deneme/gpt63-vs-opus55/girdi/test4-video/parca/HD-DL-3_2022_002_0417_16000_1573322.mp4'
+file 'C:/Users/kullanici/Documents/Kanal-Video/deneme/gpt63-vs-opus55/girdi/test4-video/parca/HD-DL-3_2022_013_2011_50202_1578975.mp4'
+file 'C:/Users/kullanici/Documents/Kanal-Video/deneme/gpt63-vs-opus55/girdi/test4-video/parca/HD-DL-3_2022_013_2045_03550_1578979.mp4'
+file 'C:/Users/kullanici/Documents/Kanal-Video/deneme/gpt63-vs-opus55/girdi/test4-video/parca/HD-DL-3_2022_013_2052_06422_1578981.mp4'
+file 'C:/Users/kullanici/Documents/Kanal-Video/deneme/gpt63-vs-opus55/girdi/test4-video/parca/HD-DL-3_2022_013_2055_18849_1578982.mp4'
+file 'C:/Users/kullanici/Documents/Kanal-Video/deneme/gpt63-vs-opus55/girdi/test4-video/parca/HD-DL-3_2022_015_2205_17605_1579697.mp4'

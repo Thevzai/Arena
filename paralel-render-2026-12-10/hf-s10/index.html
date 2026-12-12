@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>S10 · Neon dinliyor</title>
+<link rel="stylesheet" href="assets/ortak.css">
+<style>
+  @font-face { font-family:"Rowan"; src:url("assets/fonts/Rowan-Bold.woff2") format("woff2"); font-weight:700; font-display:block; }
+  @font-face { font-family:"Etiket"; src:url("assets/fonts/Satoshi-Medium.ttf") format("truetype"); font-weight:500; font-display:block; }
+  @font-face { font-family:"Etiket"; src:url("assets/fonts/Satoshi-Bold.ttf") format("truetype"); font-weight:700; font-display:block; }
+  @font-face { font-family:"Kaynakmono"; src:url("assets/fonts/consola.ttf") format("truetype"); font-weight:400; font-display:block; }
+
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body, #root { width:1920px; height:1080px; overflow:hidden; background:#F4E2CF; }
+  #root { position:relative; }
+  #sahne { position:absolute; inset:0; overflow:hidden; background:#F4E2CF; }
+  #tanim { position:absolute; width:0; height:0; }
+  .gz { opacity:0; visibility:hidden; }
+
+  /* zemin geçişleri: border-radius daire + scale (clip-path yok) */
+  #koyuDaire, #kagitDaire { position:absolute; left:-190px; top:-610px; width:2300px; height:2300px; border-radius:50%; transform:scale(0); }
+  #koyuDaire { background:#181313; transform:scale(1); }
+  #kagitDaire { background:#F4E2CF; z-index:30; }
+
+  #kam { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+  .sar { position:absolute; left:0; top:0; }
+
+  /* ses dalgası */
+  #sesDalga { position:absolute; left:200px; top:320px; width:1520px; height:260px; transform-origin:760px 130px; }
+  .eks { position:absolute; top:592px; font:400 28px Kaynakmono; color:rgba(251,244,234,.6); white-space:nowrap; }
+  #eks0 { left:200px; }
+  #eks1 { left:1600px; width:120px; text-align:right; }
+  #oynat { position:absolute; left:0; top:310px; width:6px; height:280px; background:#FBF4EA; border-radius:3px; }
+  .halka { position:absolute; top:436px; width:28px; height:28px; border-radius:50%; border:4px solid #FBF4EA; background:#181313; }
+  .igne { position:absolute; width:44px; display:flex; flex-direction:column; align-items:center; }
+  .no { display:block; width:44px; height:44px; border-radius:50%; background:#6E0DB0; color:#FBF4EA; font:700 28px/44px Etiket; text-align:center; flex:none; }
+  .igne i { display:block; width:4px; background:#6E0DB0; border-radius:2px; margin-top:-2px; }
+  .fis { height:86px; width:380px; display:flex; align-items:center; gap:12px; padding:0 16px; white-space:nowrap; }
+  .fis .no { width:40px; height:40px; line-height:40px; }
+  .zm { font:400 28px Kaynakmono; color:#181313; white-space:nowrap; }
+  .ad { font:700 28px Etiket; color:#181313; }
+
+  /* kartlar ve yazılar */
+  .cizimKart { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+  .kartYazi { font:700 30px Etiket; color:#181313; white-space:nowrap; }
+  .kucuk { font:500 30px Etiket; color:#5a4b42; white-space:nowrap; }
+  .buyuk { font:700 72px/1.1 Rowan; color:#181313; white-space:nowrap; letter-spacing:-1px; }
+  .hap { font-size:28px; }
+  .madde { position:absolute; left:40px; right:40px; height:76px; display:flex; align-items:center; gap:20px; font:700 56px/1 Rowan; color:#181313; white-space:nowrap; }
+  .halkaMini { display:block; width:22px; height:22px; border:4px solid #181313; border-radius:50%; flex:none; }
+  .cip { margin-left:auto; background:#181313; color:#FBF4EA; font:700 28px Etiket; padding:8px 18px; border-radius:24px; }
+  .isKart { width:230px; height:84px; display:flex; align-items:center; gap:14px; padding:0 22px; font:700 34px Etiket; color:#181313; white-space:nowrap; }
+  .ciz { position:absolute; left:0; top:0; }
+  .ciz path, .cizgi { fill:none; stroke:#181313; stroke-width:10; stroke-linecap:round; stroke-dasharray:1 2; stroke-dashoffset:1; opacity:0; }
+  .karala { position:absolute; left:-30px; top:-8px; width:calc(100% + 60px); height:110%; }
+  .karala path { fill:none; stroke:#C8261E; stroke-width:9; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 2; stroke-dashoffset:1; opacity:0; }
+  .tikSvg { position:absolute; right:-24px; top:-24px; }
+  .tikSvg path { fill:none; stroke:#6E0DB0; stroke-width:11; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1 2; stroke-dashoffset:1; opacity:0; }
+  #mikIc { transform-origin:50% 50%; }
+
+  #satirIc { position:absolute; left:48px; top:36px; font:700 48px/1.2 Rowan; color:#181313; white-space:nowrap; }
+  #neonNot { left:0; top:0; width:200px; height:64px; display:flex; align-items:center; gap:12px; padding-left:28px; transform-origin:0 0; }
+  .sekme { position:absolute; left:0; top:0; bottom:0; width:10px; background:#6E0DB0; border-radius:14px 0 0 14px; }
+  #notNokta { position:absolute; left:60px; top:27px; display:flex; gap:10px; }
+  #notNokta i { display:block; width:10px; height:10px; border-radius:50%; background:#181313; }
+  #notHop { display:block; width:36px; height:36px; }
+
+  .damga { position:absolute; transform-origin:50% 50%; opacity:0; }
+  #silgi { position:absolute; left:-3800px; top:-700px; width:3400px; height:2480px; background:#181313; border-right:12px dotted #FBF4EA; transform-origin:50% 50%; z-index:6; }
+  .para { position:absolute; width:110px; height:110px; }
+  .kuralSatir { position:absolute; left:0; right:0; display:flex; align-items:center; justify-content:center; gap:24px; font:700 60px/1.1 Rowan; color:#181313; white-space:nowrap; letter-spacing:-1px; }
+
+  #neon { position:absolute; left:0; top:0; width:200px; height:200px; transform-origin:100px 100px; z-index:8; }
+  #balon { position:absolute; left:0; top:0; width:96px; height:96px; border-radius:50%; background:#FBF4EA; color:#181313; font:700 64px/96px Rowan; text-align:center; z-index:9; }
+
+  /* başlık katmanı (kamera dışında) */
+  #ust { position:absolute; inset:0; z-index:20; pointer-events:none; }
+  .bas { position:absolute; left:0; top:112px; width:1920px; text-align:center; font:700 88px/1.1 Rowan; color:#FBF4EA; white-space:nowrap; letter-spacing:-1px; transform-origin:960px 0; }
+  .isk { position:relative; display:inline-block; z-index:0; }
+  .kalem { position:absolute; left:-8px; right:-8px; bottom:4px; height:11px; background:#6E0DB0; transform-origin:left center; transform:scaleX(0);
+    clip-path:polygon(0 35%, 100% 0, 99% 100%, 1% 80%); z-index:-1; }
+  #kaynak { position:absolute; left:200px; top:920px; font:400 28px Kaynakmono; color:rgba(251,244,234,.6); white-space:nowrap; }
+
+  /* kapanış (kâğıt) */
+  #sonKat { position:absolute; inset:0; z-index:31; }
+  #sonNeon { position:absolute; left:880px; top:250px; width:160px; height:160px; }
+  .sonYazi { position:absolute; left:0; width:1920px; text-align:center; font:700 110px/1.1 Rowan; color:#181313; white-space:nowrap; letter-spacing:-1px; }
+  #kose { right:96px; top:96px; z-index:35; }
+</style>
+</head>
+<body>
+<svg id="tanim" width="0" height="0"><defs>
+  <pattern id="nokta" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="#181313"/></pattern>
+</defs></svg>
+
+<div id="root" data-composition-id="main" data-start="0" data-duration="62.08" data-width="1920" data-height="1080">
+  <audio id="ses" class="clip" src="assets/ses/s10.wav" data-start="0" data-duration="62.08" data-volume="1" data-track-index="10"></audio>
+  <audio id="sfx-1"  class="clip" src="assets/sfx/whoosh-slow-soft.wav"    data-start="0.30"  data-duration="1.2" data-volume="0.35" data-track-index="11"></audio>
+  <audio id="sfx-2"  class="clip" src="assets/sfx/swish-soft.wav"          data-start="1.86"  data-duration="0.6" data-volume="0.3"  data-track-index="12"></audio>
+  <audio id="sfx-3"  class="clip" src="assets/sfx/boom-hit-soft.wav"       data-start="2.92"  data-duration="0.9" data-volume="0.35" data-track-index="13"></audio>
+  <audio id="sfx-4"  class="clip" src="assets/sfx/whoosh-medium-soft.wav"  data-start="7.56"  data-duration="0.8" data-volume="0.3"  data-track-index="14"></audio>
+  <audio id="sfx-5"  class="clip" src="assets/sfx/impact-medium-soft.wav"  data-start="11.46" data-duration="0.6" data-volume="0.3"  data-track-index="11"></audio>
+  <audio id="sfx-6"  class="clip" src="assets/sfx/whoosh-fast-medium.wav"  data-start="14.58" data-duration="0.6" data-volume="0.3"  data-track-index="12"></audio>
+  <audio id="sfx-7"  class="clip" src="assets/sfx/impact-medium-firm.wav"  data-start="15.40" data-duration="0.6" data-volume="0.4"  data-track-index="13"></audio>
+  <audio id="sfx-8"  class="clip" src="assets/sfx/impact-light-hard.wav"   data-start="16.50" data-duration="0.4" data-volume="0.3"  data-track-index="14"></audio>
+  <audio id="sfx-9"  class="clip" src="assets/sfx/impact-light-hard.wav"   data-start="18.06" data-duration="0.4" data-volume="0.3"  data-track-index="11"></audio>
+  <audio id="sfx-10" class="clip" src="assets/sfx/impact-light-hard.wav"   data-start="19.90" data-duration="0.4" data-volume="0.3"  data-track-index="12"></audio>
+  <audio id="sfx-11" class="clip" src="assets/sfx/impact-light-hard.wav"   data-start="20.94" data-duration="0.4" data-volume="0.3"  data-track-index="13"></audio>
+  <audio id="sfx-12" class="clip" src="assets/sfx/impact-light-hard.wav"   data-start="21.64" data-duration="0.4" data-volume="0.3"  data-track-index="14"></audio>
+  <audio id="sfx-13" class="clip" src="assets/sfx/impact-light-hard.wav"   data-start="22.62" data-duration="0.4" data-volume="0.3"  data-track-index="11"></audio>
+  <audio id="sfx-14" class="clip" src="assets/sfx/impact-light-hard.wav"   data-start="23.14" data-duration="0.4" data-volume="0.3"  data-track-index="12"></audio>
+  <audio id="sfx-15" class="clip" src="assets/sfx/impact-light-hard.wav"   data-start="23.70" data-duration="0.4" data-volume="0.3"  data-track-index="13"></audio>
+  <audio id="sfx-16" class="clip" src="assets/sfx/swish-soft.wav"          data-start="26.42" data-duration="0.6" data-volume="0.3"  data-track-index="14"></audio>
+  <audio id="sfx-17" class="clip" src="assets/sfx/impact-medium-soft.wav"  data-start="27.50" data-duration="0.6" data-volume="0.3"  data-track-index="11"></audio>
+  <audio id="sfx-18" class="clip" src="assets/sfx/whoosh-medium-soft.wav"  data-start="33.37" data-duration="0.8" data-volume="0.3"  data-track-index="12"></audio>
+  <audio id="sfx-19" class="clip" src="assets/sfx/swish-soft.wav"          data-start="36.01" data-duration="0.35" data-volume="0.3" data-track-index="13"></audio>
+  <audio id="sfx-20" class="clip" src="assets/sfx/swish-soft.wav"          data-start="36.37" data-duration="0.6" data-volume="0.3"  data-track-index="14"></audio>
+  <audio id="sfx-21" class="clip" src="assets/sfx/impact-heavy-firm.wav"   data-start="41.36" data-duration="0.5" data-volume="0.4"  data-track-index="11"></audio>
+  <audio id="sfx-22" class="clip" src="assets/sfx/whoosh-fast-medium.wav"  data-start="41.91" data-duration="0.6" data-volume="0.35" data-track-index="12"></audio>
+  <audio id="sfx-23" class="clip" src="assets/sfx/whoosh-medium-soft.wav"  data-start="45.15" data-duration="0.8" data-volume="0.3"  data-track-index="13"></audio>
+  <audio id="sfx-24" class="clip" src="assets/sfx/props-page-turn.wav"     data-start="48.37" data-duration="0.8" data-volume="0.3"  data-track-index="14"></audio>
+  <audio id="sfx-25" class="clip" src="assets/sfx/impact-medium-firm.wav"  data-start="51.15" data-duration="0.6" data-volume="0.35" data-track-index="11"></audio>
+  <audio id="sfx-26" class="clip" src="assets/sfx/impact-light-hard.wav"   data-start="54.30" data-duration="0.4" data-volume="0.3"  data-track-index="12"></audio>
+  <audio id="sfx-27" class="clip" src="assets/sfx/impact-heavy-firm.wav"   data-start="55.40" data-duration="0.8" data-volume="0.4"  data-track-index="13"></audio>
+  <audio id="sfx-28" class="clip" src="assets/sfx/whoosh-slow-soft.wav"    data-start="57.95" data-duration="1.2" data-volume="0.35" data-track-index="14"></audio>
+
+  <div id="sahne">
+    <div id="koyuDaire"></div>
+
+    <div id="kam">
+      <!-- ses dalgası ve Neon'un işaretleri -->
+      <canvas id="sesDalga" width="1520" height="260"></canvas>
+      <div id="eks0" class="eks gz">0:00</div>
+      <div id="eks1" class="eks gz">0:49</div>
+      <div id="oynat" class="gz"></div>
+      <div id="halkalar" class="sar"></div>
+      <div id="igneler" class="sar"></div>
+      <div id="fisler" class="sar"></div>
+
+      <!-- A: kötü mikrofon, benim kulağım -->
+      <div id="mik" class="kart cizimKart gz" style="left:300px;top:620px;width:260px;height:300px">
+        <svg id="mikIc" viewBox="0 0 200 220" width="170" height="187">
+          <path d="M48 96 V106 C48 150 152 150 152 106 V96" fill="none" stroke="#181313" stroke-width="7" stroke-linecap="round"/>
+          <path d="M100 146 V188 M66 194 H134" fill="none" stroke="#181313" stroke-width="7" stroke-linecap="round"/>
+          <rect x="64" y="14" width="72" height="116" rx="36" fill="#FBF4EA" stroke="#181313" stroke-width="7"/>
+          <path d="M104 20 C124 24 132 40 132 60 V96 C132 112 122 124 104 126 Z" fill="url(#nokta)"/>
+          <path d="M70 52 H130 M68 74 H132 M70 96 H130" stroke="#181313" stroke-width="4" stroke-linecap="round"/>
+          <path id="catlak" class="cizgi" pathLength="1" style="stroke-width:4.5" d="M86 18 L98 42 L84 60 L104 82 L90 106 L100 126"/>
+        </svg>
+        <div class="kartYazi">kötü mikrofon</div>
+      </div>
+      <div id="kulak1" class="kart cizimKart gz" style="left:740px;top:620px;width:260px;height:300px">
+        <div class="kartYazi">kulak</div>
+        <svg class="tikSvg" viewBox="0 0 90 90" width="90" height="90"><path id="tik1p" pathLength="1" d="M14 48 L36 70 L78 20"/></svg>
+      </div>
+
+      <!-- C: ölçüm aracı yok, tuzak liste -->
+      <div id="arac" class="kart gz" style="left:200px;top:640px;width:620px;height:280px">
+        <svg viewBox="0 0 220 200" width="230" height="209" style="position:absolute;left:30px;top:36px">
+          <rect x="10" y="16" width="200" height="168" rx="20" fill="#FBF4EA" stroke="#181313" stroke-width="6"/>
+          <path d="M44 132 A68 68 0 0 1 176 132" fill="none" stroke="#181313" stroke-width="5" stroke-linecap="round"/>
+          <path d="M52 104 L62 110 M76 80 L82 90 M110 68 V80 M144 80 L138 90 M168 104 L158 110" stroke="#181313" stroke-width="5" stroke-linecap="round"/>
+          <path d="M110 136 L150 84" stroke="#181313" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="110" cy="136" r="10" fill="#181313"/>
+          <rect x="26" y="152" width="168" height="18" rx="6" fill="url(#nokta)"/>
+        </svg>
+        <div class="kartYazi" style="position:absolute;left:290px;top:112px;font-size:40px">ölçüm aracı</div>
+        <svg id="aracCiz" class="ciz" viewBox="0 0 620 280" width="620" height="280"><path pathLength="1" d="M70 50 L550 230"/><path pathLength="1" d="M550 50 L70 230"/></svg>
+      </div>
+      <div id="liste" class="kart gz" style="left:1000px;top:640px;width:720px;height:280px">
+        <div class="kucuk" style="position:absolute;left:40px;top:24px">listede</div>
+        <div id="mad1" class="madde gz" style="top:84px"><i class="halkaMini"></i>uğultu<span id="yok1" class="cip gz">olmayan</span></div>
+        <div id="mad2" class="madde gz" style="top:170px"><i class="halkaMini"></i>bozulma<span id="yok2" class="cip gz">olmayan</span></div>
+      </div>
+      <div id="tuzak" class="hap gz" style="left:330px;top:296px"><span class="ik"></span>tuzağa düşmedi</div>
+
+      <!-- D: efekt yerini Neon seçiyor -->
+      <div id="satir" class="kart gz" style="left:160px;top:500px;width:1600px;height:220px">
+        <div id="satirIc"><span class="k">bazen</span> <span class="k">ses</span> <span id="hedef" class="k isk">kalınlaşıyor,<i id="k8" class="kalem"></i></span> <span class="k">kötü</span> <span class="k">bir</span> <span class="k">mikrofona</span> <span class="k">dönmüş</span> <span class="k">gibi</span></div>
+      </div>
+      <div id="neonNot" class="kart gz"><i class="sekme"></i><span id="notNokta"><i></i><i></i><i></i></span><span id="notHop" class="gz"></span><span id="notSn" class="zm gz">0:03</span></div>
+      <div id="isMetin" class="kart isKart gz" style="left:300px;top:770px">metin</div>
+      <div id="isSes" class="kart isKart gz" style="left:600px;top:770px">ses</div>
+      <div id="kulak2" class="kart cizimKart gz" style="left:200px;top:760px;width:170px;height:190px"></div>
+      <div id="damgaOnay" class="damga" style="left:1290px;top:650px"></div>
+
+      <!-- D2: görüntü + ses birlikte -->
+      <div id="film" class="kart cizimKart gz" style="left:220px;top:430px;width:400px;height:280px">
+        <svg viewBox="0 0 240 170" width="240" height="170">
+          <rect x="8" y="8" width="224" height="154" rx="12" fill="#FBF4EA" stroke="#181313" stroke-width="6"/>
+          <path d="M30 22 h14 M62 22 h14 M94 22 h14 M126 22 h14 M158 22 h14 M190 22 h14 M30 148 h14 M62 148 h14 M94 148 h14 M126 148 h14 M158 148 h14 M190 148 h14" stroke="#181313" stroke-width="8" stroke-linecap="round"/>
+          <rect x="28" y="38" width="184" height="94" rx="6" fill="#FBF4EA" stroke="#181313" stroke-width="5"/>
+          <path d="M40 124 L88 76 L116 104 L146 82 L200 124 Z" fill="url(#nokta)" stroke="#181313" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="172" cy="62" r="12" fill="#FBF4EA" stroke="#181313" stroke-width="5"/>
+        </svg>
+        <div class="kartYazi">görüntü</div>
+      </div>
+      <div id="mini" class="kart cizimKart gz" style="left:1300px;top:430px;width:400px;height:280px">
+        <canvas id="miniDalga" width="320" height="150" style="width:320px;height:150px"></canvas>
+        <div class="kartYazi">ses</div>
+      </div>
+      <div id="ayri" class="kart gz" style="left:660px;top:770px;width:600px;height:120px;display:flex;align-items:center;justify-content:center;gap:18px;font:700 38px Etiket;color:#181313;white-space:nowrap">
+        <span>ayrı ses dosyası</span>
+        <svg class="ciz" viewBox="0 0 600 120" width="600" height="120"><path id="ayriCiz" pathLength="1" d="M30 100 L570 20"/></svg>
+      </div>
+
+      <!-- E: bir kez yanıldı -->
+      <div id="kartA" class="kart cizimKart gz" style="left:560px;top:400px;width:520px;height:300px">
+        <div class="kucuk">söylenen</div><div class="buyuk">Koyu çizgi</div>
+      </div>
+      <div id="kartB" class="kart cizimKart gz" style="left:1180px;top:400px;width:520px;height:300px">
+        <div class="kucuk">Neon duydu</div>
+        <div class="buyuk" style="position:relative">Boyu çizgi<svg class="karala" viewBox="0 0 460 120" preserveAspectRatio="none"><path id="karalaP" pathLength="1" d="M8 74 C40 30 62 104 96 52 C124 14 140 104 176 50 C204 12 226 100 262 48 C292 10 312 98 348 50 C378 14 400 92 452 44"/></svg></div>
+      </div>
+      <div id="isYeni" class="kart isKart gz" style="left:1240px;top:760px;width:340px">yeniden üret</div>
+      <div id="para0" class="para gz" style="left:880px;top:760px"></div>
+      <div id="para1" class="para gz" style="left:1000px;top:760px"></div>
+      <div id="para2" class="para gz" style="left:1120px;top:760px"></div>
+      <div id="bosaCip" class="hap gz" style="left:1260px;top:786px"><span class="ik"></span>boşa para</div>
+
+      <div id="kural" class="kart gz" data-layout-allow-occlusion="true" data-layout-allow-overlap="true" style="left:460px;top:290px;width:1000px;height:460px">
+        <div id="kr1" class="kuralSatir gz" style="top:90px"><span>kulağım onaylamadan</span></div>
+        <div id="kr2" class="kuralSatir gz" data-layout-allow-occlusion="true" data-layout-allow-overlap="true" style="top:260px;font-size:84px"><span>yeniden üretim <span class="isk">yok<i id="k9" class="kalem"></i></span></span></div>
+      </div>
+      <div id="damgaKural" class="damga" style="left:1180px;top:222px"></div>
+
+      <div id="silgi" class="gz"></div>
+      <div id="neon" class="gz"></div>
+      <div id="balon" class="gz">?</div>
+    </div>
+
+    <div id="ust">
+      <div id="b1" class="bas"><span id="b1a" class="k" style="opacity:0">yalnız</span> <span id="b1b" class="k isk" style="opacity:0">ses<i id="k1" class="kalem"></i></span></div>
+      <div id="b2" class="bas gz">önceki videodan</div>
+      <div id="b3" class="bas gz"><span class="isk" style="width:0.62em;text-align:center"><span id="b3a" class="k">8</span><span id="b3b" class="k" style="position:absolute;left:0;top:0;width:100%;opacity:0">?</span></span> gizli kusur</div>
+      <div id="b4" class="bas gz">11 dakika dinledi</div>
+      <div id="b5" class="bas gz"><span class="isk">8 / 8<i id="k5" class="kalem"></i></span> buldu</div>
+      <div id="b6" class="bas gz">saniyeler neredeyse <span class="isk">tam<i id="k6" class="kalem"></i></span></div>
+      <div id="b7" class="bas gz">doğrudan dinledi</div>
+      <div id="b8" class="bas gz">efekti Neon seçiyor</div>
+      <div id="b9" class="bas gz">neden rahat?</div>
+      <div id="b10" class="bas gz">bir kez yanıldı</div>
+      <div id="kaynak" class="gz">Kaynak: Neon'un dinleme cevabı</div>
+    </div>
+
+    <div id="kagitDaire"></div>
+    <div id="sonKat">
+      <div id="sonNeon" class="gz"></div>
+      <div id="son1" class="sonYazi gz" style="top:450px">kendi yaptığı</div>
+      <div id="son2" class="sonYazi gz" data-layout-allow-occlusion="true" data-layout-allow-overlap="true" style="top:592px"><span class="isk">nasıl<i id="k10" class="kalem"></i></span> görünüyor?</div>
+    </div>
+    <div id="kose" class="hap gz"><span class="ik"></span>Neon dinliyor</div>
+    <canvas id="doku" width="1920" height="1080"></canvas>
+  </div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="assets/ortak.js"></script>
+<script>window.__oncekiAnahtar = new Set(Object.keys(window));</script>
+<script src="assets/dalga.js"></script>
+<script>
+(function () {
+  "use strict";
+  const O = window.Ortak, E = O.E, P = O.P, EP = O.EP, $ = O.$;
+
+  // ---- tüm zamanlar (sahne saniyesi; kelime başı − ~0.1 s) ----
+  const C = {
+    son: 62.08,
+    koyu: 0.30,        // "Şimdi" → koyu zemin dairesi
+    yalniz: 0.68,      // "yalnız"
+    ses: 1.20,         // "ses."
+    sesKalem: 1.40,    // "ses." altı mor kalem
+    dalga: 1.86,       // "Seslendirmede" → dalga çizilir
+    kalin: 2.92,       // "kalınlaşıyor"
+    mik: 3.76,         // "kötü (bir mikrofona)"
+    donmus: 4.50,      // "dönmüş"
+    ben: 5.48,         // "Ben (bunu kulakla)"
+    yakala: 6.12,      // "yakalıyorum"
+    neon: 6.76,        // "Neon (duyuyor mu?)"
+    mu: 7.24,          // "mu?"
+    onceki: 7.56,      // "Önceki videomdan"
+    kirkDokuz: 8.40,   // "49 (saniyelik)"
+    sekizKusur: 10.86, // "8 (kusur)"
+    gomdum: 11.46,     // "gömdüm"
+    kac: 12.18,        // "kaç (tane)"
+    soyle: 12.88,      // "söylemedim"
+    onBir: 13.90,      // "11 (dakika)"
+    dinledi: 14.58,    // "dinledi"
+    sekiz: 15.40,      // "8'ini"
+    buldu: 16.02,      // "buldu"
+    // "Kalınlaşan" · "kabul" · "davul" · "müzik" · "kopma" · "tık" · "yankı" · "hızlanan"
+    isaret: [16.50, 18.06, 19.90, 20.94, 21.64, 22.62, 23.14, 23.70],
+    saniye: 24.72,     // "Saniyeleri"
+    tam: 25.64,        // "tam"
+    busefer: 26.42,    // "Bu (sefer)"
+    olcum: 26.98,      // "ölçüm (aracı)"
+    yazmadi: 27.50,    // "yazmadı"
+    dogrudan: 28.12,   // "Doğrudan (dinledi)"
+    liste: 29.08,      // "listeye"
+    ugultu: 29.86,     // "uğultuya"
+    bozulma: 30.64,    // "bozulmaya"
+    olmayan: 31.52,    // "olmayan (kusurlara)"
+    dusmedi: 32.40,    // "düşmedi"
+    efekt: 33.37,      // "Efektin"
+    oturacak: 34.11,   // "oturacağını"
+    sectir: 35.21,     // "seçtiriyorum"
+    metin: 36.01,      // "Metin"
+    sesGit: 36.37,     // "ses (gidiyor)"
+    soyluyor: 37.11,   // "O (söylüyor)"
+    kelime: 37.81,     // "Hangi (kelimede)"
+    hangiSes: 38.77,   // "hangi (ses)"
+    kacinci: 39.41,    // "kaçıncı (saniyede)"
+    dinleyip: 40.37,   // "Sonra (bir kez dinleyip)"
+    onay: 41.36,       // "onaylıyorum" damga teması
+    neden: 41.91,      // "Neden" → çapraz silme
+    cunku: 42.87,      // "Çünkü (Neon)"
+    goruntu: 43.59,    // "videoyu (görüntüsüyle)"
+    sesiyle: 44.77,    // "sesiyle"
+    birlikte: 45.15,   // "birlikte"
+    ayrica: 46.17,     // "Sesi ayrıca"
+    vermem: 47.05,     // "vermem (gerekmiyor)"
+    yanildi: 48.37,    // "Bir kez (yanıldı)"
+    koyuCizgi: 49.49,  // "Koyu (çizgiyi)"
+    boyu: 50.63,       // "boyu (çizgi)"
+    duydu: 51.15,      // "duydu"
+    yeniden: 52.30,    // "yeniden (ürettirseydim)"
+    bosa: 53.75,       // "boşa"
+    bosaYazi: 54.07,   // "para (harcayacaktım)"
+    kural: 54.85,      // "O yüzden (kural basit)"
+    damga: 55.40,      // "kural" damga teması
+    kulagim: 55.87,    // "kulağım (onaylamadan)"
+    uretim: 56.77,     // "yeniden üretim"
+    yok: 57.55,        // "yok"
+    peki: 57.95,       // "Peki" → kâğıt dairesi
+    iyi: 58.60,        // "bu kadar iyi (görüyorsa)"
+    kendi: 59.67,      // "kendi (yaptığı)"
+    nasil: 60.51,      // "nasıl (görünüyor?)"
+    kapanis: 61.45     // "görünüyor?" bitti (61.35) → düz kâğıda dön
+  };
+  const HARD = C.neden + 0.45;   // silme paneli ekranı tamamen örttü
+
+  // Neon'un 8 kusur türü (seslendirmedeki sırayla); saniyeler cevap-dinleme.md'den okunur
+  const TURLER = [
+    { ad: "kalın ses",       re: /kal[ıi]n|boğuk|bogu|mikrofon|thick|muffl/ },
+    { ad: "kesik “kabul”",   re: /kabul/ },
+    { ad: "davul",           re: /davul|drum/ },
+    { ad: "müzik",           re: /müzik|muzik|music/ },
+    { ad: "kopma",           re: /kopma|kopuk|kesinti|dropout|drop-out|boşluk|gap/ },
+    { ad: "tık",             re: /(^|[^a-zçğıöşü])tık|klik|click/ },
+    { ad: "yankı",           re: /yankı|yanki|echo|reverb/ },
+    { ad: "hızlanma",        re: /hızlan|hizlan|hız|speed|fast/ }
+  ];
+
+  // ---- mürekkep çizimleri ----
+  const NEON_SVG = w => `<svg viewBox="0 0 200 200" width="${w}" height="${w}">
+    <rect x="8" y="8" width="184" height="184" rx="36" fill="#FBF4EA" stroke="#6E0DB0" stroke-width="10"/>
+    <image href="assets/img/gemini-resmi.png" x="35" y="35" width="130" height="130"/></svg>`;
+  const KULAK_SVG = (w, h) => `<svg viewBox="0 0 200 240" width="${w}" height="${h}">
+    <path d="M66 206 C34 200 44 160 58 140 C34 104 46 34 112 26 C176 18 194 96 162 136 C146 156 138 168 134 190 C128 226 92 230 66 206 Z" fill="#FBF4EA" stroke="#181313" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M88 96 C88 58 148 54 148 100 C148 128 120 132 118 156" fill="none" stroke="#181313" stroke-width="6" stroke-linecap="round"/>
+    <path d="M104 112 C104 92 128 92 128 108" fill="none" stroke="#181313" stroke-width="5" stroke-linecap="round"/>
+    <path d="M140 160 C150 142 168 128 170 118 C168 150 156 176 140 186 Z" fill="url(#nokta)"/>
+    <path d="M60 150 C52 170 54 190 72 200 C62 186 62 168 60 150 Z" fill="url(#nokta)"/></svg>`;
+  const HOP = w => `<svg viewBox="0 0 48 48" width="${w}" height="${w}"><path d="M6 18 H15 L27 8 V40 L15 30 H6 Z" fill="#181313" stroke="#181313" stroke-width="3" stroke-linejoin="round"/><path d="M33 17 Q38 24 33 31 M38 11 Q47 24 38 37" fill="none" stroke="#181313" stroke-width="4" stroke-linecap="round"/></svg>`;
+  const BELGE = w => `<svg viewBox="0 0 48 48" width="${w}" height="${w}"><path d="M10 4 H30 L40 14 V44 H10 Z" fill="#FBF4EA" stroke="#181313" stroke-width="4" stroke-linejoin="round"/><path d="M17 22 H33 M17 29 H33 M17 36 H27" stroke="#181313" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+  const PARA = `<svg viewBox="0 0 110 110" width="110" height="110"><circle cx="55" cy="55" r="48" fill="#FBF4EA" stroke="#181313" stroke-width="6"/><circle cx="55" cy="55" r="32" fill="none" stroke="#181313" stroke-width="4"/><path d="M55 23 A32 32 0 0 1 55 87 A22 32 0 0 0 55 23 Z" fill="url(#nokta)"/></svg>`;
+
+  $("neon").innerHTML = NEON_SVG(200);
+  $("sonNeon").innerHTML = NEON_SVG(160);
+  $("kulak1").insertAdjacentHTML("afterbegin", KULAK_SVG(160, 192));
+  $("kulak2").innerHTML = KULAK_SVG(120, 144);
+  $("kr1").insertAdjacentHTML("afterbegin", KULAK_SVG(80, 96));
+  $("isMetin").insertAdjacentHTML("afterbegin", BELGE(44));
+  $("isYeni").insertAdjacentHTML("afterbegin", BELGE(44));
+  $("isSes").insertAdjacentHTML("afterbegin", HOP(44));
+  $("ayri").insertAdjacentHTML("afterbegin", HOP(48));
+  $("notHop").innerHTML = HOP(36);
+  for (let i = 0; i < 3; i++) $("para" + i).innerHTML = PARA;
+
+  // ---- veri: dalga tepeleri + Neon'un saniyeleri ----
+  const VERI = { tepe: null, sure: 49, isaret: null };
+
+  function diziBul(v, derin) {
+    derin = derin || 0;
+    if (v == null || derin > 3 || typeof v === "function") return null;
+    if ((Array.isArray(v) || ArrayBuffer.isView(v)) && v.length >= 50) {
+      if (typeof v[0] === "number") return Array.from(v);
+      if (Array.isArray(v[0]) && typeof v[0][0] === "number") return Array.from(v, x => Math.max(Math.abs(x[0]), Math.abs(x[1] || 0)));
+    }
+    if (typeof v === "object" && !Array.isArray(v) && !(v instanceof Node)) {
+      for (const k of Object.keys(v)) { let a = null; try { a = diziBul(v[k], derin + 1); } catch (e) {} if (a) return a; }
+    }
+    return null;
+  }
+  function sureBul(v) {
+    if (!v || typeof v !== "object") return null;
+    for (const k of Object.keys(v)) {
+      if (/s[uü]re|duration|saniye|^sn$|uzunluk/i.test(k) && typeof v[k] === "number" && v[k] > 20 && v[k] < 120) return v[k];
+    }
+    return null;
+  }
+  function wavTepe(buf) {
+    const d = new DataView(buf); if (d.byteLength < 44) return null;
+    const id4 = p => String.fromCharCode(d.getUint8(p), d.getUint8(p + 1), d.getUint8(p + 2), d.getUint8(p + 3));
+    if (id4(0) !== "RIFF" || id4(8) !== "WAVE") return null;
+    let p = 12, fmt = null, bas = 0, boy = 0;
+    while (p + 8 <= d.byteLength) {
+      const id = id4(p), n = d.getUint32(p + 4, true);
+      if (id === "fmt ") {
+        fmt = { tur: d.getUint16(p + 8, true), kanal: d.getUint16(p + 10, true), oran: d.getUint32(p + 12, true), bit: d.getUint16(p + 22, true) };
+        if (fmt.tur === 0xFFFE && n >= 26) fmt.tur = d.getUint16(p + 32, true);
+      } else if (id === "data") { bas = p + 8; boy = Math.min(n, d.byteLength - bas); break; }
+      p += 8 + n + (n & 1);
+    }
+    if (!fmt || !boy || !fmt.oran) return null;
+    const bps = fmt.bit >> 3, adim = bps * fmt.kanal, kare = Math.floor(boy / adim); if (!kare) return null;
+    const oku = fmt.tur === 3 ? (q => d.getFloat32(q, true))
+      : bps === 2 ? (q => d.getInt16(q, true) / 32768)
+      : bps === 3 ? (q => { let v = d.getUint8(q) | (d.getUint8(q + 1) << 8) | (d.getUint8(q + 2) << 16); if (v & 0x800000) v -= 0x1000000; return v / 8388608; })
+      : bps === 4 ? (q => d.getInt32(q, true) / 2147483648)
+      : (q => (d.getUint8(q) - 128) / 128);
+    const M = 1000, out = new Array(M).fill(0);
+    for (let i = 0; i < kare; i++) {
+      const v = Math.abs(oku(bas + i * adim)), b = Math.min(M - 1, Math.floor(i * M / kare));
+      if (v > out[b]) out[b] = v;
+    }
+    return { tepe: out, sure: kare / fmt.oran };
+  }
+  function isaretCoz(md) {
+    const re = /(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?/;
+    const ad = [];
+    md.split(/\r?\n/).forEach(s => {
+      const m = s.match(re); if (!m) return;
+      const sn = (+m[1]) * 60 + (+m[2]) + (m[3] ? +("0." + m[3]) : 0);
+      if (sn <= 60) ad.push({ ham: m[0], sn: sn, metin: s.toLocaleLowerCase("tr") });
+    });
+    if (!ad.length) return null;
+    const out = new Array(8).fill(null), used = new Set();
+    for (const i of [1, 2, 3, 5, 6, 7, 4, 0]) {
+      const j = ad.findIndex((a, k) => !used.has(k) && TURLER[i].re.test(a.metin));
+      if (j >= 0) { out[i] = ad[j]; used.add(j); }
+    }
+    if (ad.length === 8 && out.every(v => !v)) ad.forEach((a, k) => { out[k] = a; });
+    return out;
+  }
+  async function veriYukle() {
+    const adaylar = [];
+    const isimler = [() => DALGA, () => dalga, () => Dalga, () => DALGA_TEPE, () => dalgaTepe, () => TEPELER, () => tepeler,
+                     () => PEAKS, () => peaks, () => WAVEFORM, () => waveform, () => SES_DALGA];
+    for (const f of isimler) { try { const v = f(); if (v != null) adaylar.push(v); } catch (e) {} }
+    try {
+      const once = window.__oncekiAnahtar || new Set();
+      Object.keys(window).forEach(k => { if (!once.has(k)) { try { const v = window[k]; if (v && typeof v === "object" && !(v instanceof Node)) adaylar.push(v); } catch (e) {} } });
+    } catch (e) {}
+    for (const v of adaylar) { const a = diziBul(v); if (a) { VERI.tepe = a; const s = sureBul(v); if (s) VERI.sure = s; break; } }
+    if (!VERI.tepe) {
+      try { const r = await fetch("assets/klip/ses.wav"); if (r.ok) { const w = wavTepe(await r.arrayBuffer()); if (w) { VERI.tepe = w.tepe; VERI.sure = w.sure; } } } catch (e) {}
+    }
+    try { const r = await fetch("assets/img/cevap-dinleme.md"); if (r.ok) VERI.isaret = isaretCoz(await r.text()); } catch (e) {}
+  }
+  function ornekle(A, N) {
+    const L = A.length, out = []; let mx = 0;
+    for (let i = 0; i < N; i++) {
+      const s = Math.floor(i * L / N), e = Math.max(s + 1, Math.floor((i + 1) * L / N)); let m = 0;
+      for (let k = s; k < e && k < L; k++) { const v = Math.abs(+A[k] || 0); if (v > m) m = v; }
+      out.push(m); if (m > mx) mx = m;
+    }
+    return out.map(v => mx > 0 ? Math.max(0.04, Math.pow(v / mx, 0.75)) : 0.1);
+  }
+
+  // ---- hazırlık ----
+  let HAZIR = false, TEPE = [], FRAC = [], ZM = [], NOTH = { x: 0, y: 0 }, DCTX = null;
+  const HALKA = [], IGNE = [], FIS = [];
+  function hazirla() {
+    let ham = VERI.tepe;
+    if (!ham) { // son çare: tohumlu yer tutucu (gerçek dalga okunamadı)
+      const r = O.tohum(1010); ham = [];
+      for (let i = 0; i < 400; i++) { const z = 0.55 + 0.45 * Math.sin(i * 0.21) * Math.sin(i * 0.047 + 1); ham.push(Math.max(0.05, (0.3 + 0.7 * r()) * Math.abs(z))); }
+    }
+    TEPE = ornekle(ham, 190);
+    const sure = VERI.sure || 49;
+    for (let i = 0; i < 8; i++) {
+      const m = VERI.isaret && VERI.isaret[i];
+      FRAC[i] = m ? Math.min(0.99, Math.max(0.01, m.sn / sure)) : (i + 0.5) / 8;
+    }
+    const rank = []; FRAC.map((f, i) => [f, i]).sort((a, b) => a[0] - b[0]).forEach((q, r) => { rank[q[1]] = r; });
+    let hs = "", gs = "", fs = "";
+    for (let i = 0; i < 8; i++) {
+      const x = 200 + FRAC[i] * 1520, top = rank[i] % 2 ? 222 : 272, m = VERI.isaret && VERI.isaret[i];
+      hs += `<div class="halka gz" id="halka${i}" style="left:${x - 14}px"></div>`;
+      gs += `<div class="igne gz" id="igne${i}" style="left:${x - 22}px;top:${top}px"><span class="no">${i + 1}</span><i style="height:${580 - top - 42}px"></i></div>`;
+      const fx = 170 + (i % 4) * 400, fy = 668 + Math.floor(i / 4) * 104;
+      fs += `<div class="kart fis gz" id="fis${i}" style="left:${fx}px;top:${fy}px"><span class="no">${i + 1}</span>${m ? `<span class="zm">${m.ham}</span>` : ""}<span class="ad">${TURLER[i].ad}</span></div>`;
+    }
+    $("halkalar").innerHTML = hs; $("igneler").innerHTML = gs; $("fisler").innerHTML = fs;
+    for (let i = 0; i < 8; i++) { HALKA[i] = $("halka" + i); IGNE[i] = $("igne" + i); FIS[i] = $("fis" + i); }
+
+    const h = $("hedef"), ic = $("satirIc");
+    NOTH.x = 160 + ic.offsetLeft + h.offsetLeft;
+    NOTH.y = 500 + ic.offsetTop + h.offsetTop + h.offsetHeight + 16;
+
+    ZM = [
+      [C.kalin, C.kalin + 1.0, 200 + FRAC[0] * 1520, 450, 1.05],   // "kalınlaşıyor"
+      [C.saniye, C.saniye + 1.25, 960, 200, 1.06],                 // "Saniyeleri … tam" (iğne numaraları başlığın altında kalsın)
+      [C.duydu - 0.05, C.duydu + 0.85, 1440, 550, 1.12]            // "duydu"
+    ];
+
+    DCTX = $("sesDalga").getContext("2d");
+    const mc = $("miniDalga").getContext("2d"), mt = ornekle(TEPE, 64);
+    mc.clearRect(0, 0, 320, 150); mc.strokeStyle = "#181313"; mc.lineCap = "round"; mc.lineWidth = 2.6; mc.beginPath();
+    for (let i = 0; i < 64; i++) { const x = (i + 0.5) * 5, hh = Math.max(4, mt[i] * 136); mc.moveTo(x, 75 - hh / 2); mc.lineTo(x, 75 + hh / 2); }
+    mc.stroke();
+
+    $("damgaOnay").innerHTML = O.damgaSVG("ONAY", 420, 140, 72);
+    $("damgaKural").innerHTML = O.damgaSVG("KURAL", 400, 130, 70);
+    HAZIR = true;
+  }
+
+  // ---- yardımcılar ----
+  function goster(el, o) { el.style.opacity = o < 0.001 ? 0 : o; el.style.visibility = o < 0.001 ? "hidden" : "visible"; }
+  function vis(el, t, a, b, o) {
+    o = o || {};
+    const d = o.d || 0.45, c = o.c || 0.4, dy = o.dy == null ? 24 : o.dy, ex = o.ex == null ? -14 : o.ex, s0 = o.s0 == null ? 1 : o.s0;
+    const pi = EP(t, a, a + d), po = b == null ? 0 : EP(t, b, b + c), op = pi * (1 - po);
+    goster(el, op);
+    el.style.transform = `translate(0px,${(1 - pi) * dy + po * ex}px) scale(${s0 + (1 - s0) * pi})`;
+    return op;
+  }
+  function ciz(path, t, a, d) { const p = EP(t, a, a + (d || 0.45)); path.style.strokeDashoffset = 1 - p; path.style.opacity = p > 0 ? 1 : 0; }
+  function kalem(id, t, a) { $(id).style.transform = `scaleX(${EP(t, a, a + 0.5)})`; }
+  function kel(el, t, a) { const p = EP(t, a, a + 0.4); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 20}px)`; }
+
+  // Neon rozeti: konum anahtarları [t, x, y, ölçek]
+  const NK = [[0, 1350, 790, 1], [C.onceki, 1350, 790, 1], [C.onceki + 0.75, 240, 190, 0.7], [C.sectir, 240, 190, 0.7],
+              [C.sectir + 0.75, 1580, 840, 1], [C.cunku, 1580, 840, 1], [C.cunku + 0.8, 960, 560, 1.5],
+              [C.yanildi, 960, 560, 1.5], [C.yanildi + 0.75, 330, 560, 1.1], [99, 330, 560, 1.1]];
+  function neonAt(t) {
+    for (let i = 0; i < NK.length - 1; i++) {
+      const a = NK[i], b = NK[i + 1];
+      if (t >= a[0] && t < b[0]) { const p = EP(t, a[0], b[0]); return [a[1] + (b[1] - a[1]) * p, a[2] + (b[2] - a[2]) * p, a[3] + (b[3] - a[3]) * p]; }
+    }
+    const z = NK[NK.length - 1]; return [z[1], z[2], z[3]];
+  }
+  const PULS = [C.dogrudan, C.sesGit + 0.9, C.birlikte + 0.65];
+
+  // ---- dalga çizimi ----
+  function dalgaCiz(t) {
+    const x = DCTX, W = 1520, H = 260, N = TEPE.length, bw = W / N, lw = bw * 0.56;
+    x.clearRect(0, 0, W, H);
+    const kal = EP(t, C.kalin, C.kalin + 0.35) * (1 - EP(t, C.kalin + 1.5, C.kalin + 2.0));
+    const boy = new Float32Array(N), vur = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const f = (i + 0.5) / N, g = EP(t, C.dalga + f * 0.9, C.dalga + f * 0.9 + 0.35);
+      if (g <= 0) continue;
+      let v = 0; const d0 = Math.abs(f - FRAC[0]);
+      if (d0 < 0.035) v = kal * (1 - d0 / 0.035);
+      const kalinlik = 1 + 0.6 * v;
+      for (let j = 0; j < 8; j++) {
+        const c = C.isaret[j];
+        if (t > c && t < c + 1) { const dj = Math.abs(f - FRAC[j]); if (dj < 0.018) v = Math.max(v, Math.sin(Math.PI * P(t, c, c + 1)) * (1 - dj / 0.018)); }
+      }
+      vur[i] = v; boy[i] = Math.min(H - lw * 1.3, Math.max(5, TEPE[i] * (H - 24) * kalinlik)) * g;
+    }
+    x.lineCap = "round";
+    for (let pass = 0; pass < 2; pass++) {
+      x.strokeStyle = pass ? "#6E0DB0" : "rgba(251,244,234,0.9)"; x.lineWidth = pass ? lw * 1.25 : lw;
+      x.beginPath();
+      for (let i = 0; i < N; i++) {
+        if (boy[i] <= 0) continue;
+        if ((vur[i] > 0.25) !== (pass === 1)) continue;
+        const cx = (i + 0.5) * bw, h = Math.max(lw, boy[i]);
+        x.moveTo(cx, H / 2 - h / 2 + lw / 2); x.lineTo(cx, H / 2 + h / 2 - lw / 2);
+      }
+      x.stroke();
+    }
+  }
+
+  // ---- bölümler ----
+  function kamera(t) {
+    const KB = [0, 14, 26.4, 33.4, 41.9, 48.4, 57.95, 62.08];
+    let zd = 1;
+    for (let i = 0; i < KB.length - 1; i++) if (t >= KB[i] && t < KB[i + 1]) { zd = 1 + 0.03 * Math.sin(Math.PI * (t - KB[i]) / (KB[i + 1] - KB[i])); break; }
+    let zk = 0, Z = null;
+    for (const z of ZM) { const k = EP(t, z[0], z[0] + 0.8) * (1 - EP(t, z[1], z[1] + 0.8)); if (k > zk) { zk = k; Z = z; } }
+    const ze = Z ? 1 + (Z[4] - 1) * zk : 1, cx = Z ? Z[2] : 960, cy = Z ? Z[3] : 540;
+    $("kam").style.transform = `translate(${960 * (1 - zd)}px,${540 * (1 - zd)}px) scale(${zd}) translate(${cx * (1 - ze)}px,${cy * (1 - ze)}px) scale(${ze})`;
+  }
+
+  function basliklar(t) {
+    const b1 = $("b1"), m = EP(t, C.dalga, C.dalga + 0.8), po = EP(t, C.onceki - 0.25, C.onceki - 0.03);
+    goster(b1, 1 - po);
+    b1.style.transform = `translateY(${(1 - m) * 350 - po * 14}px) scale(${1.7 - 0.7 * m})`;
+    kel($("b1a"), t, C.yalniz); kel($("b1b"), t, C.ses); kalem("k1", t, C.sesKalem);
+    const HB = [["b2", C.onceki, C.sekizKusur], ["b3", C.sekizKusur, C.onBir], ["b4", C.onBir, C.sekiz], ["b5", C.sekiz, C.saniye],
+                ["b6", C.saniye, C.dogrudan], ["b7", C.dogrudan, C.efekt], ["b8", C.efekt, C.neden], ["b9", C.neden + 0.45, C.yanildi],
+                ["b10", C.yanildi, C.kural]];
+    HB.forEach(q => vis($(q[0]), t, q[1], q[2] - 0.25, { c: 0.22 }));
+    const f = EP(t, C.kac, C.kac + 0.4);
+    $("b3a").style.opacity = 1 - f; $("b3a").style.transform = `translateY(${-f * 30}px)`;
+    $("b3b").style.opacity = f; $("b3b").style.transform = `translateY(${(1 - f) * 30}px)`;
+    kalem("k5", t, C.buldu); kalem("k6", t, C.tam);
+    vis($("kaynak"), t, C.isaret[0] - 0.1, C.saniye - 0.6, { dy: 12, c: 0.3 });   // 8 çip yakınlaşmadan önce söner
+  }
+
+  function dalgaBolumu(t) {
+    const cv = $("sesDalga"), dk = EP(t, C.efekt, C.efekt + 0.7);
+    goster(cv, t < HARD ? 1 : 0);
+    cv.style.transform = `translateY(${-95 * dk}px) scale(${1 - 0.08 * dk},${1 - 0.3 * dk})`;
+    if (t < HARD) dalgaCiz(t);
+    vis($("eks0"), t, C.kirkDokuz, C.efekt, { c: 0.3, dy: 12 });
+    vis($("eks1"), t, C.kirkDokuz, C.efekt, { c: 0.3, dy: 12 });
+    $("eks1").textContent = "0:" + String(Math.round(49 * EP(t, C.kirkDokuz, C.kirkDokuz + 0.7))).padStart(2, "0");
+    const oy = $("oynat"), pp = EP(t, C.dinledi, C.dinledi + 0.9);
+    goster(oy, EP(t, C.dinledi, C.dinledi + 0.12) * (1 - EP(t, C.dinledi + 0.8, C.dinledi + 1.0)));
+    oy.style.transform = `translateX(${200 + pp * 1520 - 3}px)`;
+    for (let i = 0; i < 8; i++) {
+      const c = C.isaret[i];
+      const hi = EP(t, C.gomdum + i * 0.06, C.gomdum + i * 0.06 + 0.45), ho = EP(t, c, c + 0.25);
+      goster(HALKA[i], hi * (1 - ho)); HALKA[i].style.transform = `translateY(${(1 - hi) * -140}px)`;
+      const gi = EP(t, c, c + 0.4), go = EP(t, C.efekt, C.efekt + 0.4);
+      goster(IGNE[i], gi * (1 - go)); IGNE[i].style.transform = `translateY(${(1 - gi) * -70}px)`;
+      const fi = EP(t, c + 0.08, c + 0.5), fo = EP(t, C.busefer + i * 0.03, C.busefer + i * 0.03 + 0.4);
+      goster(FIS[i], fi * (1 - fo)); FIS[i].style.transform = `translateY(${(1 - fi) * 24 + fo * 40}px)`;
+    }
+  }
+
+  function bolumA(t) {
+    vis($("mik"), t, C.mik, C.onceki);
+    $("mikIc").style.transform = `rotate(${-8 + O.sars(t, C.donmus, 0.45, 5)}deg)`;
+    ciz($("catlak"), t, C.donmus, 0.35);
+    vis($("kulak1"), t, C.ben, C.onceki);
+    ciz($("tik1p"), t, C.yakala, 0.4);
+  }
+
+  function bolumC(t) {
+    vis($("arac"), t, C.olcum, C.efekt - 0.1);
+    const ac = $("aracCiz").querySelectorAll("path");
+    ciz(ac[0], t, C.yazmadi, 0.3); ciz(ac[1], t, C.yazmadi + 0.18, 0.3);
+    vis($("liste"), t, C.liste, C.efekt - 0.1);
+    vis($("mad1"), t, C.ugultu, null); vis($("mad2"), t, C.bozulma, null);
+    vis($("yok1"), t, C.olmayan, null, { s0: 0.6, dy: 0 }); vis($("yok2"), t, C.olmayan + 0.12, null, { s0: 0.6, dy: 0 });
+    vis($("tuzak"), t, C.dusmedi, C.efekt - 0.1);
+  }
+
+  function isUc(el, t, a, sx, sy, tx, ty) {
+    const fi = EP(t, a, a + 0.25), p = EP(t, a + 0.25, a + 0.95), fo = EP(t, a + 0.75, a + 0.95);
+    goster(el, fi * (1 - fo));
+    el.style.transform = `translate(${(tx - sx) * p}px,${(ty - sy) * p - Math.sin(Math.PI * p) * 120 + (1 - fi) * 20}px) scale(${1 - 0.75 * p})`;
+  }
+
+  function bolumD(t) {
+    vis($("satir"), t, C.oturacak - 0.1, HARD, { c: 0.02 });
+    O.kelime($("satirIc"), t, C.oturacak, 0.07, 0.4);
+    kalem("k8", t, C.kelime);
+    isUc($("isMetin"), t, C.metin, 415, 812, 1580, 840);
+    isUc($("isSes"), t, C.sesGit, 715, 812, 1580, 840);
+    const nn = $("neonNot"), np = EP(t, C.soyluyor, C.soyluyor + 0.7), sx = 1480, sy = 808;
+    goster(nn, EP(t, C.soyluyor, C.soyluyor + 0.2) * (t < HARD ? 1 : 0));
+    nn.style.transform = `translate(${sx + (NOTH.x - sx) * np}px,${sy + (NOTH.y - sy) * np - Math.sin(Math.PI * np) * 140}px) scale(${0.35 + 0.65 * np})`;
+    goster($("notNokta"), 1 - EP(t, C.hangiSes, C.hangiSes + 0.3));
+    vis($("notHop"), t, C.hangiSes, null, { dy: 10, s0: 0.5 });
+    vis($("notSn"), t, C.kacinci, null, { dy: 10, s0: 0.5 });   // "kalınlaşıyor" bu sahnede 3.02 s → 0:03
+    vis($("kulak2"), t, C.dinleyip, HARD, { c: 0.02 });
+    const dO = $("damgaOnay"); O.damgaBas(dO, t, C.onay, -8); if (t >= HARD) dO.style.opacity = 0;
+    const sg = $("silgi"), sp = EP(t, C.neden, C.neden + 0.5);
+    goster(sg, t >= C.neden && t < C.neden + 0.5 ? 1 : 0);
+    sg.style.transform = `translateX(${sp * 2900}px) rotate(12deg)`;
+  }
+
+  function kartUc(el, t, a, cx, cy) {
+    const fi = EP(t, a, a + 0.45), p = EP(t, C.birlikte, C.birlikte + 0.7), fo = EP(t, C.birlikte + 0.45, C.birlikte + 0.7);
+    goster(el, fi * (1 - fo));
+    el.style.transform = `translate(${(960 - cx) * p}px,${(1 - fi) * 24 + (560 - cy) * p}px) scale(${1 - 0.8 * p})`;
+  }
+
+  function bolumD2(t) {
+    kartUc($("film"), t, C.goruntu, 420, 570);
+    kartUc($("mini"), t, C.sesiyle, 1500, 570);
+    vis($("ayri"), t, C.ayrica, C.yanildi - 0.2);
+    ciz($("ayriCiz"), t, C.vermem, 0.35);
+  }
+
+  function bolumE(t) {
+    vis($("kartA"), t, C.koyuCizgi, C.kural);
+    vis($("kartB"), t, C.boyu, C.kural);
+    ciz($("karalaP"), t, C.duydu, 0.45);
+    const iy = $("isYeni"), yi = EP(t, C.yeniden, C.yeniden + 0.35), yp = EP(t, C.yeniden + 0.5, C.yeniden + 1.2), yo = EP(t, C.yeniden + 0.9, C.yeniden + 1.2);
+    goster(iy, yi * (1 - yo));
+    iy.style.transform = `translate(${yp * 560}px,${(1 - yi) * 24 - Math.sin(Math.PI * yp) * 60}px) rotate(${yp * 8}deg)`;
+    for (let i = 0; i < 3; i++) {
+      const a = C.bosa + i * 0.1, p = EP(t, a, a + 0.55), el = $("para" + i);
+      goster(el, P(t, a, a + 0.12) * (1 - EP(t, C.kural, C.kural + 0.35)));
+      el.style.transform = `translateY(${(1 - p) * -420 + O.sars(t, a + 0.55, 0.25, 4)}px) rotate(${(1 - p) * -40 + i * 12}deg)`;
+    }
+    vis($("bosaCip"), t, C.bosaYazi, C.kural, { c: 0.35 });
+    vis($("kural"), t, C.kural + 0.1, null);
+    vis($("kr1"), t, C.kulagim, null);
+    vis($("kr2"), t, C.uretim, null);
+    kalem("k9", t, C.yok);
+    O.damgaBas($("damgaKural"), t, C.damga, -10);
+  }
+
+  function neonBolum(t) {
+    const q = neonAt(t), el = $("neon");
+    let pul = 1; for (const a of PULS) pul *= 1 + 0.12 * Math.sin(Math.PI * P(t, a, a + 0.5));
+    const pi = EP(t, C.neon, C.neon + 0.45), po = EP(t, C.kural, C.kural + 0.4);
+    goster(el, pi * (1 - po));
+    el.style.transform = `translate(${q[0] - 100}px,${q[1] - 100 + (1 - pi) * 24}px) scale(${q[2] * pul})`;
+    const bl = $("balon");
+    const ob = Math.max(EP(t, C.mu, C.mu + 0.3) * (1 - EP(t, C.onceki - 0.05, C.onceki + 0.2)),
+                        EP(t, C.soyle, C.soyle + 0.3) * (1 - EP(t, C.onBir - 0.15, C.onBir + 0.1)));
+    goster(bl, ob);
+    bl.style.transform = `translate(${q[0] + 150 * q[2] - 48}px,${q[1] - 60 * q[2] - 48}px) scale(${0.6 + 0.4 * ob})`;
+  }
+
+  function sonBolum(t) {
+    $("koyuDaire").style.transform = "scale(1)";   // zemin baştan koyu (S9 koyu bitiyor, kâğıt parlaması olmasın)
+    $("kagitDaire").style.transform = `scale(${EP(t, C.peki, C.peki + 0.8)})`;
+    vis($("sonNeon"), t, C.iyi, C.kapanis, { c: 0.5 });
+    vis($("son1"), t, C.kendi, C.kapanis, { c: 0.5 });
+    vis($("son2"), t, C.nasil - 0.1, C.kapanis, { c: 0.5 });
+    kalem("k10", t, C.nasil + 0.05);
+    vis($("kose"), t, 0.2, C.kapanis, { c: 0.5, dy: 12 });
+  }
+
+  window.seek = function (t) {
+    if (!HAZIR) return;
+    t = Math.max(0, Math.min(C.son, t));
+    kamera(t);
+    basliklar(t);
+    dalgaBolumu(t);
+    bolumA(t);
+    bolumC(t);
+    bolumD(t);
+    bolumD2(t);
+    bolumE(t);
+    neonBolum(t);
+    sonBolum(t);
+  };
+
+  Promise.all([document.fonts.ready, veriYukle().catch(() => {})]).then(() => {
+    hazirla();
+    O.doku();
+    window.seek(0);
+    const tl = gsap.timeline({ paused: true });
+    tl.to({ v: 0 }, { v: 1, duration: C.son, ease: "none", onUpdate() { window.seek(tl.time()); } }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Blender'da tek bir ağacın dalına asılmış, ona tutunan bir maymun sahnesi yap. Orman yok; sahnede yalnız bu ağaç ve maymun var. Maymunun ağırlığı dala binsin: kollar gerilsin, dal hafifçe eğilsin, tutuş inandırıcı olsun.
+
+Modelleme, malzeme, ışık, kamera ve arka plan tamamen senin hayal gücüne kalmış. Her şeyi Blender içinde prosedürel ya da modelleyerek kendin üret; dışarıdan hazır model, doku ya da HDRI indirme. Bitince sahneyi 1920x1080 render al, .blend dosyasını ve render'ı kaydet. Önce nasıl kuracağını birkaç satırla anlat, sonra yap; ara render'lara bakıp düzeltmeye devam et.
+
+Blender şurada kurulu: C:\Program Files\Blender Foundation\Blender 5.3\blender.exe (arka planda python betiğiyle çalıştırabilirsin). Dosyaları bu klasöre kaydet.

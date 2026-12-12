@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>S9 · Neon izliyor</title>
+<!--
+  S9 · 72.62 s · koyu zemin · köşe yazısı: Neon izliyor
+  Notlar / eksik varlıklar:
+  - Codex rozeti (#codexK) OpenAI simgesiyle (assets/img/openai.svg) #neonK biçiminde gösteriliyor.
+  - sahne.mp4 içindeki 8 hatanın kare/zaman konumları brief'te yok: hatalar video üstünde uydurma yerlere çizilmedi,
+    sağdaki 1-8 hata ızgarasında el çizimi dairelerle tek tek işaretleniyor; yalnız seste geçen 3 hata adıyla etiketli.
+  - Neon'un "video planı sıkıcı" notu ve 08 analizindeki iki notun video zamanı brief'te yok: zaman damgası gösterilmedi.
+  - 08-retention-egri.json biçimi bilinmiyor: [[t,v]], [{t,v}], {noktalar:[...]}, {t:[...],v:[...]} ve {"0":v} biçimleri okunuyor;
+    t saniye, v yüzde (0-1 ise ×100). Yüklenemezse assets/egri.js'in tanımladığı global veri deneniyor.
+-->
+<link rel="stylesheet" href="assets/ortak.css">
+<style>
+  @font-face { font-family: "Rowan"; src: url("assets/fonts/Rowan-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+  @font-face { font-family: "Etiket"; src: url("assets/fonts/Satoshi-Medium.ttf") format("truetype"); font-weight: 500; font-display: block; }
+  @font-face { font-family: "Etiket"; src: url("assets/fonts/Satoshi-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+  @font-face { font-family: "Kaynakmono"; src: url("assets/fonts/consola.ttf") format("truetype"); font-weight: 400; font-display: block; }
+
+  * { box-sizing: border-box; }
+  html, body, #root { width: 1920px; height: 1080px; margin: 0; overflow: hidden; background: #F4E2CF; font-family: "Etiket"; }
+  #root { position: relative; }
+  #koyuDaire { position: absolute; left: -190px; top: -610px; width: 2300px; height: 2300px; border-radius: 50%; background: #181313; transform: scale(0); }
+  #kam, #zum { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #kam { transform-origin: 960px 540px; }
+  .grp { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .ab { position: absolute; opacity: 0; visibility: hidden; white-space: nowrap; }
+  .dmg { position: absolute; opacity: 0; }
+  svg.tam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  .r { font-family: "Rowan"; font-weight: 700; line-height: 1; letter-spacing: -1px; }
+  .e { font-family: "Etiket"; font-weight: 700; line-height: 1.15; }
+  .m { font-family: "Kaynakmono"; font-weight: 400; }
+  .km { color: #FBF4EA; } .ks { color: rgba(251,244,234,.62); } .ink { color: #181313; } .so { color: #5a4b42; } .mo { color: #6E0DB0; }
+  .vurgu { position: relative; display: inline-block; z-index: 0; }
+  .kalem { position: absolute; left: -6px; right: -6px; bottom: -2px; height: 11px; background: #6E0DB0; z-index: -1;
+    transform-origin: left center; transform: skewX(-14deg) scaleX(0); }
+  .not { background: #FBF4EA; border-radius: 12px; padding: 16px 26px 20px; color: #181313;
+    box-shadow: 0 2px 4px rgba(0,0,0,.30), 0 18px 40px rgba(0,0,0,.35); }
+  .satir { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+  .hap { font-size: 30px; height: 60px; }
+  .hap .ik { width: 40px; height: 40px; color: #FBF4EA; font: 700 28px "Etiket"; }
+  .vkart { background: #FBF4EA; border-radius: 14px; padding: 16px; box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 24px 60px rgba(0,0,0,.4); }
+  .vkart video { display: block; background: #181313; object-fit: cover; }
+  .cubuk { transform-box: fill-box; transform-origin: center; transform: scaleY(0); }
+  .madde { display: flex; align-items: center; gap: 18px; }
+  #silme { position: absolute; left: 0; top: -200px; width: 3000px; height: 1480px; background: #181313; z-index: 40;
+    border-left: 10px dotted rgba(251,244,234,.75); border-right: 10px dotted rgba(251,244,234,.75); opacity: 0; visibility: hidden; }
+  #kose { right: 96px; top: 96px; display: flex; align-items: center; gap: 12px; font: 700 30px "Etiket"; color: #FBF4EA; z-index: 45; }
+  #kose i { width: 14px; height: 14px; border-radius: 50%; background: #6E0DB0; display: block; }
+  #neonK, #codexK { position: absolute; left: 0; top: 0; width: 300px; height: 200px; transform-origin: 150px 100px; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="72.62" data-width="1920" data-height="1080">
+  <audio id="ses" class="clip" src="assets/ses/s9.wav" data-start="0" data-duration="72.62" data-volume="1" data-track-index="10"></audio>
+  <audio id="sfx-1" class="clip" src="assets/sfx/whoosh-medium-soft.wav" data-start="0.05" data-duration="0.8" data-volume="0.35" data-track-index="11"></audio>
+  <audio id="sfx-2" class="clip" src="assets/sfx/swish-soft.wav" data-start="6.32" data-duration="0.5" data-volume="0.35" data-track-index="12"></audio>
+  <audio id="sfx-3" class="clip" src="assets/sfx/impact-light-hard.wav" data-start="13.80" data-duration="0.4" data-volume="0.3" data-track-index="13"></audio>
+  <audio id="sfx-4" class="clip" src="assets/sfx/impact-light-hard.wav" data-start="18.14" data-duration="0.4" data-volume="0.3" data-track-index="14"></audio>
+  <audio id="sfx-5" class="clip" src="assets/sfx/whoosh-fast-medium.wav" data-start="33.40" data-duration="0.7" data-volume="0.4" data-track-index="11"></audio>
+  <audio id="sfx-6" class="clip" src="assets/sfx/impact-medium-soft.wav" data-start="43.45" data-duration="0.5" data-volume="0.35" data-track-index="12"></audio>
+  <audio id="sfx-7" class="clip" src="assets/sfx/whoosh-slow-soft.wav" data-start="45.90" data-duration="1.0" data-volume="0.3" data-track-index="13"></audio>
+  <audio id="sfx-8" class="clip" src="assets/sfx/impact-heavy-firm.wav" data-start="51.26" data-duration="0.6" data-volume="0.4" data-track-index="14"></audio>
+  <audio id="sfx-9" class="clip" src="assets/sfx/whoosh-medium-soft.wav" data-start="54.20" data-duration="0.8" data-volume="0.3" data-track-index="11"></audio>
+  <audio id="sfx-10" class="clip" src="assets/sfx/props-page-turn.wav" data-start="60.78" data-duration="0.8" data-volume="0.35" data-track-index="12"></audio>
+  <audio id="sfx-11" class="clip" src="assets/sfx/impact-medium-firm.wav" data-start="66.40" data-duration="0.5" data-volume="0.4" data-track-index="13"></audio>
+  <audio id="sfx-12" class="clip" src="assets/sfx/swish-soft.wav" data-start="67.16" data-duration="0.5" data-volume="0.3" data-track-index="14"></audio>
+
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <pattern id="nokta" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.8" fill="#181313"/></pattern>
+    <pattern id="noktaK" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#FBF4EA"/></pattern>
+  </defs></svg>
+
+  <div id="koyuDaire"></div>
+
+  <div id="kam"><div id="zum">
+
+    <!-- ===== A · göz + kulak ===== -->
+    <div id="grpA" class="grp">
+      <svg id="serit" class="ab" style="left:470px;top:596px;overflow:visible" width="440" height="128" viewBox="0 0 440 128"></svg>
+      <svg id="dalga" class="ab" style="left:1010px;top:596px;overflow:visible" width="440" height="128" viewBox="0 0 440 128"></svg>
+      <div id="arti" class="ab r km" style="left:910px;top:614px;width:100px;text-align:center;font-size:80px">+</div>
+      <div id="kareYazi" class="ab r km" style="left:470px;top:752px;width:440px;text-align:center;font-size:60px"><span class="vurgu">kareler<i class="kalem" id="k-kare"></i></span></div>
+      <div id="sesYazi" class="ab r km" style="left:1010px;top:752px;width:440px;text-align:center;font-size:60px"><span class="vurgu">ses<i class="kalem" id="k-ses"></i></span></div>
+    </div>
+
+    <!-- ===== B + C · 08 ilk dakika, Neon notları, gerçek eğri ===== -->
+    <div id="grpBC" class="grp">
+      <div id="vid1" class="ab vkart" style="left:120px;top:128px">
+        <video id="v1" class="clip" muted playsinline src="assets/klip/08-ilk60.mp4" data-start="4.96" data-duration="16.6" data-media-start="0" data-playback-rate="1" style="width:1148px;height:646px"></video>
+      </div>
+      <div id="isKart" class="ab kart e ink" style="left:0;top:0;width:260px;height:72px;display:flex;align-items:center;justify-content:center;font-size:30px">08 · ilk 1 dk</div>
+      <div id="soru1" class="ab not r" style="left:1340px;top:380px;font-size:46px">nerede <span class="vurgu">sıkılır?<i class="kalem" id="k-s1"></i></span></div>
+      <div id="soru2" class="ab not r" style="left:1340px;top:500px;font-size:46px">nerede <span class="vurgu">ters?<i class="kalem" id="k-s2"></i></span></div>
+      <div id="sureHap" class="ab hap" style="left:1340px;top:630px"><span class="ik"></span>&lt; 2 dk</div>
+
+      <div id="not1" class="ab not" style="left:1368px;top:360px;width:448px">
+        <div class="satir"><span class="e so" style="font-size:28px">ilk bulgu</span><span id="not1z" class="m mo" style="font-size:30px;display:inline-block">0:05</span></div>
+        <div id="not1a" class="e so" style="font-size:30px;margin-top:6px">ana sayfa izleyicisi</div>
+        <div id="not1b" class="r" style="font-size:52px;margin-top:10px;display:inline-block"><span class="vurgu">neyin %70'i?<i class="kalem" id="k-not1"></i></span></div>
+      </div>
+      <div id="not2" class="ab not" style="left:1368px;top:590px;width:448px">
+        <div class="satir"><span class="r" style="font-size:46px">“yapay zeka”</span><span id="not2z" class="m mo" style="font-size:30px;display:inline-block">0:19</span></div>
+        <div id="not2b" class="e so" style="font-size:32px;margin-top:10px">ilk 19 sn: <span class="vurgu ink">yok<i class="kalem" id="k-not2"></i></span></div>
+      </div>
+
+      <div id="hakli" class="ab r km" style="left:120px;width:1180px;text-align:center;top:400px;font-size:130px">Haklı mı?</div>
+      <div id="egriBaslik" class="ab e ks" style="left:136px;top:150px;font-size:34px">gerçek izleyici eğrisi</div>
+
+      <div id="not3" class="ab not" style="left:1368px;top:380px;width:448px">
+        <div class="e so" style="font-size:28px">Neon'un tahmini</div>
+        <div id="not3a" class="r" style="font-size:50px;margin-top:8px">video planı</div>
+        <div id="not3b" class="e ink" style="font-size:40px;margin-top:8px;position:relative;display:inline-block"><span class="vurgu">sıkıcı<i class="kalem" id="k-not3"></i></span>
+          <svg width="180" height="60" viewBox="0 0 180 60" style="position:absolute;left:-18px;top:-4px;overflow:visible"><path id="cizikYol" d="M6 31 C38 27 82 34 124 29" fill="none" stroke="#C8261E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div id="dikHap" class="ab hap" style="left:1368px;top:600px"><span class="ik"></span>eğri dikleşmiyor</div>
+      <div id="tahminHap" class="ab hap" style="left:1368px;top:690px"><span class="ik"></span>tahmin: iyi</div>
+      <div id="sonSoz" class="ab r km" style="left:1368px;top:792px;font-size:56px">son söz: <span class="vurgu">veri<i class="kalem" id="k-son"></i></span></div>
+    </div>
+
+    <!-- ===== eğri / zaman çizgisi (B, C, E paylaşır) ===== -->
+    <svg id="plotSvg" class="tam" viewBox="0 0 1920 1080">
+      <g id="plot">
+        <g id="ygrid" style="opacity:0"></g>
+        <path id="egriDolgu" fill="url(#noktaK)" style="opacity:0"/>
+        <path id="egriYol" fill="none" stroke="#FBF4EA" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" style="opacity:0"/>
+        <path id="egriTamDolgu" fill="url(#noktaK)" style="opacity:0"/>
+        <path id="egriTam" fill="none" stroke="#FBF4EA" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" style="opacity:0"/>
+        <path id="eksenX" d="M136 870 L1284 870" fill="none" stroke="#FBF4EA" stroke-width="4" stroke-linecap="round" style="opacity:0"/>
+        <text id="t00" x="136" y="914" fill="rgba(251,244,234,.6)" style="font:400 28px Kaynakmono;opacity:0">0:00</text>
+        <text id="t60" x="1284" y="914" text-anchor="end" fill="rgba(251,244,234,.6)" style="font:400 28px Kaynakmono;opacity:0">1:00</text>
+        <text id="tSonE" x="1284" y="914" text-anchor="end" fill="rgba(251,244,234,.6)" style="font:400 28px Kaynakmono;opacity:0"></text>
+        <g id="gBC">
+          <rect id="golge19" x="136" y="862" width="10" height="16" fill="#FBF4EA" opacity=".3"/>
+          <g id="oynat" style="opacity:0"><line x1="0" y1="846" x2="0" y2="894" stroke="#FBF4EA" stroke-width="3"/><circle cx="0" cy="870" r="9" fill="#6E0DB0"/></g>
+          <path id="dik5" fill="none" stroke="#FBF4EA" stroke-width="3" stroke-linecap="round" style="opacity:0"/>
+          <path id="dik19" fill="none" stroke="#FBF4EA" stroke-width="3" stroke-linecap="round" style="opacity:0"/>
+          <g id="pin1" style="opacity:0"><rect id="pin1r" y="808" width="86" height="40" rx="6" fill="#FBF4EA"/><line id="pin1l" y1="848" y2="870" stroke="#FBF4EA" stroke-width="3"/><text id="pin1t" y="837" text-anchor="middle" fill="#181313" style="font:400 28px Kaynakmono">0:05</text></g>
+          <g id="pin2" style="opacity:0"><rect id="pin2r" y="808" width="86" height="40" rx="6" fill="#FBF4EA"/><line id="pin2l" y1="848" y2="870" stroke="#FBF4EA" stroke-width="3"/><text id="pin2t" y="837" text-anchor="middle" fill="#181313" style="font:400 28px Kaynakmono">0:19</text></g>
+          <path id="egri16" fill="none" stroke="#6E0DB0" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" style="opacity:0"/>
+          <polygon id="bant16" fill="#6E0DB0" points="0,0"/>
+          <text id="ilk16" text-anchor="middle" fill="#FBF4EA" style="font:700 36px Rowan;opacity:0">ilk 16 sn</text>
+          <g id="dusus" style="opacity:0"><circle id="dususNokta" r="11" fill="#6E0DB0" stroke="#FBF4EA" stroke-width="3"/><text id="dususYazi" fill="#FBF4EA" style="font:700 30px Etiket">en sert düşüş</text></g>
+        </g>
+        <g id="tarayici" style="opacity:0"><path id="taraCizgi" fill="none" stroke="#FBF4EA" stroke-width="3" stroke-dasharray="6 8"/><circle id="taraNokta" r="11" fill="#6E0DB0" stroke="#FBF4EA" stroke-width="3"/></g>
+      </g>
+    </svg>
+
+    <!-- ===== D · tur 4 sahnesi, 8 hata ===== -->
+    <div id="grpD" class="grp">
+      <div id="turHap" class="ab hap" style="left:120px;top:100px"><span class="ik"></span>tur 4</div>
+      <div id="snHap" class="ab hap" style="left:320px;top:100px"><span class="ik"></span>49 sn</div>
+      <div id="vid2" class="ab vkart" style="left:120px;top:176px">
+        <div style="width:1068px;height:601px;background:#F4E2CF;position:relative">
+          <video id="v2" class="clip" muted playsinline src="assets/klip/sahne.mp4" data-start="34.00" data-duration="12.46" data-media-start="0" data-playback-rate="1" style="position:absolute;left:0;top:0;width:1068px;height:601px;background:transparent"></video>
+        </div>
+      </div>
+      <div id="hata0" class="ab hap" style="left:120px;top:832px"><span class="ik">1</span>gidip gelen zoom</div>
+      <div id="hata1" class="ab hap" style="left:120px;top:832px"><span class="ik">2</span>yarım saniyelik yazı</div>
+      <div id="hata2" class="ab hap" style="left:120px;top:832px"><span class="ik">3</span>1 sn kayan ses</div>
+      <div id="neonAd" class="ab e km" style="left:1478px;top:190px;font-size:40px">Neon</div>
+      <div id="say" class="ab r km" data-layout-allow-overlap="true" style="left:1300px;top:290px;font-size:140px;transform-origin:left center"></div>
+      <svg id="izgara" class="ab" style="left:1300px;top:470px;overflow:visible" width="480" height="220" viewBox="0 0 480 220"></svg>
+      <div id="alarmHap" class="ab hap" style="left:1300px;top:730px"><span class="ik">0</span>yanlış alarm</div>
+      <div id="codexSay" class="ab r km" data-layout-allow-overlap="true" style="left:1642px;top:832px;font-size:60px;transform-origin:left center"></div>
+    </div>
+    <div id="codexAd" class="ab r km" style="left:0;top:0;font-size:48px;transform-origin:0 0">Codex</div>
+
+    <!-- ===== D2 · iki saat ===== -->
+    <div id="saatG" class="ab grp">
+      <svg class="tam" viewBox="0 0 1920 1080">
+        <circle cx="560" cy="500" r="190" fill="#FBF4EA"/>
+        <g id="tikC"></g>
+        <path id="dilimC" fill="url(#nokta)" stroke="#181313" stroke-width="3" stroke-linejoin="round"/>
+        <line id="ibreC" x1="560" y1="500" x2="560" y2="350" stroke="#181313" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="560" cy="500" r="13" fill="#181313"/>
+        <circle cx="1360" cy="500" r="190" fill="#FBF4EA"/>
+        <circle cx="1360" cy="500" r="196" fill="none" stroke="#6E0DB0" stroke-width="6"/>
+        <g id="tikN"></g>
+        <path id="dilimN" fill="url(#nokta)" stroke="#181313" stroke-width="3" stroke-linejoin="round"/>
+        <line id="ibreN" x1="1360" y1="500" x2="1360" y2="350" stroke="#181313" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="1360" cy="500" r="13" fill="#181313"/>
+      </svg>
+      <div id="sureC" class="ab r km" style="left:360px;width:400px;top:722px;font-size:84px;text-align:center"><span id="sureCn" style="display:inline-block;width:1.16em;text-align:right"></span> dk</div>
+      <div id="sureN" class="ab r km" style="left:1160px;width:400px;top:722px;font-size:84px;text-align:center"><span id="sureNn" style="display:inline-block;width:1.16em;text-align:right"></span> dk</div>
+      <div id="puanC" class="ab e ks" style="left:360px;width:400px;top:826px;font-size:36px;text-align:center">8/8 hata</div>
+      <div id="puanN" class="ab e ks" style="left:1160px;width:400px;top:826px;font-size:36px;text-align:center">8/8 hata</div>
+      <div id="damga1" class="dmg" style="left:740px;top:430px"></div>
+      <div id="ucKat" class="ab km" style="left:760px;width:400px;top:396px;text-align:center"><div class="e ks" style="font-size:36px">neredeyse</div><div class="r" style="font-size:100px;margin-top:8px">3 kat</div></div>
+      <div id="hizli" class="ab e km" style="left:760px;width:400px;top:572px;font-size:44px;text-align:center"><span class="vurgu">hızlı<i class="kalem" id="k-hizli"></i></span></div>
+    </div>
+
+    <!-- ===== E · gerçek iş ===== -->
+    <div id="grpE" class="grp">
+      <div id="gercekHap" class="ab hap" style="left:136px;top:100px"><span class="ik"></span>gerçek iş</div>
+      <div id="egriBaslik2" class="ab e ks" style="left:136px;top:176px;font-size:32px">önceki video · izlenme eğrisi</div>
+      <div id="ikiHap" class="ab hap" style="left:1420px;top:400px"><span class="ik">2</span>bulgu</div>
+      <div id="notA" class="ab not" style="left:600px;top:250px"><div class="r" style="font-size:46px">aynı grafik</div><div class="e so" style="font-size:34px;margin-top:8px"><span class="vurgu ink">2 kez<i class="kalem" id="k-notA"></i></span></div></div>
+      <div id="notB" class="ab not" style="left:760px;top:470px"><div class="r" style="font-size:46px">bölüm kartları</div><div class="e so" style="font-size:34px;margin-top:8px"><span class="vurgu ink">akışı kesiyor<i class="kalem" id="k-notB"></i></span></div></div>
+      <svg id="bolumKart" class="ab" style="left:1400px;top:500px;overflow:visible" width="380" height="214" viewBox="0 0 380 214">
+        <rect x="0" y="0" width="380" height="214" rx="10" fill="#FBF4EA"/>
+        <rect x="24" y="150" width="332" height="40" fill="url(#nokta)"/>
+        <text x="190" y="118" text-anchor="middle" fill="#181313" style="font:700 64px Rowan">BÖLÜM</text>
+      </svg>
+      <div id="damga2" class="dmg" style="left:1440px;top:660px"></div>
+
+      <div id="vizor" class="ab" style="left:820px;top:200px;width:880px;height:495px">
+        <div id="vizKes" style="position:absolute;left:0;top:0;width:880px;height:495px;border-radius:6px;overflow:hidden">
+          <svg width="880" height="495" viewBox="0 0 880 495" style="display:block">
+            <rect x="0" y="0" width="880" height="495" rx="6" fill="rgba(251,244,234,.06)"/>
+            <g id="vizIc" style="transform-origin:440px 247px">
+              <rect x="-300" y="330" width="1480" height="420" fill="url(#noktaK)" opacity=".5"/>
+              <path d="M-300 330 L1180 330" stroke="#FBF4EA" stroke-width="4"/>
+              <circle cx="690" cy="130" r="44" fill="url(#noktaK)" stroke="#FBF4EA" stroke-width="4"/>
+              <path d="M330 332 C330 252 370 228 420 228 C470 228 510 252 510 332 Z" fill="#FBF4EA" stroke="#181313" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="420" cy="176" r="44" fill="#FBF4EA" stroke="#181313" stroke-width="4"/>
+              <g id="vizYazi" style="opacity:0"><rect x="70" y="390" width="330" height="26" rx="8" fill="#FBF4EA"/><rect x="70" y="430" width="210" height="20" rx="7" fill="#FBF4EA" opacity=".7"/></g>
+            </g>
+          </svg>
+        </div>
+        <svg width="880" height="495" viewBox="0 0 880 495" style="position:absolute;left:0;top:0;overflow:visible">
+          <path d="M0 70 V0 H70 M810 0 H880 V70 M880 425 V495 H810 M70 495 H0 V425" fill="none" stroke="#FBF4EA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="40" cy="40" r="10" fill="#6E0DB0"/>
+        </svg>
+      </div>
+      <div id="mad1" class="ab e km madde" style="left:160px;top:560px;font-size:38px"><svg width="44" height="44" style="overflow:visible"><rect x="3" y="3" width="38" height="38" rx="7" fill="none" stroke="#FBF4EA" stroke-width="4"/><path id="tik1" d="M10 23 L19 32 L36 10" fill="none" stroke="#6E0DB0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/></svg>kadraj kayık mı?</div>
+      <div id="mad2" class="ab e km madde" style="left:160px;top:650px;font-size:38px"><svg width="44" height="44" style="overflow:visible"><rect x="3" y="3" width="38" height="38" rx="7" fill="none" stroke="#FBF4EA" stroke-width="4"/><path id="tik2" d="M10 23 L19 32 L36 10" fill="none" stroke="#6E0DB0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/></svg>zoom fazla mı?</div>
+      <div id="mad3" class="ab e km madde" style="left:160px;top:740px;font-size:38px"><svg width="44" height="44" style="overflow:visible"><rect x="3" y="3" width="38" height="38" rx="7" fill="none" stroke="#FBF4EA" stroke-width="4"/><path id="tik3" d="M10 23 L19 32 L36 10" fill="none" stroke="#6E0DB0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/></svg>yazı okunuyor mu?</div>
+    </div>
+
+    <!-- ===== Neon rozeti (Gemini simgesi) · bütün sahnede paylaşılan öğe ===== -->
+    <div id="neonK">
+      <svg viewBox="0 0 300 200" width="300" height="200" style="overflow:visible">
+        <rect x="6" y="6" width="288" height="188" rx="26" fill="#FBF4EA" stroke="#6E0DB0" stroke-width="8"/>
+        <image href="assets/img/gemini-resmi.png" x="75" y="25" width="150" height="150"/>
+      </svg>
+    </div>
+
+    <!-- ===== Codex rozeti (OpenAI simgesi) · D ve D2'de paylaşılır ===== -->
+    <div id="codexK">
+      <svg viewBox="0 0 300 200" width="300" height="200" style="overflow:visible">
+        <rect x="6" y="6" width="288" height="188" rx="26" fill="#FBF4EA" stroke="#5a4b42" stroke-width="8"/>
+        <image href="assets/img/openai.svg" x="75" y="25" width="150" height="150"/>
+      </svg>
+    </div>
+
+  </div></div>
+
+  <div id="silme"></div>
+  <div id="kose" class="ab"><i></i>Neon izliyor</div>
+  <canvas id="doku" width="1920" height="1080"></canvas>
+</div>
+
+<script src="./vendor/gsap.min.js"></script>
+<script src="assets/ortak.js"></script>
+<script>window.__s9once = Object.keys(window);</script>
+<script src="assets/egri.js"></script>
+<script>
+(function () {
+  const O = window.Ortak, $ = O.$, E = O.E, P = O.P, EP = O.EP;
+  const lerp = (a, b, p) => a + (b - a) * p;
+
+  // ---------- cue tablosu (sahne saniyesi; yorum = vurduğu kelime) ----------
+  const C = {
+    son: 72.62,
+    koyu: 0.05,        // açılış: koyu zemin dairesi
+    neon: 0.45,        // "Neon"
+    serit: 1.10,       // "videoyu"
+    kare: 2.22,        // "karelere"
+    dalga: 3.20,       // "Sesini"
+    ses: 3.58,         // "duyuyor"
+    ornek: 4.10,       // "örnekle"
+    vid1: 4.96,        // "Önceki"
+    zamanCizgi: 5.84,  // "dakikasını"
+    is: 6.32,          // "verdim"
+    s1: 7.64,          // "İzleyici"
+    s1k: 8.60,         // "sıkılır"
+    s2: 9.18,          // "Nerede"
+    s2k: 9.64,         // "ters"
+    sure: 10.04,       // "İki dakika"
+    not1: 11.10,       // "İlk bulgusu"
+    anasayfa: 12.12,   // "Ana sayfadan"
+    pin5: 13.80,       // "5"
+    yuzde: 14.94,      // "%70"
+    anlamiyor: 16.38,  // "anlamıyor"
+    not2: 16.96,       // "Yapay zeka"
+    pin19: 18.14,      // "19."
+    yok: 19.52,        // "hiç"
+    hakli: 20.60,      // "Haklı mı?"
+    eksen: 21.45,      // "Gerçek"
+    egri: 22.03,       // "eğrisine"
+    dusus: 22.97,      // "En sert düşüş"
+    orada: 23.65,      // "tam orada"
+    ilk16: 24.45,      // "16"
+    yanildi: 25.95,    // "yanıldı"
+    plan: 26.60,       // "Video planını"
+    sikici: 28.05,     // "sıkıcı"
+    diklesmiyor: 29.55,// "eğri"
+    cizik: 30.10,      // "dikleşmiyor"
+    tahmin: 30.85,     // "Tahmini iyi"
+    sonsoz: 32.15,     // "son söz"
+    veride: 32.62,     // "veride"
+    silme: 33.40,      // "Sonra" (çapraz silme)
+    tur: 34.00,        // "zorlaştırdım"
+    vid2: 34.96,       // "49"
+    sayac: 37.08,      // "8"
+    gom: 37.62,        // "gömdüm"
+    h: [38.55, 40.40, 41.65, 42.30, 42.55, 42.80, 43.05, 43.30], // "zoom", "yazı", "ses", "Neon, sekizini de buldu"
+    alarm: 43.70,      // "Yanlış alarm"
+    codex: 44.58,      // "Codex de"
+    codex8: 45.32,     // "buldu"
+    hiz: 45.88,        // "hızdaydı"
+    saatC: 46.98,      // "Codex 6"
+    saatN: 48.70,      // "Neon 16"
+    puan: 50.30,       // "aynı sınavdan"
+    damga: 51.26,      // "tam puan" (damga teması)
+    ucKat: 52.66,      // "3 kat"
+    hizli: 53.10,      // "hızlı"
+    gercek: 54.20,     // "Bunu gerçek işte"
+    gercekHap: 55.20,  // "kullanıyorum"
+    analiz: 56.50,     // "izlenme analizini"
+    neonE: 57.34,      // "Neon"
+    tara: 58.30,       // "Videoyu baştan sona"
+    iki: 59.72,        // "iki şeyi"
+    notA: 60.78,       // "Aynı grafiği"
+    notAk: 61.54,      // "iki kez"
+    notB: 63.20,       // "tam ekran bölüm kartları"
+    notBk: 64.24,      // "akışı kesiyormuş"
+    bolum: 65.20,      // "Bu videoda"
+    yokDamga: 66.40,   // "göremiyorsun" (damga teması)
+    vizor: 67.16,      // "Sahnelerime"
+    kadraj: 68.18,     // "Kadraj kayık mı?"
+    zoom: 69.20,       // "Zoom fazla mı?"
+    yazi: 70.16,       // "Yazı okunuyor mu?"
+    tik: [71.30, 71.52, 71.78] // "Tek tek söylüyor"
+  };
+  // çapraz silme (doğrusal): panel tamamen örterken içerik değişir
+  const WD = 0.7, TX0 = -3400, TX1 = 2300;
+  const SW = C.silme + WD * (2860 / 5700);
+
+  // ---------- yardımcılar ----------
+  function goster(el, o) { el.style.opacity = o; el.style.visibility = o > 0.002 ? 'visible' : 'hidden'; }
+  function G(el, t, a, b, o) {
+    o = o || {};
+    const d = o.d || 0.5, bd = o.bd || 0.45, dy = o.dy == null ? 24 : o.dy, cy = o.cy == null ? -16 : o.cy;
+    const pi = EP(t, a, a + d), po = b == null ? 0 : EP(t, b, b + bd);
+    goster(el, pi * (1 - po));
+    el.style.transform = `translate(0px,${(1 - pi) * dy + po * cy}px) ${o.ek || ''}`;
+    return pi * (1 - po);
+  }
+  function kal(id, t, a, d) { $(id).style.transform = `skewX(-14deg) scaleX(${EP(t, a, a + (d || 0.5))})`; }
+  function pop(t, a, g, d) { const p = P(t, a, a + (d || 0.4)); return 1 + (g == null ? 0.16 : g) * Math.sin(Math.PI * p); }
+  function uz(el) { if (el.__L == null) { try { el.__L = el.getTotalLength(); } catch (e) { el.__L = 0; } } return el.__L; }
+  function ciz(el, t, a, d) {
+    const L = uz(el), p = EP(t, a, a + d);
+    el.style.strokeDasharray = L + ' ' + L; el.style.strokeDashoffset = L * (1 - p); el.style.opacity = p > 0 ? 1 : 0; return p;
+  }
+  function yol(t, k) {
+    const s = Object.assign({}, k[0]);
+    for (let i = 1; i < k.length; i++) {
+      const q = k[i], p = EP(t, q.t, q.t + q.d); if (p <= 0) break;
+      for (const n in q) { if (n === 't' || n === 'd') continue; s[n] = s[n] + (q[n] - s[n]) * p; }
+    }
+    return s;
+  }
+  function cember(cx, cy, rx, ry, seed) {
+    const r = O.tohum(seed); let d = ''; const a0 = -2.3 + r() * 0.5, n = 40;
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (i / n) * (Math.PI * 2 + 0.6), k = 1 + (r() - 0.5) * 0.06 + (i / n) * 0.09;
+      d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rx * k).toFixed(1) + ' ' + (cy + Math.sin(a) * ry * k).toFixed(1);
+    }
+    return d;
+  }
+  // "n/8" sayaçları: rakamlar sabit kutuda (Ortak.hane gibi), "/" ayrı, biraz küçük ve iki yanında boşluk (yoksa ikinci rakama yapışıyor)
+  function sayHane(el, s) {
+    el.innerHTML = [...s].map(c => c === '/'
+      ? '<span style="display:inline-block;width:.62em;text-align:center;font-size:.8em;margin:0 .02em">/</span>'
+      : `<span style="display:inline-block;width:.58em;text-align:center">${c}</span>`).join('');
+  }
+  function dilim(cx, cy, r, deg) {
+    if (deg <= 0.05) return '';
+    const a0 = -Math.PI / 2, a1 = a0 + deg * Math.PI / 180;
+    return `M${cx} ${cy} L${cx + r * Math.cos(a0)} ${cy + r * Math.sin(a0)} A${r} ${r} 0 ${deg > 180 ? 1 : 0} 1 ${(cx + r * Math.cos(a1)).toFixed(2)} ${(cy + r * Math.sin(a1)).toFixed(2)} Z`;
+  }
+
+  // ---------- eğri verisi ----------
+  const X0 = 136, X1 = 1284, Y0 = 870, YT = 230, TM = 60;
+  let VM = 100, TUM = [], PTS = [], TALL = 60, VERI = false;
+  const X = s => X0 + s / TM * (X1 - X0);
+  const XE = s => X0 + s / TALL * (X1 - X0);
+  const Y = v => Y0 - v / VM * (Y0 - YT);
+  function vAt(s) {
+    const a = TUM; if (!a.length) return 0; if (s <= a[0][0]) return a[0][1];
+    for (let i = 1; i < a.length; i++) if (a[i][0] >= s) { const [t0, v0] = a[i - 1], [t1, v1] = a[i]; return v0 + (v1 - v0) * ((s - t0) / ((t1 - t0) || 1)); }
+    return a[a.length - 1][1];
+  }
+  function cift(p) {
+    if (Array.isArray(p)) return [parseFloat(p[0]), parseFloat(p[1])];
+    if (p && typeof p === 'object') {
+      const ks = Object.keys(p).filter(k => isFinite(parseFloat(p[k])));
+      const tk = ks.find(k => /^(t|x|s|sn|sec|second|seconds|saniye|time|zaman|an|ts|t_s|time_s)$/i.test(k)) || ks.find(k => /(sec|san|time|zaman)/i.test(k)) || ks[0];
+      const vk = ks.find(k => k !== tk && /(v|y|pct|percent|yuzde|yüzde|oran|ret|izleyici|value|deger|değer|kalan|audience|watch)/i.test(k)) || ks.find(k => k !== tk);
+      return [parseFloat(p[tk]), parseFloat(p[vk])];
+    }
+    return [NaN, NaN];
+  }
+  function normal(d) {
+    let a = null;
+    if (Array.isArray(d)) a = d;
+    else if (d && typeof d === 'object') {
+      for (const k of ['noktalar', 'points', 'data', 'veri', 'egri', 'curve', 'retention', 'values', 'series', 'seri']) if (Array.isArray(d[k])) { a = d[k]; break; }
+      if (!a) {
+        const arrs = Object.keys(d).filter(k => Array.isArray(d[k]) && d[k].length > 3 && d[k].every(x => isFinite(parseFloat(x))));
+        if (arrs.length >= 2) { const tk = arrs.find(k => /(^t$|sec|san|time|zaman|^x$)/i.test(k)) || arrs[0]; const vk = arrs.find(k => k !== tk); a = d[tk].map((x, i) => [x, d[vk][i]]); }
+      }
+      if (!a) { const nk = Object.keys(d).filter(k => isFinite(parseFloat(k)) && isFinite(parseFloat(d[k]))); if (nk.length > 3) a = nk.map(k => [parseFloat(k), parseFloat(d[k])]); }
+      if (!a) { for (const k in d) if (Array.isArray(d[k]) && d[k].length > 3 && typeof d[k][0] === 'object') { a = d[k]; break; } }
+      if (!a) { for (const k in d) if (d[k] && typeof d[k] === 'object') { const r = normal(d[k]); if (r.length) return r; } }
+    }
+    if (!a || !a.length) return [];
+    let pts = typeof a[0] !== 'object' ? a.map((v, i) => [i, parseFloat(v)]) : a.map(cift);
+    pts = pts.filter(p => isFinite(p[0]) && isFinite(p[1])).sort((p, q) => p[0] - q[0]);
+    if (!pts.length) return [];
+    if (Math.max(...pts.map(p => p[1])) <= 1.5) pts = pts.map(p => [p[0], p[1] * 100]);
+    if (Math.max(...pts.map(p => p[0])) > 20000) pts = pts.map(p => [p[0] / 1000, p[1]]);
+    return pts;
+  }
+  function veriYukle() {
+    const yedek = () => {
+      try { const x = new XMLHttpRequest(); x.open('GET', 'assets/img/08-retention-egri.json', false); x.send(); const q = normal(JSON.parse(x.responseText)); if (q.length >= 3) return q; } catch (e) {}
+      const once = window.__s9once || [];
+      for (const k of Object.keys(window).filter(k => !once.includes(k))) { try { const q = normal(window[k]); if (q.length >= 3) return q; } catch (e) {} }
+      return [];
+    };
+    return fetch('assets/img/08-retention-egri.json').then(r => r.json()).then(normal).catch(() => []).then(p => p.length >= 3 ? p : yedek());
+  }
+  const yolD = (a, fx) => a.map((q, i) => (i ? 'L' : 'M') + fx(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join(' ');
+
+  // ---------- öğeler ----------
+  const ids = ['koyuDaire','kose','neonK','grpA','serit','dalga','arti','kareYazi','sesYazi','grpBC','vid1','isKart','soru1','soru2','sureHap',
+    'not1','not1z','not1a','not1b','not2','not2z','not2b','hakli','egriBaslik','not3','not3a','not3b','cizikYol','dikHap','tahminHap','sonSoz',
+    'plot','ygrid','egriDolgu','egriYol','egriTamDolgu','egriTam','eksenX','t00','t60','tSonE','gBC','golge19','oynat','dik5','dik19','pin1','pin2',
+    'egri16','bant16','ilk16','dusus','dususNokta','tarayici','taraCizgi','taraNokta','silme','grpD','turHap','snHap','vid2','neonAd','say','izgara',
+    'alarmHap','codexSay','codexAd','codexK','saatG','dilimC','ibreC','dilimN','ibreN','sureC','sureN','sureCn','sureNn','puanC','puanN','damga1','ucKat','hizli',
+    'grpE','gercekHap','egriBaslik2','ikiHap','notA','notB','bolumKart','damga2','vizor','vizIc','vizYazi','mad1','mad2','mad3','tik1','tik2','tik3','zum','kam'];
+  const W = {}; ids.forEach(i => W[i] = $(i));
+  const hatalar = [0, 1, 2].map(i => $('hata' + i));
+  let cubuklar = [], hc = [], hn = [], hz = [];
+  let dususVar = false;
+
+  const NEONK = [
+    { x: 960, y: 454, s: 1.25, o: 0 },
+    { t: C.neon, d: 0.5, y: 430, o: 1 },
+    { t: C.ornek, d: 0.8, x: 1560, y: 275, s: 0.72 },   // köşe yazısının (alt kenar 136) altında kalsın: zumda da üstüne binmez
+    { t: SW, d: 0.02, x: 1380, y: 215, s: 0.55 },
+    { t: C.hiz, d: 0.8, x: 1400, y: 228, s: 0.6 },      // x=1400: sonradan gelen eğrinin "%100" eksen yazısına (sağ kenar 1284) değmez
+    { t: C.neonE, d: 0.8, x: 1580, y: 290, s: 0.8 },
+    { t: C.vizor, d: 0.8, x: 430, y: 330, s: 1.0 }
+  ];
+  let CODEXK = [{ x: 1478, y: 866, s: 1, o: 0 }];
+  let CODEXB = [{ x: 1380, y: 889, s: 0.55, o: 0 }];
+
+  function kur(p) {
+    // film şeridi
+    let sh = `<rect x="4" y="4" width="432" height="120" rx="10" fill="none" stroke="#FBF4EA" stroke-width="4"/>`;
+    for (let i = 0; i < 14; i++) sh += `<rect x="${14 + i * 30.5}" y="12" width="14" height="10" rx="2" fill="#FBF4EA"/><rect x="${14 + i * 30.5}" y="106" width="14" height="10" rx="2" fill="#FBF4EA"/>`;
+    for (let i = 0; i < 4; i++) sh += `<rect x="${16 + i * 104}" y="32" width="96" height="64" rx="4" fill="url(#noktaK)" stroke="#FBF4EA" stroke-width="3"/>`;
+    W.serit.innerHTML = sh;
+    // ses dalgası
+    const r = O.tohum(909); let dg = '';
+    for (let i = 0; i < 22; i++) { const hh = 22 + r() * 84 * (0.45 + 0.55 * Math.pow(Math.sin(i * 0.7), 2)); dg += `<rect class="cubuk" x="${10 + i * 19.5}" y="${(64 - hh / 2).toFixed(1)}" width="10" height="${hh.toFixed(1)}" rx="5" fill="#FBF4EA"/>`; }
+    W.dalga.innerHTML = dg; cubuklar = [...W.dalga.querySelectorAll('.cubuk')];
+    // hata ızgarası
+    let g = '';
+    for (let i = 0; i < 8; i++) {
+      const cx = 60 + (i % 4) * 120, cy = 55 + Math.floor(i / 4) * 110;
+      g += `<g id="hc${i}"><text id="hn${i}" x="${cx}" y="${cy + 20}" text-anchor="middle" fill="#FBF4EA" opacity=".35" style="font:700 56px Rowan">${i + 1}</text>` +
+           `<path id="hz${i}" d="${cember(cx, cy, 48, 44, 77 + i * 13)}" fill="none" stroke="#6E0DB0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" style="opacity:0"/></g>`;
+    }
+    W.izgara.innerHTML = g;
+    for (let i = 0; i < 8; i++) { hc.push($('hc' + i)); hn.push($('hn' + i)); hz.push($('hz' + i)); }
+    // saat kadranları
+    const tik = (id, cx, cy) => { let s = ''; for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, b = i % 5 === 0, r1 = 182, r0 = b ? 156 : 170; s += `<line x1="${(cx + Math.sin(a) * r0).toFixed(1)}" y1="${(cy - Math.cos(a) * r0).toFixed(1)}" x2="${(cx + Math.sin(a) * r1).toFixed(1)}" y2="${(cy - Math.cos(a) * r1).toFixed(1)}" stroke="#181313" stroke-width="${b ? 5 : 2.5}" stroke-linecap="round"/>`; } $(id).innerHTML = s; };
+    tik('tikC', 560, 500); tik('tikN', 1360, 500);
+    // hata hapları yan yana
+    let x = 120, y = 832;
+    hatalar.forEach(el => { const w = el.offsetWidth; if (x + w > 1290) { x = 120; y = 902; } el.style.left = x + 'px'; el.style.top = y + 'px'; x += w + 18; });
+    W.snHap.style.left = (120 + W.turHap.offsetWidth + 16) + 'px';
+    // Codex rozeti + adı: panelden saat başına taşınır
+    const CW = W.codexAd.offsetWidth, CH = W.codexAd.offsetHeight || 48;
+    const csD2 = 1.1, totD2 = 180 + 20 + CW * csD2;
+    W.codexSay.style.left = (1478 + CW + 24) + 'px';
+    CODEXB = [{ x: 1380, y: 889, s: 0.55, o: 0 }, { t: C.codex, d: 0.5, y: 865, o: 1 }, { t: C.hiz, d: 0.8, x: 560 - totD2 / 2 + 90, y: 228, s: 0.6 }, { t: C.gercek, d: 0.5, o: 0 }];
+    CODEXK = [{ x: 1478, y: 866, s: 1, o: 0 }, { t: C.codex, d: 0.5, y: 842, o: 1 }, { t: C.hiz, d: 0.8, x: 560 - totD2 / 2 + 200, y: 228 - (CH * csD2) / 2, s: csD2 }, { t: C.gercek, d: 0.5, o: 0 }];
+    // damgalar
+    W.damga1.innerHTML = O.damgaSVG('TAM PUAN', 440, 140, 64);
+    W.damga2.innerHTML = O.damgaSVG('YOK', 300, 130, 80);
+    // pinler
+    [[5, 'pin1'], [19, 'pin2']].forEach(([s, id]) => { const px = X(s); $(id + 'r').setAttribute('x', px - 43); $(id + 'l').setAttribute('x1', px); $(id + 'l').setAttribute('x2', px); $(id + 't').setAttribute('x', px); });
+    W.golge19.setAttribute('width', X(19) - X0);
+    const X16 = X(16);
+    W.bant16.setAttribute('points', `${X0 + 5},877 ${X16 + 5},877 ${X16 - 1},889 ${X0 - 1},889`);
+    W.ilk16.setAttribute('x', X(8)); W.ilk16.setAttribute('y', 952);
+
+    // eğri
+    TUM = p; VERI = p.length >= 3;
+    if (VERI) {
+      TALL = Math.max(1, p[p.length - 1][0]);
+      VM = Math.max(100, Math.ceil(Math.max(...p.map(q => q[1])) / 10) * 10);
+      const ilk = p.filter(q => q[0] >= 0 && q[0] <= TM);
+      if (!ilk.length || ilk[0][0] > 0) ilk.unshift([0, vAt(0)]);
+      if (TALL > TM) ilk.push([TM, vAt(TM)]);
+      PTS = ilk;
+      const tam = p.filter(q => q[0] >= 0); if (tam[0][0] > 0) tam.unshift([0, tam[0][1]]);
+      const d1 = yolD(PTS, X);
+      W.egriYol.setAttribute('d', d1);
+      W.egriDolgu.setAttribute('d', d1 + ` L${X(PTS[PTS.length - 1][0]).toFixed(1)} ${Y0} L${X0} ${Y0} Z`);
+      const d2 = yolD(tam, XE);
+      W.egriTam.setAttribute('d', d2);
+      W.egriTamDolgu.setAttribute('d', d2 + ` L${XE(tam[tam.length - 1][0]).toFixed(1)} ${Y0} L${X0} ${Y0} Z`);
+      const s16 = PTS.filter(q => q[0] < 16); s16.push([16, vAt(16)]);
+      W.egri16.setAttribute('d', yolD(s16, X));
+      const m = Math.floor(TALL / 60), ss = Math.round(TALL % 60);
+      W.tSonE.textContent = `${m}:${String(ss).padStart(2, '0')}`;
+      // ızgara
+      let yg = '';
+      [25, 50, 75, 100].forEach(v => {
+        if (v <= VM) {
+          const dis = v === 25;
+          yg += `<line x1="${X0}" x2="${X1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#FBF4EA" stroke-opacity=".18" stroke-width="2" stroke-dasharray="2 10"/>` +
+                `<text x="${dis ? X1 + 12 : X1}" y="${dis ? Y(v) + 10 : Y(v) - 10}" text-anchor="${dis ? 'start' : 'end'}" fill="rgba(251,244,234,.5)" style="font:500 28px Etiket">%${v}</text>`;
+        }
+      });
+      W.ygrid.innerHTML = yg;
+      // en sert düşüş (ilk 16 sn içinde)
+      let en = 0, ei = -1;
+      for (let i = 0; i < PTS.length - 1; i++) { if (PTS[i][0] >= 16) break; const dt = PTS[i + 1][0] - PTS[i][0]; if (dt <= 0) continue; const sl = (PTS[i + 1][1] - PTS[i][1]) / dt; if (sl < en) { en = sl; ei = i; } }
+      if (ei >= 0) {
+        dususVar = true;
+        const ms = (PTS[ei][0] + PTS[ei + 1][0]) / 2, px = X(ms), py = Y(vAt(ms));
+        W.dususNokta.setAttribute('cx', px); W.dususNokta.setAttribute('cy', py);
+        const yz = $('dususYazi'); yz.setAttribute('x', px + 26); yz.setAttribute('y', py - 22);   // eğrinin üstünde: 0:05 dikey çizgisinin ucuna değmez
+      }
+      W.dik5.setAttribute('d', `M${X(5)} 806 L${X(5)} ${(Y(vAt(5)) + 14).toFixed(1)}`);
+      W.dik19.setAttribute('d', `M${X(19)} 806 L${X(19)} ${(Y(vAt(19)) + 14).toFixed(1)}`);
+    }
+    ['egriYol', 'egriTam', 'egri16', 'dik5', 'dik19'].forEach(k => { W[k].__L = null; uz(W[k]); });
+  }
+
+  // ---------- kamera ----------
+  const BEAT = [[0, C.vid1], [C.vid1, C.hakli], [C.hakli, SW], [SW, C.gercek], [C.gercek, C.son]];
+  const ZUM = [
+    { a: 14.85, h: 16.85, z: 1.06, x: 960, y: 540 },  // "%70"
+    { a: 24.45, h: 25.55, z: 1.06, x: 960, y: 540 },  // "ilk 16 saniyede"
+    { a: 43.30, h: 44.40, z: 1.06, x: 960, y: 540 }   // "sekizini de buldu"
+  ];
+  function kamera(t) {
+    let s = 1;
+    for (const [a, b] of BEAT) if (t >= a && t < b) s = 1 + 0.010 * Math.sin(Math.PI * P(t, a, b));
+    W.kam.style.transform = `scale(${s})`;
+    let z = 1, ox = 960, oy = 540;
+    for (const q of ZUM) { const w = EP(t, q.a, q.a + 0.8) * (1 - EP(t, q.h, q.h + 0.8)); if (w > 0) { z = 1 + (q.z - 1) * 0.40 * w; ox = q.x; oy = q.y; } }
+    W.zum.style.transformOrigin = `${ox}px ${oy}px`;
+    W.zum.style.transform = `scale(${z})`;
+  }
+
+  let sonSay = '', sonCodex = '', sonSC = '', sonSN = '';
+
+  window.seek = function (t) {
+    t = Math.max(0, Math.min(C.son, t));
+    kamera(t);
+
+    // açılış: kâğıttan koyu zemine daire
+    W.koyuDaire.style.transform = `scale(${EP(t, C.koyu, C.koyu + 0.6)})`;
+    G(W.kose, t, 0.5, null, { dy: 12 });
+
+    // Neon rozeti
+    const n = yol(t, NEONK);
+    W.neonK.style.transform = `translate(${n.x - 150}px,${n.y - 100}px) scale(${n.s})`;
+    goster(W.neonK, n.o);
+
+    // ===== A
+    goster(W.grpA, t < C.ornek + 0.6 ? 1 : 0);
+    if (t < C.ornek + 0.6) {
+      G(W.serit, t, C.serit, C.ornek);
+      G(W.kareYazi, t, C.kare, C.ornek); kal('k-kare', t, C.kare + 0.15);
+      goster(W.dalga, t >= C.dalga - 0.05 ? 1 - EP(t, C.ornek, C.ornek + 0.45) : 0);
+      cubuklar.forEach((c, i) => { c.style.transform = `scaleY(${EP(t, C.dalga + i * 0.025, C.dalga + i * 0.025 + 0.3)})`; });
+      G(W.arti, t, C.dalga, C.ornek);
+      G(W.sesYazi, t, C.ses, C.ornek); kal('k-ses', t, C.ses + 0.12);
+    }
+
+    // ===== B + C
+    const bc = t < SW;
+    goster(W.grpBC, bc ? 1 : 0);
+    if (bc) {
+      G(W.vid1, t, C.vid1, C.hakli, { d: 0.6, dy: 30, bd: 0.5, cy: -20 });
+      // iş kartı videodan rozete uçar
+      const jp = EP(t, C.is, C.is + 0.85);
+      if (t < C.is || t > C.is + 0.85) goster(W.isKart, 0);
+      else {
+        const jx = lerp(600, 1560, jp), jy = lerp(470, 250, jp) - Math.sin(Math.PI * jp) * 140;
+        W.isKart.style.transform = `translate(${jx - 130}px,${jy - 36}px) rotate(${lerp(-6, 10, jp)}deg) scale(${lerp(1, 0.45, jp)})`;
+        goster(W.isKart, P(t, C.is, C.is + 0.12) * (1 - P(t, C.is + 0.7, C.is + 0.85)));
+      }
+      G(W.soru1, t, C.s1, C.not1); kal('k-s1', t, C.s1k);
+      G(W.soru2, t, C.s2, C.not1); kal('k-s2', t, C.s2k);
+      G(W.sureHap, t, C.sure, C.not1);
+      G(W.not1, t, C.not1, C.yanildi - 0.5);
+      G(W.not1a, t, C.anasayfa, null, { dy: 12, d: 0.4 });
+      G(W.not1z, t, C.pin5, null, { dy: -14, d: 0.35, ek: `scale(${pop(t, C.pin5 + 0.2, 0.25)})` });
+      G(W.not1b, t, C.yuzde, null, { dy: 14, d: 0.4 });
+      kal('k-not1', t, C.anlamiyor);
+      G(W.not2, t, C.not2, C.yanildi - 0.5);
+      G(W.not2z, t, C.pin19, null, { dy: -14, d: 0.35, ek: `scale(${pop(t, C.pin19 + 0.2, 0.25)})` });
+      G(W.not2b, t, C.yok, null, { dy: 12, d: 0.4 }); kal('k-not2', t, C.yok + 0.24);
+      G(W.hakli, t, C.hakli, C.eksen, { d: 0.4, bd: 0.35, cy: -30 });
+      G(W.egriBaslik, t, C.eksen, null);
+      G(W.not3, t, C.yanildi, null);
+      G(W.not3a, t, C.plan, null, { dy: 12, d: 0.4 });
+      G(W.not3b, t, C.sikici - 0.3, null, { dy: 12, d: 0.4 }); kal('k-not3', t, C.sikici);
+      ciz(W.cizikYol, t, C.cizik, 0.45);
+      $('k-not3').style.opacity = (1 - EP(t, C.cizik, C.cizik + 0.3)).toFixed(3);   // çizik başlayınca mor alt çizgi kalkar: kelime örtülmez
+      G(W.dikHap, t, C.diklesmiyor, null);
+      G(W.tahminHap, t, C.tahmin, null);
+      G(W.sonSoz, t, C.sonsoz, null); kal('k-son', t, C.veride);
+    }
+
+    // ===== eğri katmanı
+    let pO = 1, pY = 0;
+    if (!bc) {
+      const pBas = C.gercek + 0.7;
+      if (t < pBas) pO = 0;
+      else { const pi = EP(t, pBas, pBas + 0.65), po = EP(t, C.vizor, C.vizor + 0.5); pO = pi * (1 - po); pY = (1 - pi) * -50 + po * 40; }
+    }
+    goster(W.plot, pO);
+    W.plot.setAttribute('transform', `translate(0 ${pY.toFixed(2)})`);
+    if (bc) {
+      ciz(W.eksenX, t, C.zamanCizgi, 0.6);
+      const lo = EP(t, C.zamanCizgi + 0.2, C.zamanCizgi + 0.6);
+      W.t00.style.opacity = lo; W.t60.style.opacity = lo; W.tSonE.style.opacity = 0;
+      W.ygrid.style.opacity = EP(t, C.eksen, C.eksen + 0.6);
+      const cp = VERI ? EP(t, C.egri, C.egri + 1.2) : 0, L1 = uz(W.egriYol);
+      W.egriYol.style.strokeDasharray = L1 + ' ' + L1; W.egriYol.style.strokeDashoffset = L1 * (1 - cp);
+      W.egriYol.style.opacity = cp > 0 ? 1 : 0; W.egriDolgu.style.opacity = cp * 0.55;
+      W.egriTam.style.opacity = 0; W.egriTamDolgu.style.opacity = 0; W.tarayici.style.opacity = 0;
+      W.gBC.style.opacity = 1;
+      const vt = Math.max(0, Math.min(60, t - C.vid1));
+      W.oynat.setAttribute('transform', `translate(${X(vt).toFixed(1)} 0)`);
+      W.oynat.style.opacity = EP(t, C.zamanCizgi + 0.3, C.zamanCizgi + 0.7) * (1 - EP(t, C.hakli, C.hakli + 0.4));
+      const gp = EP(t, C.pin19 + 0.1, C.pin19 + 0.6);
+      W.golge19.setAttribute('transform', `translate(${X0} 0) scale(${Math.max(gp, 0.0001)} 1) translate(${-X0} 0)`);
+      [[W.pin1, C.pin5], [W.pin2, C.pin19]].forEach(([el, a]) => { const pp = EP(t, a - 0.05, a + 0.35); el.style.opacity = pp; el.setAttribute('transform', `translate(0 ${((1 - pp) * -36).toFixed(1)})`); });
+      if (VERI) { ciz(W.dik5, t, C.orada, 0.5); ciz(W.dik19, t, C.orada + 0.15, 0.5); ciz(W.egri16, t, C.ilk16, 0.6); }
+      const bp = EP(t, C.ilk16, C.ilk16 + 0.5);
+      W.bant16.setAttribute('transform', `translate(${X0} 0) scale(${Math.max(bp, 0.0001)} 1) translate(${-X0} 0)`);
+      W.ilk16.style.opacity = EP(t, C.ilk16 + 0.15, C.ilk16 + 0.55);
+      W.dusus.style.opacity = dususVar ? EP(t, C.dusus, C.dusus + 0.35) : 0;
+      W.dususNokta.setAttribute('r', 11 * pop(t, C.dusus, 0.5, 0.4));
+    } else {
+      W.eksenX.style.strokeDashoffset = 0; W.eksenX.style.opacity = 1;
+      W.t00.style.opacity = 1; W.t60.style.opacity = 0; W.tSonE.style.opacity = VERI ? 1 : 0;
+      W.ygrid.style.opacity = 1;
+      W.egriYol.style.opacity = 0; W.egriDolgu.style.opacity = 0; W.gBC.style.opacity = 0;
+      const cp = VERI ? EP(t, C.analiz, C.analiz + 1.1) : 0, L2 = uz(W.egriTam);
+      W.egriTam.style.strokeDasharray = L2 + ' ' + L2; W.egriTam.style.strokeDashoffset = L2 * (1 - cp);
+      W.egriTam.style.opacity = cp > 0 ? 1 : 0; W.egriTamDolgu.style.opacity = cp * 0.55;
+      // tarama: baştan sona
+      const sp = P(t, C.tara, C.tara + 1.8), ts = sp * TALL, sx = XE(ts);
+      W.tarayici.style.opacity = VERI ? EP(t, C.tara - 0.1, C.tara + 0.2) * (1 - EP(t, C.tara + 1.9, C.tara + 2.3)) : 0;
+      W.taraCizgi.setAttribute('d', `M${sx.toFixed(1)} ${YT - 20} L${sx.toFixed(1)} ${Y0}`);
+      W.taraNokta.setAttribute('cx', sx.toFixed(1)); W.taraNokta.setAttribute('cy', Y(vAt(ts)).toFixed(1));
+    }
+
+    // ===== çapraz silme (noktalı kenar)
+    if (t >= C.silme && t <= C.silme + WD) {
+      const tx = TX0 + (TX1 - TX0) * P(t, C.silme, C.silme + WD);
+      goster(W.silme, 1); W.silme.style.transform = `translateX(${tx.toFixed(1)}px) skewX(-14deg)`;
+    } else goster(W.silme, 0);
+
+    // ===== D · 8 hata
+    const dv = t >= SW && t < C.gercek + 0.6;
+    goster(W.grpD, dv ? 1 : 0);
+    if (dv) {
+      G(W.turHap, t, C.tur, C.hiz); G(W.snHap, t, C.vid2, C.hiz);
+      G(W.vid2, t, C.tur, C.hiz, { d: 0.6, dy: 30, bd: 0.5, cy: 30 });
+      G(W.neonAd, t, C.tur + 0.2, C.hiz);
+      let bul = 0, sonH = -9; C.h.forEach(h => { if (t >= h + 0.15) { bul++; sonH = h + 0.15; } });
+      G(W.say, t, C.sayac, C.hiz, { ek: `scale(${pop(t, sonH, 0.16, 0.35)})` });
+      const s1 = `${bul}/8`; if (s1 !== sonSay) { sayHane(W.say, s1); sonSay = s1; }
+      goster(W.izgara, (t >= C.gom - 0.05 ? 1 : 0) * (1 - EP(t, C.hiz, C.hiz + 0.45)));
+      for (let i = 0; i < 8; i++) {
+        G(hc[i], t, C.gom + i * 0.06, null, { d: 0.35, dy: 16 });
+        hn[i].setAttribute('opacity', (0.35 + 0.65 * EP(t, C.h[i] + 0.1, C.h[i] + 0.3)).toFixed(3));
+        ciz(hz[i], t, C.h[i], 0.24);
+      }
+      hatalar.forEach((el, i) => G(el, t, C.h[i], C.hiz));
+      G(W.alarmHap, t, C.alarm, C.hiz);
+      G(W.codexSay, t, C.codex + 0.1, C.hiz, { ek: `scale(${pop(t, C.codex8, 0.18, 0.35)})` });
+      const m = t < C.codex + 0.15 ? 0 : (t >= C.codex8 ? 8 : Math.floor(P(t, C.codex + 0.15, C.codex8) * 8));
+      const s2 = `${m}/8`; if (s2 !== sonCodex) { sayHane(W.codexSay, s2); sonCodex = s2; }
+    }
+    const cb = yol(t, CODEXB);
+    W.codexK.style.transform = `translate(${(cb.x - 150).toFixed(1)}px,${(cb.y - 100).toFixed(1)}px) scale(${cb.s.toFixed(4)})`;
+    goster(W.codexK, cb.o);
+    const cx = yol(t, CODEXK);
+    W.codexAd.style.transform = `translate(${cx.x.toFixed(1)}px,${cx.y.toFixed(1)}px) scale(${cx.s.toFixed(4)})`;
+    goster(W.codexAd, cx.o);
+
+    // ===== D2 · iki saat
+    if (t < C.hiz || t > C.vizor) goster(W.saatG, 0);
+    else {
+      G(W.saatG, t, C.hiz + 0.1, C.gercek, { d: 0.6, dy: 40, bd: 0.6, cy: 60 });
+      const cm = 6 * EP(t, C.saatC, C.saatC + 0.7), nm = 16 * EP(t, C.saatN, C.saatN + 0.9);
+      W.ibreC.setAttribute('transform', `rotate(${(cm * 6).toFixed(2)} 560 500)`); W.dilimC.setAttribute('d', dilim(560, 500, 150, cm * 6));
+      W.ibreN.setAttribute('transform', `rotate(${(nm * 6).toFixed(2)} 1360 500)`); W.dilimN.setAttribute('d', dilim(1360, 500, 150, nm * 6));
+      const a = String(Math.round(cm)), b = String(Math.round(nm));
+      if (a !== sonSC) { O.hane(W.sureCn, a); sonSC = a; }
+      if (b !== sonSN) { O.hane(W.sureNn, b); sonSN = b; }
+      G(W.sureC, t, C.hiz + 0.3, null, { ek: `scale(${pop(t, C.saatC + 0.7, 0.12)})` });
+      G(W.sureN, t, C.hiz + 0.4, null, { ek: `scale(${pop(t, C.saatN + 0.9, 0.12)})` });
+      G(W.puanC, t, C.puan, null); G(W.puanN, t, C.puan + 0.15, null);
+      O.damgaBas(W.damga1, t, C.damga, -8);
+      W.damga1.style.opacity = (parseFloat(W.damga1.style.opacity) || 0) * (1 - EP(t, 52.2, 52.6));
+      G(W.ucKat, t, C.ucKat, null, { ek: `scale(${pop(t, C.ucKat + 0.3, 0.08)})` });
+      G(W.hizli, t, C.hizli - 0.1, null, { dy: 12, d: 0.35 }); kal('k-hizli', t, C.hizli);
+    }
+
+    // ===== E · gerçek iş + sahne kontrolü
+    const ev = t >= C.gercek - 0.1;
+    goster(W.grpE, ev ? 1 : 0);
+    if (ev) {
+      G(W.gercekHap, t, C.gercekHap, C.vizor);
+      G(W.egriBaslik2, t, C.analiz, C.vizor);
+      G(W.ikiHap, t, C.iki, C.vizor);
+      G(W.notA, t, C.notA, C.vizor, { dy: -70, d: 0.55, ek: 'rotate(-3deg)' }); kal('k-notA', t, C.notAk);
+      G(W.notB, t, C.notB, C.vizor, { dy: -70, d: 0.55, ek: 'rotate(2deg)' }); kal('k-notB', t, C.notBk);
+      G(W.bolumKart, t, C.bolum, C.vizor);
+      O.damgaBas(W.damga2, t, C.yokDamga, -10);
+      W.damga2.style.opacity = (parseFloat(W.damga2.style.opacity) || 0) * (1 - EP(t, C.vizor, C.vizor + 0.45));
+      G(W.vizor, t, C.vizor + 0.1, null, { d: 0.6, dy: 30 });
+      const rot = -6 * EP(t, C.kadraj, C.kadraj + 0.5) * (1 - EP(t, C.tik[0], C.tik[0] + 0.4));
+      const zs = 1 + 0.32 * EP(t, C.zoom, C.zoom + 0.6) * (1 - EP(t, C.tik[1], C.tik[1] + 0.4));
+      W.vizIc.style.transform = `rotate(${rot.toFixed(3)}deg) scale(${zs.toFixed(4)})`;
+      W.vizYazi.style.opacity = EP(t, C.yazi, C.yazi + 0.4);
+      G(W.mad1, t, C.kadraj, null); G(W.mad2, t, C.zoom, null); G(W.mad3, t, C.yazi, null);
+      ciz(W.tik1, t, C.tik[0], 0.3); ciz(W.tik2, t, C.tik[1], 0.3); ciz(W.tik3, t, C.tik[2], 0.3);
+    }
+  };
+
+  Promise.all([document.fonts.ready, veriYukle()]).then(([, veri]) => {
+    kur(veri || []);
+    O.doku();
+    window.seek(0);
+    const tl = gsap.timeline({ paused: true });
+    tl.to({ v: 0 }, { v: 1, duration: C.son, ease: "none", onUpdate() { window.seek(tl.time()); } }, 0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = tl;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+S2 bitti 0
+S3 bitti 0
+O3 bitti 0
+S4 bitti 0
+S1 bitti 0
+O1 bitti 0
+O2 bitti 0

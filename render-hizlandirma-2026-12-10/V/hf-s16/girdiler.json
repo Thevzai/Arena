@@ -1,0 +1,23 @@
+{
+  "assets/fonts/consola.ttf": "cf00b507b3286870cc5064ebd0633c303f70b491a4af25eec2d32df413db0179",
+  "assets/fonts/Rowan-Bold.woff2": "3b0a1d0e974705d2df93044a76a6e758cef60f7b78133e57ffb4aa1316f21d6e",
+  "assets/fonts/Satoshi-Bold.ttf": "4b7a5e6f7673cf13e96ec2b8dd20897a6a1ac2e548f1bb78b475ebc4c787deaa",
+  "assets/fonts/Satoshi-Medium.ttf": "1b8add8dd01432467171646ee43f56ef035190f6f5002f80bc1766f03aa0f024",
+  "assets/img/s1-APompliano-2128330123564707951-avatar.jpg": "164b29601b0cd79272dd39d493f9c4d3dad1e2ff4021b8f14a5d35c0e689c408",
+  "assets/img/s1-APompliano-2128330123564707951.json": "8e2aa4e53a517a1c583d6c74ae36a9de6bf43c21f6d89d9f7be461f5ef33c50e",
+  "assets/img/s1-juicemoorthy-2130081529355485186-avatar.jpg": "44066afe5e20bd86e9f380ce0cd7fd089697046ecc9a267fe88266cfa559529a",
+  "assets/img/s1-juicemoorthy-2130081529355485186.json": "dc3ec23fe42ad746bae8dd2ba7fc374fb1db32e6e85363e9348aaf854acad0b1",
+  "assets/img/s1-pupposandro-2124862280089080084-avatar.jpg": "51786c7dda2dbb1949f455413c0b811a14b491f17d4b7f042161db444c53093a",
+  "assets/img/s1-pupposandro-2124862280089080084.json": "4a4d2fc333cfe1dbe4ca45b5302f9130d3966eae46f63e4e2291ac7edc7fc11a",
+  "assets/img/s1-vamsibatchuk-2128866437393797216-avatar.jpg": "b0031df77e8cef564bb3790cb1e1a1a6eda2c98db8ece7b1d37da51ba087a2f2",
+  "assets/img/s1-vamsibatchuk-2128866437393797216.json": "0622c46b0918c5878440ea78113ea26437674ced1f08ef2eaf4fceb77eea00de",
+  "assets/img/s1-VDMatos-2126847828265971934-avatar.jpg": "e2afc13195301f58774e94a7c2fafec7fb1b772473198359c47b4b410476b2da",
+  "assets/img/s1-VDMatos-2126847828265971934.json": "a5af0929bb7d105bca7f14544d2b96ba90568016f5a74d674956ea63536d06bf",
+  "assets/ortak.css": "cd1c3372a84a76a6a0f4de8e6c63bcff72bc0f1067c3ea09b112d41f073617ac",
+  "assets/ortak.js": "de5a491b307094d6ae137382e2b18be53441ec69ba4c653c24872430df5d3a8c",
+  "assets/ses/kelimeler-s16.json": "c3b5237442eca68afdd09b4c4c6668123441c8d1aa8b1cfc38665fa70df2d8fb",
+  "assets/ses/s16-zaman.txt": "b35e528e0147fec510868393b036d0cc3bddc08dfcb9cba16e9837e299b206bf",
+  "assets/ses/s16.wav": "3def8e761a368c38812233eb444f3a636b3d16881f1b733ab823ac8c4a480364",
+  "index.html": "e1d5d2e3423ce89049603d5242ed35de91cbc75eba2678727c1023ac33972ad0",
+  "vendor/gsap.min.js": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+}

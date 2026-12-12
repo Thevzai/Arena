@@ -1,0 +1,5 @@
+Bu klasördeki video.mp4 yaklaşık 15 dakika. Baştan sona izle ve dinle. Kare farkı, sahne algılama, ses ölçümü ya da yazıya dökme gibi videoyu senin yerine tarayan kod kullanma; kendi izlemen ve dinlemenle bul.
+
+Bu videonun içine, normalde orada olmaması gereken şeyler gizlendi: görüntüde, seste ya da ikisinde birden. Bazıları çok kısa, bazıları çok sessiz, bazıları zamana yayılmış.
+
+Bulduğun her gizli şeyi şöyle yaz: saniye aralığı, ne olduğu (gördüğün ya da duyduğun şeyin tam içeriği), nasıl fark ettiğin. Emin olmadıklarını ayrı listele. Kaç tane gizlendiğini sana söylemiyorum. Cevabını bu klasörde cevaplar.md dosyasına da yaz.
