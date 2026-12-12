@@ -23,7 +23,6 @@ Süreler ve puanlar notlardan alındı. Tahmin olan yerde "tahmin" yazar. Tarihl
 | Test | Ne denendi | Sonuç | Tarih |
 |---|---|---|---|
 | [biyoluminesans](biyoluminesans/) | Codex ile biyolüminesans denizanaları Three.js sahnesi (tek dosya HTML, iki ekran kaydı, kaynak zip). | Sahne hatasız çiziliyor. Puan notu yok. | 2026-12-12 |
-| [avenox-bench](avenox-bench/) | Türkçe hafıza aramasında kelime araması ile melez aramanın karşılaştırma betiği. | Betik var, çıktı kaydı yok. | 2026-12-12 |
 | [opus-55-vs-56](opus-55-vs-56/) | Three.js için iki istem: "Bir Fikrin Doğuşu" ve "Bir Şehrin Bir Günü". | Klasörde yalnız Opus 5.5 çıktıları var. Karşılaştırma notu yok. | 2026-12-12 |
 | [opus-calisma](opus-calisma/) | Opus 5.5'e Blender'da dala asılı maymun görevi. | Tek render ve .blend üretildi. Astra'nın çıktısıyla yan yana bakılabilir. | 2026-12-12 |
 | [notrino](notrino/) | "Nötrino: hayalet parçacık" Three.js sahnesi (GPT-6.3 Astra çıktısı). | Bilimsel doğrulukta Astra 7,5 / 8, Opus 5.5 8,5. Video 333 MB, GIF önizleme ve indirme bağlantısı var. | 2026-12-11 |
@@ -37,10 +36,8 @@ Süreler ve puanlar notlardan alındı. Tahmin olan yerde "tahmin" yazar. Tarihl
 | [model-turnuvasi](model-turnuvasi/) | Codex 6.2, Gemini 4 Neon ve Opus arasında kör hakemli turnuva: araç, Godot, 3D, video izleme, gemi sahnesi. | Doğrulukta çoğu tur eşit (%100). 3D'de Codex 52 / Neon 37, gemide Neon 37 / Codex 32, Godot'ta Neon (öznel). | 2026-12-07 ve 08 |
 | [07-ayni-istek](07-ayni-istek/) | Aynı sahne istemi, bir kez stil dosyasız, bir kez stil dosyalı. | Stil dosyasız çıktı koyu neon görünüme gitti. Stil dosyalı çıktı krem kağıt stiline uydu. | 2026-12 |
 | [kapak-test](kapak-test/) | Kapak hattının çıktıları ve çerçeveli / çerçevesiz karşılaştırma. | Çerçeve işaretleri sonraki testte "yasak" kurala girdi. | 2026-11-29 |
-| [kayit-test](kayit-test/) | Ekran kaydını videoya hazırlama ve olay kutusu işaretleme. | Test dosyaları var, sonuç notu yok. | 2026-11-29 |
 | [sahne-hatti-test](sahne-hatti-test/) | Sahne yazma işini ortak brifle çalışanlara dağıtma. | Sahneler kuruldu. Brif ve sayaç dosyaları var, kalite notu yok. | 2026-11-29 |
 | [senaryo-test](senaryo-test/) | Senaryo kontrol betiği ve metni ses parçalarına bölme. | 8 sahne, 24 parça, 1188 kelime, tahmini 7:07. | 2026-11-29 |
-| [yayin-test](yayin-test/) | Yayın paketi (başlık, açıklama, bölüm saatleri) betiğinin denemeleri. | Bölüm saatleri sahne sürelerinden üretildi. Eksik dosyada paket "hazır değil" dedi. | 2026-11-29 |
 | [r1-render](r1-render/) | Eski render hattından `hyperframes render` komutuna geçiş. | İki sahnede 5,4 kat ve 3,2 kat hızlanma. Görüntü aynı. | 2026-11-28 |
 | [three-domino-06](three-domino-06/) | Aynı domino sahnesi 2D canvas ve Three.js ile. | İkisi de benzer görüntü verdi. GPU ve yazılım çizimi piksel olarak aynı. | 2026-11-28 |
 | [3d-neon-model](3d-neon-model/) | Gemini 4 Neon'dan videonun önüne konacak saydam 3D model (sütun ve kristal). | Model HTML olarak üretildi, videoya saydam katman olarak yerleşti. Puan notu yok. | 2026-11-27 |

@@ -1,5 +1,10 @@
 # gpt63-test5-muzik
 
+![Test gorseli](onizleme/kart.jpg)
+
+*Temsili cizim: Codex (GPT-6.3 Astra) ile uretildi, test ciktisi degil.*
+
+
 ## Amaç
 Astra'nın "Gece Çiçeği" müzik testinde kullanılan parçayı (yaklaşık 3:45) Gemini 4 Neon'a dinletip bölüm listesini çıkarmak. Sonra bunu ölçümle karşılaştırmak.
 

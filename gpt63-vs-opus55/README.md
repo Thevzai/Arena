@@ -1,5 +1,10 @@
 # gpt63-vs-opus55
 
+![Test gorseli](onizleme/kart.jpg)
+
+*Temsili cizim: Codex (GPT-6.3 Astra) ile uretildi, test ciktisi degil.*
+
+
 ## Amaç
 GPT-6.3 Astra ile Opus 5.5'i ortak istemlerle karşılaştırmak ve Astra'nın çok kipli (görme, dinleme) testlerini puanlamak. Bu klasör istemleri, gizli puan anahtarlarını ve test girdilerini tutar. Astra'nın kendi çıktıları [../astra-calisma/](../astra-calisma/) klasöründe.
 

@@ -1,5 +1,10 @@
 # senaryo-test
 
+![Test gorseli](onizleme/kart.jpg)
+
+*Temsili cizim: Codex (GPT-6.3 Astra) ile uretildi, test ciktisi degil.*
+
+
 ## Amaç
 Senaryo hattının iki betiğini denemek: bilerek hatalı yazılmış bir metinde kalıpları yakalayan kontrol ve uzun senaryoyu ses parçalarına bölen araç.
 

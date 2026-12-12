@@ -1,9 +1,0 @@
-0:00  hf-s1/out/s1-final.mp4
-0:42  hf-s2/out/s2-taslak2.mp4
-0:54  hf-s3/out/s3-son.mp4
-2:14  hf-s4/out/s4-son2.mp4
-3:41  hf-s5/out/s5-son.mp4
-4:55  hf-s6/out/s6-son.mp4
-5:46  hf-s7/out/s7-son.mp4
-6:53  hf-s8/out/s8-son.mp4
-toplam 429.97 sn
