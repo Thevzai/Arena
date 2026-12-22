@@ -1,0 +1,65 @@
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a1230;color:#fff;font-family:system-ui,"Segoe UI",sans-serif;user-select:none}
+#sahne{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 6px #000a}
+#ust{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:380px;text-align:center;background:#0b1538cc;border:1px solid #ffd76a66;border-radius:14px;padding:6px 8px 7px}
+#kutlama{position:fixed;left:0;right:0;top:7%;text-align:center;pointer-events:none;font-size:80px;font-weight:900;color:#ffd76a;text-shadow:0 5px 0 #a3172a,0 8px 26px #000;animation:kutla .6s ease-out}
+@keyframes kutla{from{transform:scale(.4);opacity:0}}
+#oneri{font-size:19px;font-weight:700;color:#ffd76a}
+#saat{font:700 40px/1.1 Consolas,"Courier New",monospace;color:#ffd76a;letter-spacing:2px}
+#saat.acil{color:#ff4a4a;animation:at 1s infinite}
+@keyframes at{0%{transform:scale(1.25)}40%{transform:scale(1)}}
+#yol{position:relative;height:8px;background:#0b1538cc;border:1px solid #ffd76a88;border-radius:5px;margin:6px 20px 0}
+#yol i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c8202f,#ffd76a);border-radius:5px}
+#yol b{position:absolute;right:-24px;top:-8px;font-size:17px}
+#yilYazi{font-size:13px;opacity:.85;margin-top:4px}
+.kutu{position:absolute;background:#0b1538cc;border:1px solid #ffd76a66;border-radius:12px;padding:8px 14px}
+#paraKutu{top:14px;right:16px;font-size:24px;font-weight:700}
+.altin{display:inline-block;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff2b0,#e0a012);margin-right:8px}
+#boyKutu{left:16px;bottom:16px;width:250px}
+.etiket{font-size:11px;letter-spacing:3px;color:#ffd76a}
+#boyCubuk{position:relative;height:14px;background:#ffffff22;border-radius:7px;margin:5px 0}
+#boyDolu{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#7fc8ff,#fff);transition:width .15s}
+#boyHedef{position:absolute;left:75%;top:-4px;width:3px;height:22px;background:#ffd76a}
+#boyKutu.tamam{border-color:#ffd76a;box-shadow:0 0 18px #ffd76a88}
+#boyKutu.tamam #boyDolu{background:linear-gradient(90deg,#e0a012,#fff0a0)}
+#boyYazi{font-size:15px;font-weight:600}
+#kalkan{right:16px;bottom:16px;font-size:18px;color:#9fe3ff}
+#kombo{position:absolute;right:8%;top:30%;font-size:34px;font-weight:900;color:#ffd76a;opacity:0;transition:opacity .2s}
+#bilgi{position:absolute;top:165px;width:100%;text-align:center;font-size:24px;font-weight:800;color:#ffd76a;opacity:0;transition:opacity .25s}
+#ipucu{position:absolute;bottom:18px;width:100%;text-align:center;font-size:20px}
+#ipucu strong{display:block;margin-top:10px;font-size:26px;color:#ffd76a}
+kbd{display:inline-block;min-width:36px;padding:3px 9px;margin:0 3px;border:2px solid #fff;border-bottom-width:4px;border-radius:7px;font:700 18px system-ui;background:#0b1538aa}
+.ekran{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:12px;text-shadow:0 2px 8px #000c}
+#menu{justify-content:flex-start;gap:8px;padding:8px 12px 10px;background:linear-gradient(#0a1230b0,#0a123000 30%,#0a123000 58%,#0a1230b8)}
+#menu #oyna{margin-top:auto}
+#menu h1{font-size:76px;line-height:1.3;padding-top:4px;overflow:visible;flex:none}
+#menu .urun{padding:7px 8px;gap:3px}
+#son{justify-content:flex-start;gap:7px;padding:14px 12px 10px;background:linear-gradient(#0a1230c0,#0a123060 24%,#0a123000 36%,#0a123000 58%,#0a1230c0 74%)}
+#son #dukkanSon{margin-top:0}
+#son #sonOzet{margin-top:auto;background:#0b1538d9;border:1px solid #ffd76a55;border-radius:12px;padding:5px 18px}
+#son #oneri{background:#0b1538d9;border-radius:10px;padding:3px 14px}
+#son .urun{padding:7px 8px;gap:3px}
+#son .buyuk{font-size:24px;padding:8px 56px;flex:none}
+#durak{background:#0a1230aa}
+h1{font-size:92px;font-weight:900;letter-spacing:6px;color:#ffd76a;text-shadow:0 5px 0 #a3172a,0 10px 24px #000c}
+h2{font-size:54px;font-weight:900;color:#ffd76a;text-shadow:0 4px 0 #a3172a,0 8px 20px #000c}
+.alt{font-size:19px}
+.kucuk{font-size:13px;opacity:.8}
+#sonOzet{font-size:18px;line-height:1.5}
+button{font-family:inherit;cursor:pointer;color:#fff}
+.buyuk{font-size:30px;font-weight:900;letter-spacing:4px;padding:12px 70px;border:3px solid #ffd76a;border-radius:40px;background:linear-gradient(#e3303f,#9c1424);box-shadow:0 6px 24px #0009}
+.buyuk:hover{filter:brightness(1.18);transform:scale(1.03)}
+.dukkan{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:1000px}
+.urun{width:180px;padding:10px 8px;background:#101d4ae8;border:2px solid #ffd76a55;border-radius:14px;display:flex;flex-direction:column;gap:5px;align-items:center}
+.urun:hover:not(:disabled){border-color:#ffd76a;transform:translateY(-3px)}
+.urun:disabled{opacity:.55;cursor:default}
+.urun.alinir{border-color:#ffd76a;background:linear-gradient(#6a4d10f2,#2c2346f2);box-shadow:0 0 18px #ffd76aaa}
+.urun.alinir .fiyat{color:#ffe58a}
+#kasa{color:#ffd76a;font-size:26px}
+.urun b{font-size:15px;color:#ffd76a}
+.urun small{font-size:12px;min-height:30px;line-height:1.25}
+.urun .duzey{font-size:11px;letter-spacing:2px}
+.urun .fiyat{font-size:16px;font-weight:800}
+@media(max-height:620px){h1{font-size:60px}h2{font-size:36px}.urun small{display:none}}

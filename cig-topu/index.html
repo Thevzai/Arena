@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ÇIĞ TOPU</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="sahne"></canvas>
+
+<div id="hud" hidden>
+  <div id="ust">
+    <div id="saat">23:59:10</div>
+    <div id="yol"><i id="yolDolu"></i><b>🕛</b></div>
+    <div id="yilYazi"></div>
+  </div>
+  <div id="paraKutu" class="kutu"><span class="altin"></span><span id="para">0</span></div>
+  <div id="boyKutu" class="kutu">
+    <div class="etiket">BOY</div>
+    <div id="boyCubuk"><i id="boyDolu"></i><em id="boyHedef"></em></div>
+    <div id="boyYazi"></div>
+  </div>
+  <div id="kalkan" class="kutu" hidden></div>
+  <div id="kombo"></div>
+  <div id="bilgi"></div>
+  <div id="ipucu" hidden><div><kbd>←</kbd><kbd>→</kbd> yönlendir &nbsp; <kbd class="genis">Boşluk</kbd> zıpla</div><strong>Küçükleri yut, kırmızılardan kaç</strong></div>
+</div>
+
+<div id="menu" class="ekran">
+  <h1>ÇIĞ TOPU</h1>
+  <p class="alt">Saat 23:59. Büyü, saat kulesine yetiş, yeni yılı getir!</p>
+  <button id="oyna" class="buyuk">OYNA</button>
+  <p class="kucuk" id="menuBilgi"></p>
+  <div id="dukkanMenu"></div>
+  <p class="kucuk">← → / A D / fare: yön &nbsp;·&nbsp; Boşluk / tık: zıpla &nbsp;·&nbsp; P: duraklat &nbsp;·&nbsp; M: ses</p>
+</div>
+
+<div id="kutlama" hidden></div>
+
+<div id="son" class="ekran" hidden>
+  <h2 id="sonBaslik"></h2>
+  <p class="alt" id="sonNeden"></p>
+  <p id="sonOzet"></p>
+  <p id="oneri" hidden></p>
+  <div id="dukkanSon"></div>
+  <button id="tekrar" class="buyuk">TEKRAR</button>
+  <p class="kucuk">Boşluk / Enter: hemen oyna</p>
+</div>
+
+<div id="durak" class="ekran" hidden><h2>Duraklatıldı</h2><p class="alt">Devam için P, Esc ya da tıkla</p></div>
+
+<script src="three.klasik.js"></script><script src="ses.js"></script><script src="dunya.js"></script><script src="oyun.js"></script></body></html>
