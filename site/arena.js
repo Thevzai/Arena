@@ -3,7 +3,8 @@
 // Metinler ve baglantilar kartlardan okunur, burada ayrica yazilmaz.
 (() => {
 'use strict';
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+const THREE_AG = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+const threeAl = () => location.protocol === 'file:' ? import(THREE_AG) : import('./three.module.min.js').catch(() => import(THREE_AG));
 const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
 const kok = document.documentElement, ust = $('header'), tuval = $('#sahne'), etiket = $('#etiket');
 const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -150,7 +151,7 @@ const duzGiris = () => { kok.classList.remove('dustu'); kok.classList.add('duz',
 kur().catch(e => { console.warn('3D sahne acilamadi, duz giris gosteriliyor:', e.message); duzGiris(); });
 
 async function kur() {
-  const T = await Promise.race([import(THREE_URL), new Promise((_, r) => setTimeout(() => r(new Error('three.js 8 saniyede gelmedi')), 8000))]);
+  const T = await Promise.race([threeAl(), new Promise((_, r) => setTimeout(() => r(new Error('three.js 12 saniyede gelmedi')), 12000))]);
   T.ColorManagement.enabled = false;
   const R = new T.WebGLRenderer({ canvas: tuval, antialias: true, alpha: true, powerPreference: 'high-performance' });
   R.outputColorSpace = T.LinearSRGBColorSpace; // renkler dogrudan ekran rengi olarak yazilir
