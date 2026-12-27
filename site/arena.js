@@ -56,7 +56,7 @@ function sec(i) {
 sec(0);
 
 /* ---- Suzgec: Oyna, Model testleri, Uretim hatti ---- */
-const GRUP = { 'Three.js oyunu': 'oyna', 'Swarm testi': 'oyna', 'Model karşılaştırması': 'model', 'Üretim hattı': 'hat' };
+const GRUP = { 'Three.js oyunu': 'oyna', 'WebGL oyunu': 'oyna', 'Swarm testi': 'oyna', 'Model karşılaştırması': 'model', 'Üretim hattı': 'hat' };
 const grup = kartlar.map(k => GRUP[$('.typ', k).textContent.trim()]);
 const govde = $('main'), cubuk = $('.suz'), dugmeler = $$('button', cubuk), izgara = $('#testler'), aylar = $$('.month', izgara), durum = $('#durum');
 const altlar = [$('.kural'), $('footer')];

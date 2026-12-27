@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Vadi</title>
+<meta name="claude:search" content="Vadi, Kapadokya'da şafak vakti geçen üç boyutlu bir kanat kıyafeti uçuş oyunu. Yüksek bir kayadan atlanır, dev peri bacalarının ve sıcak hava balonlarının arasından süzülünür, üç geçitten geçilip paraşütle mor ışıklı alana inilir. Klavye, dokunmatik ekran ya da oyun koluyla oynanır; bir tur iki üç dakika sürer. Wingsuit flying game, Cappadocia, fairy chimneys.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#2a1a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a1a10'/%3E%3Ccircle cx='16' cy='8.5' r='3.6' fill='%23f0b45c'/%3E%3Cpath d='M4 12l12 16 12-16-12 8z' fill='%23f3e3c7'/%3E%3C/svg%3E">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:dark;--kum:#f3e3c7;--altin:#efb765;--tas:#cdb08a;--toprak:#2a1a10;--mor:#b67bff;
+ --bas:Marcellus,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--govde:"Alegreya Sans",Candara,Optima,"Segoe UI",sans-serif;
+ --sl:max(20px,env(safe-area-inset-left,0px));--sr:max(20px,env(safe-area-inset-right,0px));--st:max(14px,env(safe-area-inset-top,0px));--sb:max(22px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--toprak);color:var(--kum);overscroll-behavior:none}
+body{font:500 17px/1.45 var(--govde);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#sahne{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+.oyunda #sahne{cursor:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--altin);outline-offset:4px;border-radius:4px}
+.ana{font:400 21px/1 var(--bas);color:var(--toprak);background:var(--kum);padding:0 34px;min-height:56px;border-radius:3px;transition:background .2s}
+.ana:hover{background:#fff3dc}
+.ikincil{padding:0 4px;color:var(--kum);text-align:left;border-bottom:1px solid rgba(243,227,199,.28);width:100%}
+.ikincil:hover{border-color:var(--altin)}
+
+/* açılış */
+#load,#hata{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:26px;padding:32px;text-align:center;
+ background:radial-gradient(120% 70% at 22% 74%,#c98a48 0,#8d5a31 26%,#4c2e1b 58%,var(--toprak) 100%)}
+#load svg{width:min(62vw,380px)}
+#yukCubuk{width:min(62vw,380px);height:2px;background:rgba(243,227,199,.22);overflow:hidden}
+#yukCizgi{height:100%;background:var(--altin);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+#hata h1{font:400 34px/1.1 var(--bas)}#hata p{max-width:46ch}
+.harf{fill:var(--kum)}.gunes{fill:var(--altin)}
+
+/* giriş */
+#giris{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:flex-end;
+ padding:var(--st) max(7vw,var(--sr)) var(--sb) var(--sl);background:linear-gradient(270deg,rgba(38,22,12,.56) 0,rgba(38,22,12,.34) 34%,rgba(38,22,12,0) 66%)}
+#giris>div{pointer-events:auto;width:min(410px,40vw)}
+#giris svg{width:100%;display:block;margin-bottom:22px;filter:drop-shadow(0 2px 18px rgba(30,16,8,.45))}
+#giris p{font-size:19px;max-width:34ch;margin-bottom:28px;text-shadow:0 1px 10px rgba(30,16,8,.7)}
+.tuslar{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin-top:30px;font-size:16px;text-shadow:0 1px 10px rgba(30,16,8,.7)}
+.tuslar dt{display:flex;gap:5px}.tuslar dd{color:#e6d1ae}
+kbd{font:500 14px/1 var(--govde);min-width:27px;padding:6px 7px;text-align:center;border:1px solid rgba(243,227,199,.5);border-radius:3px}
+.parmak{display:none;margin-top:26px;font-size:17px;text-shadow:0 1px 10px rgba(30,16,8,.7)}
+
+/* gösterge */
+#hud{position:fixed;inset:0;z-index:3;pointer-events:none}
+#hud::before{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(rgba(38,22,12,.62),rgba(38,22,12,0))}
+#ust{position:absolute;top:var(--st);left:var(--sl);right:var(--sr);display:grid;grid-template-columns:1fr minmax(0,460px) 1fr;align-items:center;gap:26px}
+#hiz-yuk{display:flex;gap:26px}
+.olcu{display:flex;align-items:baseline;gap:6px;white-space:nowrap;text-shadow:0 1px 8px rgba(30,16,8,.6)}
+.olcu b{font:400 31px/1 var(--bas);font-variant-numeric:lining-nums tabular-nums;min-width:2.05em;text-align:right}
+.olcu span{font-size:15px;color:#e6d1ae}
+.olcu.az b{color:var(--altin)}
+#sag{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+#sag button{width:44px;pointer-events:auto;display:grid;place-items:center;opacity:.85}
+#sag button:hover{opacity:1}#sag svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tamB{position:fixed;z-index:6;top:var(--st);right:var(--sr);width:44px;display:grid;place-items:center;opacity:.85}#tamB:hover{opacity:1}
+#tamB svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tam #sag{padding-right:52px}
+#yol{position:relative;height:22px}
+#yol::before{content:"";position:absolute;left:0;right:0;top:10px;height:1.5px;background:rgba(243,227,199,.45)}
+#yol i{position:absolute;top:11px;display:block;transform:translate(-50%,-50%)}
+.g{width:11px;height:11px;border:1.5px solid var(--kum);background:#5a3b23;transform:translate(-50%,-50%) rotate(45deg)!important}
+.g.gecti{background:var(--altin);border-color:var(--altin)}.g.kacti{opacity:.4}
+#yolSon{width:13px;height:13px;border-radius:50%;background:var(--mor);box-shadow:0 0 14px 3px rgba(182,123,255,.65);left:100%}
+#yolN{width:3px;height:20px;background:var(--kum);left:0}
+#hedef{position:absolute;left:0;top:0;width:0;height:0;color:var(--altin)}
+#hedef svg{position:absolute;left:-11px;top:-11px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+#hedef span{position:absolute;top:15px;left:0;transform:translateX(-50%);font-size:15px;color:var(--kum);white-space:nowrap;text-shadow:0 1px 6px rgba(30,16,8,.95),0 0 3px rgba(30,16,8,.7)}
+#hedef.mor{color:var(--mor)}#hedef.kenar svg{stroke-width:3}
+#mesaj{position:absolute;top:21%;left:0;right:0;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;padding:0 20px;text-shadow:0 2px 22px rgba(30,16,8,.85),0 1px 4px rgba(30,16,8,.6)}
+#mesaj.acik{opacity:1;transform:none}
+#mesajB{font:400 clamp(30px,5vw,50px)/1.1 var(--bas)}#mesajK{font-size:19px;margin-top:6px}
+#ipucu{position:absolute;bottom:calc(var(--sb) + 22px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(560px,calc(100vw - 48px));text-align:center;font-size:19px;line-height:1.35;opacity:0;transition:opacity .5s;padding:9px 20px;background:rgba(42,26,16,.66);border-radius:3px}
+#ipucu.acik{opacity:1}
+#parasut{position:absolute;pointer-events:auto;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 22px);width:104px;height:104px;border-radius:50%;border:1.5px solid rgba(243,227,199,.6);background:rgba(42,26,16,.5);display:grid;place-content:center;justify-items:center;gap:3px;font-size:16px;touch-action:none}
+#parasut svg{width:38px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#parasut.simdi{background:var(--kum);color:var(--toprak);border-color:var(--kum);animation:nabiz 1.1s ease-in-out infinite}
+@keyframes nabiz{50%{transform:scale(1.07)}}
+#cubuk{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:4}
+#cubuk::before{content:"";position:absolute;left:-64px;top:-64px;width:128px;height:128px;border-radius:50%;border:1.5px solid rgba(243,227,199,.42);background:rgba(42,26,16,.14)}
+#topuz{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;background:rgba(243,227,199,.72)}
+#cubuk em{position:absolute;left:0;transform:translateX(-50%);font-style:normal;font-size:14px;text-shadow:0 1px 5px rgba(30,16,8,.9)}
+#dokU{top:-90px}#dokD{top:70px}
+
+/* duraklatma ve son */
+#dur{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(38,22,12,.62);padding:24px}
+#dur>div{width:min(320px,100%);display:grid;gap:12px;justify-items:start}
+#dur h2,#son h2{font:400 clamp(34px,5vw,52px)/1.05 var(--bas);margin-bottom:12px;text-wrap:balance}
+#dur .ana{margin-bottom:8px}#kaliteNot{font-size:15px;color:var(--tas)}
+#son{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:flex-end;pointer-events:none;padding:var(--st) max(7vw,var(--sr)) var(--sb) var(--sl);background:linear-gradient(270deg,rgba(38,22,12,.74) 0,rgba(38,22,12,.5) 34%,rgba(38,22,12,0) 66%);animation:bel 1.4s both}
+#son>div{pointer-events:auto;width:min(390px,42vw)}
+@keyframes bel{from{opacity:0}}
+#sSure{font:400 clamp(66px,9vw,104px)/.95 var(--bas);font-variant-numeric:lining-nums}
+#sEn{color:var(--altin);font-size:18px;margin:4px 0 22px}
+#son dl{display:grid;grid-template-columns:1fr auto;margin-bottom:28px}
+#son dt,#son dd{padding:8px 0;border-top:1px solid rgba(243,227,199,.22)}#son dd{text-align:right;font-variant-numeric:lining-nums tabular-nums}
+#uyari{position:fixed;left:12px;right:12px;bottom:8px;z-index:8;font-size:13px;line-height:1.3;color:#f6d7a0;background:rgba(42,26,16,.85);padding:8px 12px;max-height:30vh;overflow:auto;-webkit-user-select:text;user-select:text}
+
+@media (pointer:coarse){.tuslar{display:none}.parmak{display:block}}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+ #ust{grid-template-columns:auto 1fr;gap:6px 14px}#yol{grid-column:1/-1;grid-row:2;margin:4px 8px 0}
+ #ust{grid-template-columns:1fr auto}#hiz-yuk{gap:12px}.olcu{gap:4px}.olcu b{font-size:25px;min-width:1.7em}.olcu span{font-size:14px}
+ #sag{gap:0}#sag button,#tamB{width:38px}.tam #sag{padding-right:38px}
+ #giris,#son{justify-content:center;align-items:flex-end;background:linear-gradient(0deg,rgba(38,22,12,.84) 0,rgba(38,22,12,.52) 38%,rgba(38,22,12,0) 72%)}
+ #giris{align-items:stretch}#giris>div{width:min(420px,100%);display:flex;flex-direction:column;padding:6vh 0 10px}
+ #giris svg{width:min(78%,300px);margin:0 0 auto}#giris p{margin:0 0 20px}#giris .parmak{margin:16px 0 0}
+ #son>div{width:min(420px,100%);padding-bottom:12px}#son dl{margin-bottom:20px}#sEn{margin-bottom:12px}
+ #ipucu{font-size:17px}
+}
+/* dokunmatikte ipucu yukarı çıkar: parmağın ve kumandanın üstünü örtmez */
+@media (pointer:coarse){#ipucu{bottom:auto;top:calc(var(--st) + 62px)}#mesaj{top:34%}}
+@media (pointer:coarse) and (max-aspect-ratio:1/1){#ipucu{top:calc(var(--st) + 88px)}}
+@media (max-height:470px){#giris p{font-size:17px;margin-bottom:16px}#giris svg{width:72%;margin-bottom:14px}.tuslar,.parmak{margin-top:14px}#sSure{font-size:52px}#son h2{font-size:28px;margin-bottom:4px}#son dt,#son dd{padding:4px 0}#son dl{margin-bottom:12px}#sEn{margin-bottom:8px}#parasut{width:88px;height:88px}}
+@media (prefers-reduced-motion:reduce){#parasut.simdi{animation:none}#mesaj{transition:opacity .2s}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 -16 500 202">
+    <g class="harf">
+      <path d="M0 40H36L80 146 119 40H133L79 184H72Z"/>
+      <path fill-rule="evenodd" d="M146 180L205 36H213L275 180H240L225 143H176L161 180ZM182 129H219L200.500 83Z"/>
+      <path fill-rule="evenodd" d="M300 40H350C408 40 440 68 440 110 440 152 408 180 350 180H300ZM332 54V166H348C386 166 404 146 404 110 404 74 386 54 348 54Z"/>
+      <path d="M466 40H498V180H466Z"/>
+    </g>
+    <circle class="gunes" cx="482" cy="7" r="16"/>
+  </symbol>
+</svg>
+
+<canvas id="sahne" tabindex="-1" aria-label="Vadi oyun sahnesi"></canvas>
+
+<div id="hud" hidden>
+  <div id="ust">
+    <div id="hiz-yuk">
+      <div class="olcu" id="hizK"><b id="hiz">0</b><span>km/sa</span></div>
+      <div class="olcu"><b id="yuk">0</b><span>m yerden</span></div>
+    </div>
+    <div id="yol" aria-hidden="true"><i id="g0" class="g" style="left:30.700%"></i><i id="g1" class="g" style="left:54.600%"></i><i id="g2" class="g" style="left:76.800%"></i><i id="yolSon"></i><i id="yolN"></i></div>
+    <div id="sag">
+      <button id="sesB" type="button" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path id="sesYol" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path id="sesCiz" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+      <button id="durB" type="button" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M8.500 5.500v13M15.500 5.500v13"/></svg></button>
+    </div>
+  </div>
+  <div id="hedef" hidden><svg viewBox="0 0 22 22"><path d="M11 2L20 11 11 20 2 11Z"/></svg><span id="hedefM"></span></div>
+  <div id="mesaj" role="status"><div id="mesajB"></div><div id="mesajK"></div></div>
+  <div id="ipucu"></div>
+  <button id="parasut" type="button" hidden><svg viewBox="0 0 38 34"><path d="M2 14C2 6 9 2 19 2s17 4 17 12c-3-2.500-6-2.500-8.500 0-2.500-2.500-5.500-2.500-8.500 0-3-2.500-6-2.500-8.500 0C8 11.500 5 11.500 2 14zM2 14l17 18L36 14M10.500 14L19 32l8.500-18"/></svg>Paraşüt</button>
+</div>
+<div id="cubuk" hidden aria-hidden="true"><div id="topuz"></div><em id="dokU">yüksel</em><em id="dokD">dal</em></div>
+
+<button id="tamB" type="button" aria-label="Tam ekran" hidden><svg viewBox="0 0 24 24"><path id="tamYol" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+
+<section id="giris" hidden aria-label="Vadi">
+  <div>
+    <svg viewBox="0 0 500 202" role="img" aria-label="VADİ"><use href="#logo" width="500" height="202"/></svg>
+    <p>Kapadokya'da gün doğuyor. Kayanın ucundan atla, bacaların arasından süzül, balonlara yüksel ve vadinin sonundaki mor ışığa in.</p>
+    <button id="atla" class="ana" type="button">Atla</button>
+    <dl class="tuslar">
+      <dt><kbd>W</kbd><kbd>S</kbd></dt><dd><span id="tusU">dal</span>, <span id="tusD">burun kaldır</span> (ok tuşları da olur)</dd>
+      <dt><kbd>A</kbd><kbd>D</kbd></dt><dd>yana yat, dön</dd>
+      <dt><kbd>Boşluk</kbd></dt><dd>vadinin sonunda paraşüt</dd>
+    </dl>
+    <p class="parmak">Ekranın herhangi bir yerine basıp sürükleyerek uçarsın. En iyisi yatay tutmak.</p>
+  </div>
+</section>
+
+<section id="dur" hidden aria-label="Duraklatıldı">
+  <div>
+    <h2>Duraklatıldı</h2>
+    <button id="devam" class="ana" type="button">Devam et</button>
+    <button id="tersB" class="ikincil" type="button">Dikey yön: normal</button>
+    <button id="kaliteB" class="ikincil" type="button">Görüntü: otomatik</button>
+    <span id="kaliteNot" hidden>Görüntü ayarı sayfa yenilenince geçerli olur.</span>
+    <button id="bastan" class="ikincil" type="button">Baştan başla</button>
+  </div>
+</section>
+
+<section id="son" hidden aria-label="Sonuç">
+  <div>
+    <h2 id="sBas">İndin</h2>
+    <div id="sSure">0:00</div>
+    <div id="sEn"></div>
+    <dl>
+      <dt>En yüksek hız</dt><dd><span id="sHiz"></span> km/sa</dd>
+      <dt>Kayaya en yakın geçiş</dt><dd><span id="sYakin"></span> m</dd>
+      <dt>Geçit</dt><dd id="sGecit"></dd>
+      <dt>Çarpma</dt><dd id="sKaza"></dd>
+    </dl>
+    <button id="tekrar" class="ana" type="button">Yeniden uç</button>
+  </div>
+</section>
+
+<div id="load"><svg viewBox="0 0 500 202" role="img" aria-label="VADİ"><use href="#logo" width="500" height="202"/></svg><div id="yukCubuk"><div id="yukCizgi"></div></div><div id="yukMetin" role="status">Şafak bekleniyor</div></div>
+<div id="hata" hidden role="alert"><h1 id="hataBaslik"></h1><p id="hataMetin"></p></div>
+<div id="uyari" hidden></div>
+
+<script src="js/math.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/world.js"></script>
+<script src="js/models.js"></script>
+<script src="js/render.js"></script>
+<script src="js/flight.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/actors.js"></script>
+<script src="js/game.js"></script>
+</html>
