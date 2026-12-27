@@ -9,6 +9,21 @@ const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [..
 const kok = document.documentElement, ust = $('header'), tuval = $('#sahne'), etiket = $('#etiket');
 const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const kartlar = $$('.card');
+// Kart dosyalarını yalnızca listeye yaklaşınca iste. Kapılar ayrı bir doku kullanır.
+const kartImg = kartlar.map(k => $('img', k));
+function yukle(im) {
+  if (im.dataset.src) im.src = im.dataset.src;
+  im.removeAttribute('data-src');
+}
+if ('IntersectionObserver' in window) {
+  const izle = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) {
+      izle.unobserve(e.target);
+      yukle(e.target);
+    }
+  }, { rootMargin: '140px 0px' });
+  kartImg.forEach(im => izle.observe(im));
+} else kartImg.forEach(yukle);
 const isler = $$('.card.one').map(k => ({ tur: k.dataset.is, kart: k, ad: $('h3', k).textContent, bag: $$('.links a.live', k) }));
 const PI = Math.PI, sin = Math.sin, cos = Math.cos;
 const kis = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -387,18 +402,14 @@ async function kur() {
         if(abs(vN-uUzeri)<.5) k=canli;
         gl_FragColor=vec4(k,1.); }` }));
   kapilar.frustumCulled = false; arena.add(kapilar);
-  let dokuZaman = 0;
-  const kartImg = kartlar.map(k => $('img', k));
-  kartImg.forEach((im, i) => {
-    if (!im || yerel) return;
-    const ciz = async () => { try {
-      await im.decode();
-      const o = KW / KH, w = im.naturalWidth, h = im.naturalHeight, sw = Math.min(w, h * o), sh = sw / o;
-      kx.drawImage(im, (w - sw) / 2, (h - sh) / 2, sw, sh, i % KS * KW, Math.floor(i / KS) * KH, KW, KH);
-      clearTimeout(dokuZaman); dokuZaman = setTimeout(() => { kapiDoku.needsUpdate = true; }, 120);
-    } catch (e) { /* gorsel gelmezse kapi koyu kalir */ } };
-    im.complete && im.naturalWidth ? ciz() : im.addEventListener('load', ciz, { once: true });
-  });
+  if (!yerel) {
+    const atlas = new Image();
+    atlas.onload = () => {
+      kx.drawImage(atlas, 0, 0, kt.width, kt.height);
+      kapiDoku.needsUpdate = true;
+    };
+    atlas.src = 'site/kapilar.webp';
+  }
 
   /* Maskot: kendi cizimi, kartondan bir figur gibi ayakta durur */
   const kaide = new Cizim({ kal: .06 }).ekle(sil(1.28, 1.36, .24, 8), MERMER, M(0, .12, 0, 0, PI / 8)).ekle(sil(1.02, 1.08, .3, 8), MERMER, M(0, .39, 0, 0, PI / 8))
@@ -596,7 +607,7 @@ async function kur() {
 
   function duzen() {
     W = ust.clientWidth; H = ust.clientHeight; tel = matchMedia('(max-width:860px),(max-aspect-ratio:1/1)').matches;
-    dpr = Math.min(devicePixelRatio || 1, 2) * oranK;
+    dpr = Math.min(devicePixelRatio || 1, tel ? 1.5 : 2) * oranK;
     R.setPixelRatio(dpr); R.setSize(W, H, false);
     ort.uEk.value.set(W * dpr, H * dpr); ort.uNokta.value = Math.max(3, (tel ? 2.9 : kis(H / 220, 3.3, 4.8)) * dpr);
     tab = H / (2 * MESAFE * TAN);
@@ -678,7 +689,7 @@ async function kur() {
   // Kapinin ustunde o kartin kucuk afisi acilir. Yazilara degmeyen ilk yer secilir: ust, sag ust, sag.
   const afisImg = document.createElement('img'), afisAd = document.createElement('b'), afisIc = document.createElement('span'); afisImg.alt = ''; afisIc.append(afisImg, afisAd); etiket.append(afisIc);
   function afis(i) {
-    afisImg.src = kartImg[i].currentSrc || kartImg[i].src; afisAd.textContent = $('h3', kartlar[i]).textContent;
+    afisImg.src = kartImg[i].dataset.src || kartImg[i].currentSrc || kartImg[i].src; afisAd.textContent = $('h3', kartlar[i]).textContent;
     const w = etiket.offsetWidth, h = etiket.offsetHeight, p = ekrana(v3.set(0, tepe[i], 0).applyMatrix4(kapiYer(i)), arena), acik = etiket.classList.contains('on');
     const bos = q => q[0] >= 8 && q[1] >= 8 && q[0] + w <= W - 8 && yaziKutu.every(k => q[0] > k.r + 16 || q[0] + w < k.l || q[1] > k.b + 12 || q[1] + h < k.t - 12);
     const x0 = kis(p.x - w / 2, 8, W - w - 8), yer_ = [[x0, p.y - h - 16], [x0, Math.max(8, p.y - h - 16)], [p.x + 26, p.y - h * .7], [p.x + 40, p.y + 10]], q = yer_.find(bos) || yer_[3];
@@ -722,7 +733,7 @@ async function kur() {
     const ham = sonT ? (ms - sonT) / 1000 : 1 / 60, dt = Math.min(ham, .05); sonT = ms; sure += dt;
     const t = sakin ? 2.2 : sure;
     // yavas cihazda cozunurlugu dusur
-    if (sure > 5 && ham < .2) { kareT += ham; if (++kareN === 50) { if (kareT / 50 > .024 && atla < 3) { atla++; oranK *= .8; duzen(); } kareT = kareN = 0; } }
+    if (sure > (tel ? 2 : 5) && ham < .2) { kareT += ham; if (++kareN === (tel ? 24 : 50)) { if (kareT / kareN > .024 && atla < (tel ? 2 : 3)) { atla++; oranK *= .8; duzen(); } kareT = kareN = 0; } }
 
     const g = sure - .3, kayik = kis(scrollY / H), q = sakin ? 1 : Math.min(1, dt * 4);
     if (g > 0 && !yerlesti) kok.classList.add('dustu');
@@ -730,7 +741,7 @@ async function kur() {
     if (g > .78 && !carpti) { carpti = true; halkaT = sure + .25; }
     // Siradaki ise gecis: liste cizgisi dolunca doner, ziyaretci dokununca durur
     if (yerlesti && !dokundu && !sakin && !uzerinde && isaretli < 0 && !odakta && kayik < .6) { sayac += dt; if (sayac > 7) sec(secili + 1); }
-    satirlar.forEach((li, i) => { li.firstChild.style.transform = `scaleX(${i !== secili ? 0 : dokundu || sakin ? 1 : kis(sayac / 7)})`; });
+    if (!tel) satirlar.forEach((li, i) => { li.firstChild.style.transform = `scaleX(${i !== secili ? 0 : dokundu || sakin ? 1 : kis(sayac / 7)})`; });
     if (secimNo !== sonNo) { sonNo = secimNo; if (yerlesti && !sakin) halkaT = dalgaT = sure; }
 
     bakis.x += (bak.x - bakis.x) * q; bakis.y += (bak.y - bakis.y) * q;
@@ -771,7 +782,7 @@ async function kur() {
       maskotImg.style.cssText = `height:${h}px;width:${h * ME / MB}px;max-width:none`; k.cssText = `visibility:visible;pointer-events:none;translate:none;right:auto;bottom:auto;left:${x - h * ME / MB / 2}px;top:${y - h}px`;
     }
   }
-  await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+  await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 350))]);
   duzen();
   new ResizeObserver(duzen).observe(ust);
   document.fonts.addEventListener?.('loadingdone', duzen);
@@ -780,6 +791,5 @@ async function kur() {
   // Isik ve golge programlari giriste takilmasin diye bir kare gorunmeden cizilir.
   kameraKur(1, 1, 1, 1, 0, 0); isler.forEach(is => is.canlan(0, 0)); R.render(sahne, kamera);
   requestAnimationFrame(ms => { kare(ms); kok.classList.add('hazir'); });
-  setTimeout(() => { if (!tel) kartImg.forEach(im => { im.loading = 'eager'; }); }, 6000); // agir GIF'ler girisin bitmesini bekler
 }
 })();
