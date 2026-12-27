@@ -10,7 +10,7 @@ Astra'nın "Gece Çiçeği" müzik testinde kullanılan parçayı (yaklaşık 3:
 
 ## Nasıl yapıldı
 - İstem: [istem.md](istem.md). Parçayı baştan sona dinle, her bölümün başlangıç ve bitişini, ne duyulduğunu, olayları ve tempoyu yaz. Tahmin etme, emin değilsen "(emin değilim)" yaz.
-- Model: Gemini 4 Neon (agy). Ses dosyası: [muzik.mp3](muzik.mp3).
+- Model: Gemini 4 Neon (agy). Ses dosyası repoda yok.
 - Çıktı: [neon-bolumler.md](neon-bolumler.md).
 - Ölçüm anahtarı (ffmpeg ve numpy ile): [../gpt63-vs-opus55/anahtar/test5-muzik-anahtar.txt](../gpt63-vs-opus55/anahtar/test5-muzik-anahtar.txt).
 
@@ -30,5 +30,5 @@ Neon bölüm sınırlarını ölçümden birkaç saniye erken buldu ve her yerde
 Yok.
 
 ## Dosyalar
-- [istem.md](istem.md), [neon-bolumler.md](neon-bolumler.md), [muzik.mp3](muzik.mp3).
-- `agy_work_neon-bolumler/`: agy'nin çalışma kopyası (aynı istem ve müzik).
+- [istem.md](istem.md), [neon-bolumler.md](neon-bolumler.md).
+- `agy_work_neon-bolumler/`: agy'nin çalışma kopyası (aynı istem).

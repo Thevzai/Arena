@@ -11,4 +11,4 @@ gecen = bulunan / 8. Ayrıca yanlış alarm sayısı ve ortalama başlangıç ha
 
 ## Doğrulama (2026-12-07)
 Doğru cevap 8/8, 0 yanlış. Bozuk cevap (yanlış tür, yanlış zaman, +0,8 sn kayma, tuzak tür) 6/8, 3 yanlış alarm: beklenen.
-Kusur paftası Gözle kontrol edildi (7 görsel kusur görünüyor; D6 betikle).
+Kusur paftası gözle kontrol edildi (7 görsel kusur görünüyor; D6 betikle).

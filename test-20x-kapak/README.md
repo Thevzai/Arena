@@ -27,7 +27,6 @@ Soldan sağa, yukarıdan aşağıya: S1, S2, S3, S4, O1, O2, O3 ve kanalın yay�
 
 ## Dosyalar
 - [ORTAK.txt](ORTAK.txt): ortak istem ve kurallar.
-- `S1`...`S4`, `O1`...`O3`: adaylar (istem, rapor, görseller, günlük).
+- `S1`...`S4`, `O1`...`O3`: adaylar (istem, rapor, görseller).
 - `yazi-v2/`: yazı denemeleri.
 - [pafta-ham.png](pafta-ham.png): aday paftası.
-- `O1/log.txt` gibi günlükler Codex oturum kayıtlarıdır (uzun).

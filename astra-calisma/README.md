@@ -9,7 +9,7 @@ Her görevin istemi `_baslat/` klasöründe ([test1.txt](_baslat/test1.txt), [te
 ## Test 1: Kanal analizi
 - Görev: Kanaldaki uzun videoları indirip izle, nerede izleyici kaçar, hangi açılış işler, tekrar eden hatalar ne, sonraki video ne olmalı.
 - Sonuç: Astra 5 uzun videoyu inceledi ve [THEVZ-Kanal-Analizi.html](test1-kanal/THEVZ-Kanal-Analizi.html) raporunu üretti (beş videonun kurgusu, saniyeli bulgular, video başına öneriler). Kare notları [sahneler.txt](test1-kanal/inceleme/sahneler.txt) ve [sahneler2.txt](test1-kanal/inceleme/sahneler2.txt) dosyalarında. Doğruluk puanı notu yok.
-- Dosyalar: [kanal.json](test1-kanal/kanal.json) (kanal bilgisi), `inceleme/` (kareler).
+- Dosyalar: [kanal.json](test1-kanal/kanal.json) (kanal bilgisi), `inceleme/` (kare notları; kareler ve sesler repoda yok).
 
 ## Test 4: 15 dakikalık gizli kusur sınavı
 - Görev: [video.mp4](test4-video/video.mp4) videosuna kodla 11 gizli şey eklendi: 5 sarı kare, beyaz parlama, kırmızı kare, fısıltı, yatay aynalama, sağ üstte 1'den 8'e artan sayaç, bip, siyah-beyaz bölüm, "Seven, Four, One" sesi, "SAAT 3" yazısı, "Banana" sesi. Taban: NASA istasyon görüntüsü (CC0).
@@ -19,7 +19,7 @@ Her görevin istemi `_baslat/` klasöründe ([test1.txt](_baslat/test1.txt), [te
 [![Videodaki gizli kareler](onizleme/test4-gizli-kareler.jpg)](test4-video/video.mp4)
 
 ## Test 5: Müzik koreografisi
-- Görev: [muzik.mp3](test5-muzik/muzik.mp3) parçasını dinleyip ses analizi kodu olmadan Three.js ile görsel karşılık yazmak.
+- Görev: Bir müzik parçasını (ses dosyası repoda yok) dinleyip ses analizi kodu olmadan Three.js ile görsel karşılık yazmak.
 - Sonuç: [index.html](test5-muzik/index.html) ("Gece Çiçeği" adlı sahne) üretildi. Ekran kaydı `Gece-Cicegi.mp4` (869 MB) repoda yok, aşağıda GIF önizleme ve indirme bağlantısı var. Puan notu yok.
 
 ![Gece Çiçeği GIF önizleme](onizleme/gece-cicegi.gif)

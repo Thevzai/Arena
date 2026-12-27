@@ -66,4 +66,4 @@ Bu sayfadaki dört görsel `onizleme/` klasöründe. Tur 3 ve Tur 6 kareleri `vi
 - `gorevler/`: istemler, gizli testler, puan betikleri.
 - `kor/`, `kor-anahtar/`: körlenmiş yarışmacı çıktıları ve eşleşme anahtarı.
 - `kosular/`: ham koşular. `video/`: Tur 1 oyun kayıtları ve Tur 3 ile Tur 6 saniye kareleri.
-- `arac/`: koşu ve puan betikleri. `arastirma/`: bir kuru deneme. `bekci.log`: koşu bekçisi kaydı.
+- `arac/`: koşu ve puan betikleri. `arastirma/`: bir kuru deneme.

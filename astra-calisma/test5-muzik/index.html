@@ -598,7 +598,7 @@ seek.oninput=()=>{music.currentTime=Number(seek.value);show();};
 music.onloadedmetadata=timeline;
 music.onplay=music.onpause=controls;
 music.onended=()=>{footer.hidden=true;start.hidden=false;start.querySelector('span').textContent='TEKRAR';show();};
-music.onerror=()=>{status.textContent='muzik.mp3 okunamadı. Dosyanın konumunu kontrol et.';};
+music.onerror=()=>{status.textContent='Müzik dosyası bu repoda yok, sahne sessiz.';};
 addEventListener('keydown',e=>{
  if(e.altKey||e.metaKey||e.ctrlKey)return;
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();}
