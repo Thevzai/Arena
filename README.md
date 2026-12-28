@@ -22,6 +22,7 @@ Süreler ve puanlar notlardan alındı. Tahmin olan yerde "tahmin" yazar. Tarihl
 
 | Test | Ne denendi | Sonuç | Tarih |
 |---|---|---|---|
+| [bos-klasor](bos-klasor/) | 17. videodaki üç dosyalık not klasörünün boş hali. | İndirilip doldurulur. [Sayfayı aç](https://thevzai.github.io/Arena/bos-klasor/) | 2026-12-28 |
 | [swarm-akvaryum](swarm-akvaryum/) | Aynı Three.js akvaryum istemi: 30 Gemini Helium ajanı, 3 Gemini Carbon ajanına karşı (Antigravity swarm). | Kazanan Helium (elle deneme). Carbon 15:08'de kotaya takıldı. [Helium](https://thevzai.github.io/Arena/swarm-akvaryum/helium/) · [Carbon](https://thevzai.github.io/Arena/swarm-akvaryum/carbon/) | 2026-12-19 |
 | [Miskin Sokak](miskin-sokak/) | Three.js ile tekir kedi oyunu. | Takım kurma, kovalamaca ve Kara Pati kapışması oynandı. [Oyunu aç](https://thevzai.github.io/Arena/miskin-sokak/) | 2026-12-13 |
 | [biyoluminesans](biyoluminesans/) | Codex ile biyolüminesans denizanaları Three.js sahnesi (tek dosya HTML, iki ekran kaydı, kaynak zip). | Sahne hatasız çiziliyor. Puan notu yok. | 2026-12-12 |
