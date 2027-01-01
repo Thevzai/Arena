@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#F4E2CF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'><circle cx='500' cy='500' r='500' fill='%236E0DB0'/><path fill='%23F4E2CF' d='M156 236H844V364H564L608 764H436V364H156ZM156 390H259A68 68 0 0 0 395 390H410A127 127 0 0 1 156 390ZM590 390H693A68 68 0 0 0 829 390H844A127 127 0 0 1 590 390Z'/><path fill='%23181313' d='M259 390H395A68 68 0 0 1 259 390ZM693 390H829A68 68 0 0 1 693 390Z'/></svg>">
+<title>Ekip kur: Claude uzmanlarını kendisi seçsin · Thevz</title>
+<meta name="description" content="Claude Code'a kendi uzman ekibini kurduran hazır metin. Hedefini yaz, kopyala, yapıştır.">
+<meta property="og:title" content="Ekip kur: Claude uzmanlarını kendisi seçsin">
+<meta property="og:description" content="Hedefini yaz, kopyala, Claude Code'a yapıştır.">
+<meta property="og:image" content="https://thevzai.github.io/Arena/ekip-kur/kart.jpg">
+<link rel="preload" as="image" href="koltuklar.webp">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=rowan@400,500,700&display=swap">
+<style>
+:root{color-scheme:only light;--paper:#F4E2CF;--ink:#181313;--vio:#6E0DB0;--card:#FBF3E8;--mute:#5a4d4a;
+--yazi:"Rowan","Iowan Old Style",Georgia,serif;
+--nokta:radial-gradient(circle,var(--ink) 1.45px,transparent 1.95px) 0 0/6px 6px;
+--serit:radial-gradient(circle,var(--ink) 2.1px,transparent 2.8px) 0 0/9px 9px}
+*,::before,::after{box-sizing:border-box;font-variant-numeric:lining-nums}
+html{background:var(--paper);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;color:var(--ink);background-color:var(--paper);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .09  0 0 0 0 .07  0 0 0 0 .07  0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");font:18px/1.55 var(--yazi)}
+a{color:var(--vio)}
+:focus-visible{outline:3px solid var(--vio);outline-offset:4px}
+::selection{background:var(--vio);color:var(--card)}
+.wrap{max-width:1560px;margin:0 auto;padding:0 clamp(20px,3.4vw,48px)}
+
+/* tus: kalin murekkep kenar, basinca coker */
+.btn{display:inline-block;text-decoration:none;text-align:center;font:700 17px/1.2 var(--yazi);color:var(--ink);background:var(--card);border:2.5px solid var(--ink);border-radius:3px;padding:10px 18px;box-shadow:0 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s,background .2s,color .2s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+.btn.vio{background:var(--vio);color:var(--card)}.btn.vio:hover{background:#7f16c8}
+.btn.dev{font-size:clamp(22px,2vw,28px);padding:17px 34px 18px;border-width:3px;box-shadow:0 7px 0 var(--ink)}
+.btn.dev:hover{transform:translateY(3px);box-shadow:0 4px 0 var(--ink)}
+.btn.dev:active{transform:translateY(7px);box-shadow:0 0 0 var(--ink)}
+
+/* ust serit hep gorunur; ilk ekran gecilince Arena dugmesi mora doner */
+.serit{position:sticky;top:0;z-index:10;background:#ECDBC9;border-bottom:4px solid var(--ink)}
+.serit .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:11px;padding-bottom:15px}
+.kicker{display:flex;align-items:center;gap:12px;font:700 15px/1 var(--yazi);letter-spacing:.14em;white-space:nowrap}
+.kicker svg{width:46px;height:46px;flex:none}
+.don{display:flex;align-items:center;gap:11px;font-size:20px;padding:10px 20px 11px 16px;white-space:nowrap}
+.don svg{width:22px;height:18px;flex:none}
+.gecti .don{background:var(--vio);color:var(--card)}.gecti .don:hover{background:#7f16c8}
+
+
+h1{font:700 clamp(76px,13vw,212px)/.84 var(--yazi);margin:0;letter-spacing:-.035em;white-space:nowrap}
+h1 em,.arena h2 em{font-style:normal;color:var(--vio)}
+.ust{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:end;padding-top:clamp(22px,3.4vh,40px);padding-bottom:clamp(34px,4.6vh,54px)}
+.lead{font-size:clamp(18px,1.6vw,24px);line-height:1.4;max-width:27em;margin:0 0 22px;text-wrap:pretty}
+
+/* koltuk sirasi: secilen koltugun isigi yanar */
+.oda{border-block:4px solid var(--ink);background:#0b0d12;overflow-x:auto;scrollbar-width:none}
+.oda::-webkit-scrollbar{display:none}
+.sira-ic{position:relative;min-width:900px;aspect-ratio:1920/620;overflow:hidden;--x:23.6%}
+.sira-ic img{display:block;width:100%;height:auto}
+@property --x{syntax:"<percentage>";inherits:true;initial-value:23.6%}
+.sira-ic{transition:--x .55s cubic-bezier(.3,.9,.3,1)}
+.sira-ic::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 11% 62% at var(--x) 62%,transparent 55%,rgba(8,9,14,.6) 100%)}
+.sira-ic button{position:absolute;z-index:1;top:43%;bottom:2%;width:10.4%;translate:-50% 0;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sira-ic button span{position:absolute;left:50%;bottom:0;translate:-50% 0;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:700 21px/38px var(--yazi);text-align:center;transition:scale .3s cubic-bezier(.2,1.6,.4,1),background .2s}
+.sira-ic button:hover span{scale:1.14}.sira-ic button:active span{scale:.94}
+.sira-ic button[aria-selected=true] span{background:var(--vio);color:var(--card);scale:1.14}
+.sira-ic button:focus-visible{outline:3px solid var(--paper);outline-offset:-4px}
+
+.ilan,.kutu{position:relative;isolation:isolate}
+.ilan::before,.kutu::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nokta);transform:translate(-14px,15px)}
+.ilan::after,.kutu::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--card);border:3px solid var(--ink);border-radius:3px}
+.ilanlar{padding-top:38px}
+.ilan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(22px,3vw,48px);padding:clamp(20px,2.4vw,36px)}
+.ilan[hidden]{display:none}
+.sira{margin:0 0 4px;color:var(--mute);font-weight:500}
+h3{font:700 clamp(27px,3vw,44px)/1.08 var(--yazi);letter-spacing:-.018em;margin:0;text-wrap:balance}
+dl{margin:22px 0 0}dt{font-weight:700;border-top:2px solid var(--ink);padding-top:8px}dd{margin:0 0 13px;text-wrap:pretty}
+dt.son{color:var(--vio);border-color:var(--vio)}dd.son{margin:0;font-weight:500}
+.bos{font-size:clamp(20px,1.8vw,25px);line-height:1.38;margin:20px 0 26px}
+figure{margin:0;align-self:center}figure img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:3px}
+figcaption{color:var(--mute);margin-top:8px}
+
+h2{margin:clamp(56px,7vw,100px) 0 clamp(24px,2.6vw,38px);font:700 clamp(42px,6.6vw,94px)/.95 var(--yazi);letter-spacing:-.03em;text-wrap:balance}
+.doldur{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:40px clamp(34px,4vw,64px);align-items:start}
+.doldur ol{margin:30px 0 0;padding:0;list-style:none;counter-reset:s}
+.doldur li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;border-top:3px solid var(--ink);padding:12px 0 16px}
+.doldur li::before{content:counter(s);font:700 34px/1 var(--yazi);color:var(--vio)}
+label{display:block;font:700 clamp(21px,1.9vw,27px)/1.25 var(--yazi);margin-bottom:12px}
+textarea{display:block;width:100%;min-height:176px;resize:vertical;font:500 20px/1.45 var(--yazi);color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:3px;padding:14px 16px}
+textarea::placeholder{color:#7d6d68;opacity:1}
+textarea:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.kutu{margin-left:14px}
+.kutu pre{margin:0;padding:22px 24px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Consolas,"Courier New",monospace}
+#istem{max-height:min(66vh,620px);overflow:auto;margin:3px}
+#istem b{color:var(--vio);font-weight:700}
+.alt{display:flex;flex-wrap:wrap;gap:16px;margin:34px 0 0 14px}
+.alt .vio{flex:1 1 240px;font-size:21px;padding:15px 24px 16px}
+
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(34px,4vw,64px)}
+.iki>div{border-top:4px solid var(--ink);padding-top:16px}
+.iki p{margin:12px 0 0;font-size:19px;line-height:1.46;text-wrap:pretty}
+.yerine s{color:var(--mute)}.yerine strong{display:block;color:var(--vio);font-size:clamp(21px,1.9vw,27px);line-height:1.3;margin-top:4px}
+.olcu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:center;margin:30px 0 14px;font-weight:700;font-size:20px}
+.olcu div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.olcu i{display:block;height:46px;border:3px solid var(--ink);border-radius:3px;font-style:normal;background:var(--card);white-space:nowrap}
+.olcu i.cok{background:var(--vio);color:var(--card)}
+.kucuk{color:var(--mute);font-size:17px}
+details{border-top:4px solid var(--ink)}details:last-of-type{border-bottom:4px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+.ac{position:relative;flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--vio);transition:scale .3s cubic-bezier(.2,1.6,.4,1)}
+.ac::before,.ac::after{content:"";position:absolute;left:12px;top:21px;width:22px;height:4px;background:var(--card);transition:rotate .25s}
+.ac::after{rotate:90deg}[open] .ac::after{rotate:0deg}summary:hover .ac{scale:1.14}
+.ic{padding:0 0 32px;max-width:80ch}.ic>p{margin:0 0 18px;font-size:19px;text-wrap:pretty}.ic pre{margin:0 0 20px}.ic .btn{margin:0 16px 12px 0}
+.arena{margin-top:clamp(64px,8vw,110px);border-top:4px solid var(--ink);background:#ECDBC9}
+.arena .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px 48px;padding-top:clamp(34px,4vw,56px);padding-bottom:clamp(44px,5vw,68px)}
+.arena p{margin:0;flex:1 1 340px;max-width:34em;font-size:clamp(18px,1.5vw,21px);text-wrap:pretty}
+@media(max-width:860px){
+.ust,.doldur,.iki,.ilan{grid-template-columns:minmax(0,1fr)}
+.ust{gap:20px}h1{font-size:min(22vw,190px)}
+.ilan figure{order:-1}.ilan{padding:18px}
+pre{font-size:15px}.kutu pre{padding:16px}
+}
+@media(max-width:520px){
+.kicker{gap:9px;font-size:12px;letter-spacing:.08em}.kicker svg{width:40px;height:40px}
+.serit .wrap{gap:10px}.don{font-size:17px;padding:11px 13px 12px 11px;gap:8px}
+.btn.dev{display:block}.alt .btn{flex:1 1 100%}.arena .btn{width:100%}
+h2{font-size:min(12vw,56px)}
+}
+@media(max-width:350px){.kicker span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="serit" aria-label="Arena"><div class="wrap"><span class="kicker"><svg viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="500" fill="#6E0DB0"/><path fill="#F4E2CF" d="M156 236H844V364H564L608 764H436V364H156ZM156 390H259A68 68 0 0 0 395 390H410A127 127 0 0 1 156 390ZM590 390H693A68 68 0 0 0 829 390H844A127 127 0 0 1 590 390Z"/><path fill="#181313" d="M259 390H395A68 68 0 0 1 259 390ZM693 390H829A68 68 0 0 1 693 390Z"/></svg><span>THEVZ / THEVZAI</span></span><a class="btn don" href="../"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M10 2L3 9l7 7M3 9h18" fill="none" stroke="currentColor" stroke-width="3.4"/></svg>Arena'ya dön</a></div></nav>
+<main>
+<header>
+<div class="wrap ust"><h1>Ekip kur<em>.</em></h1><div><p class="lead">Claude Code'a hedefini söylüyorsun, hangi uzmanların gerektiğine kendisi karar veriyor. Videodaki denizaltıyı bu yedi uzman yaptı. Birinin koltuğuna dokun, iş ilanını oku.</p><a class="btn vio dev" id="indir" href="#kur">Kendi ekibini kur</a></div></div>
+<div class="oda" id="oda"><div class="sira-ic" id="sira" role="tablist" aria-label="Denizaltındaki sekiz koltuk"><img src="koltuklar.webp" width="1920" height="660" alt="Denizaltının içinde yan yana sekiz koltuk. Yedisinin önünde uzmanın aleti duruyor, sekizincisi boş."><button type="button" role="tab" id="k1" aria-controls="p1" aria-selected="false" tabindex="-1" style="left:10.26%" aria-label="Su ve gök ustası"><span>1</span></button><button type="button" role="tab" id="k2" aria-controls="p2" aria-selected="true" tabindex="0" style="left:23.59%" aria-label="Derin deniz bilgini"><span>2</span></button><button type="button" role="tab" id="k3" aria-controls="p3" aria-selected="false" tabindex="-1" style="left:35.16%" aria-label="Gemi ustası"><span>3</span></button><button type="button" role="tab" id="k4" aria-controls="p4" aria-selected="false" tabindex="-1" style="left:46.09%" aria-label="Figür heykeltıraşı"><span>4</span></button><button type="button" role="tab" id="k5" aria-controls="p5" aria-selected="false" tabindex="-1" style="left:56.51%" aria-label="Görüntü yönetmeni"><span>5</span></button><button type="button" role="tab" id="k6" aria-controls="p6" aria-selected="false" tabindex="-1" style="left:66.93%" aria-label="Ses tasarımcısı"><span>6</span></button><button type="button" role="tab" id="k7" aria-controls="p7" aria-selected="false" tabindex="-1" style="left:77.60%" aria-label="Arayüz tasarımcısı"><span>7</span></button><button type="button" role="tab" id="k8" aria-controls="p8" aria-selected="false" tabindex="-1" style="left:88.54%" aria-label="Sekizinci koltuk, boş"><span>8</span></button></div></div>
+<div class="wrap ilanlar"><article class="ilan" role="tabpanel" id="p1" aria-labelledby="k1" hidden><div class="yaz"><p class="sira">1. koltuk</p><h3>Su ve gök ustası</h3><dl><dt>Neyi iyi bilir</dt><dd>Deniz yüzeyini, gökyüzünü ve su altındaki ışığı.</dd><dt>Gördüğü kusur</dt><dd>Su gövdeyi cetvelle kesilmiş gibi kesiyor, çevresinde köpük yok.</dd><dt>Neye dokunmaz</dt><dd>Gövdeye, kameraya, canlılara, sese.</dd><dt class="son">Bittiğini ne gösterir</dt><dd class="son">Ufukta sert kesik yok, gövdenin çevresinde dalgayla oynayan köpük görünüyor.</dd></dl></div><figure><img src="su.webp" width="1120" height="630" alt="Yüzeydeki su ve köpük" loading="lazy"><figcaption>Yüzeydeki su ve köpük</figcaption></figure></article><article class="ilan" role="tabpanel" id="p2" aria-labelledby="k2"><div class="yaz"><p class="sira">2. koltuk</p><h3>Derin deniz bilgini</h3><dl><dt>Neyi iyi bilir</dt><dd>Karanlıkta kimin yaşadığını ve nasıl ışık saçtığını.</dd><dt>Gördüğü kusur</dt><dd>Dipte arka plan simsiyah, bacalar güçlükle seçiliyor.</dd><dt>Neye dokunmaz</dt><dd>Denizaltıya, kameraya, su yüzeyine, sese.</dd><dt class="son">Bittiğini ne gösterir</dt><dd class="son">Karelerin hiçbirinde arka plan boş ya da simsiyah değil.</dd></dl></div><figure><img src="derin.webp" width="1120" height="630" alt="Deniz tabanı ve canlılar"><figcaption>Deniz tabanı ve canlılar</figcaption></figure></article><article class="ilan" role="tabpanel" id="p3" aria-labelledby="k3" hidden><div class="yaz"><p class="sira">3. koltuk</p><h3>Gemi ustası</h3><dl><dt>Neyi iyi bilir</dt><dd>Gövdeyi, iç bölmeleri ve donanımı modellemeyi.</dd><dt>Gördüğü kusur</dt><dd>Kesitin ucu delik, içerisi çizgi film dekoru gibi.</dd><dt>Neye dokunmaz</dt><dd>İnsanlara, suya, kameraya, canlılara.</dd><dt class="son">Bittiğini ne gösterir</dt><dd class="son">Gövdede delik yok, her bölme tek bakışta ayrı bir yer olarak tanınıyor.</dd></dl></div><figure><img src="gemi.webp" width="1120" height="630" alt="Geminin içi" loading="lazy"><figcaption>Geminin içi</figcaption></figure></article><article class="ilan" role="tabpanel" id="p4" aria-labelledby="k4" hidden><div class="yaz"><p class="sira">4. koltuk</p><h3>Figür heykeltıraşı</h3><dl><dt>Neyi iyi bilir</dt><dd>İnsan figürünü ve küçük hareketleri.</dd><dt>Gördüğü kusur</dt><dd>Mürettebat manken gibi: yüzü yok, kıpırdamıyor.</dd><dt>Neye dokunmaz</dt><dd>Eşyaya, duvara, ışığa, gövdeye.</dd><dt class="son">Bittiğini ne gösterir</dt><dd class="son">Altı kişi ayrı ayrı tanınıyor, iki kare arasında hareket ettikleri görülüyor.</dd></dl></div><figure><img src="figur.webp" width="1120" height="630" alt="Laboratuvardaki araştırmacı" loading="lazy"><figcaption>Laboratuvardaki araştırmacı</figcaption></figure></article><article class="ilan" role="tabpanel" id="p5" aria-labelledby="k5" hidden><div class="yaz"><p class="sira">5. koltuk</p><h3>Görüntü yönetmeni</h3><dl><dt>Neyi iyi bilir</dt><dd>Kamera yolunu, kadrajı ve tempoyu.</dd><dt>Gördüğü kusur</dt><dd>Neredeyse her kare aynı: yandan, aynı boyda.</dd><dt>Neye dokunmaz</dt><dd>Kendi dosyası dışındaki her şeye.</dd><dt class="son">Bittiğini ne gösterir</dt><dd class="son">Arka arkaya iki kare aynı görünmüyor, simsiyah kare yok.</dd></dl></div><figure><img src="kamera.webp" width="1120" height="630" alt="Gemiye tepeden bakış" loading="lazy"><figcaption>Gemiye tepeden bakış</figcaption></figure></article><article class="ilan" role="tabpanel" id="p6" aria-labelledby="k6" hidden><div class="yaz"><p class="sira">6. koltuk</p><h3>Ses tasarımcısı</h3><dl><dt>Neyi iyi bilir</dt><dd>Sesi dosya kullanmadan, kodla üretmeyi.</dd><dt>Gördüğü kusur</dt><dd>Deniz sessiz.</dd><dt>Neye dokunmaz</dt><dd>Kendi dosyası dışındaki her şeye.</dd><dt class="son">Bittiğini ne gösterir</dt><dd class="son">Yolun en az 12 noktasında ses ölçüldü, hiçbirinde sınırı aşmıyor.</dd></dl></div><figure><img src="ses.webp" width="1120" height="630" alt="Balina uzaktan sesleniyor" loading="lazy"><figcaption>Balina uzaktan sesleniyor</figcaption></figure></article><article class="ilan" role="tabpanel" id="p7" aria-labelledby="k7" hidden><div class="yaz"><p class="sira">7. koltuk</p><h3>Arayüz tasarımcısı</h3><dl><dt>Neyi iyi bilir</dt><dd>Göstergeleri, düğmeleri, klavyeyi ve dokunmayı.</dd><dt>Gördüğü kusur</dt><dd>İzleyen nerede olduğunu ve ne yapabileceğini anlamıyor.</dd><dt>Neye dokunmaz</dt><dd>Üç boyutlu sahneye.</dd><dt class="son">Bittiğini ne gösterir</dt><dd class="son">Her düğme ve tuş denendi, yazılar üç ekran boyutunda okunuyor.</dd></dl></div><figure><img src="arayuz.webp" width="1120" height="630" alt="Derinlik göstergesi" loading="lazy"><figcaption>Derinlik göstergesi</figcaption></figure></article><article class="ilan" role="tabpanel" id="p8" aria-labelledby="k8" hidden><div class="yaz"><p class="sira">8. koltuk</p><h3>Boş</h3><p class="bos">Claude yedi uzmanı kendisi seçti ama buraya kimseyi oturtamadı. Sence kimin yeri?</p><a class="btn" href="https://www.youtube.com/@Thevzai">Cevap videonun sonunda</a></div><figure><img src="bos.webp" width="1120" height="630" alt="Boş duran sekizinci koltuk" loading="lazy"><figcaption>Sekizinci koltuk</figcaption></figure></article></div>
+</header>
+<section class="wrap" id="kur"><h2>Sıra senin işinde</h2>
+<div class="doldur"><div><label for="hedef">Ne yapılsın, kim kullanacak, neye benzesin?</label>
+<textarea id="hedef" placeholder="Örnek: Mahalledeki bisikletçi için tek sayfalık site. Telefondan bakan müşteri kullanacak. Atölye gibi dursun, hazır şablona benzemesin."></textarea>
+<ol><li>Projenin klasöründe Claude Code'u aç.</li><li>Metni kopyala ve yapıştır.</li><li>Ekibi kurunca durur. Tabloya bak, beğendiysen "devam" yaz.</li></ol></div>
+<div><div class="kutu"><pre id="istem" tabindex="0" aria-label="Claude Code'a yapıştırılacak metin"><b id="satir">Hedefim: [ne yapılsın, kim kullanacak, neye benzesin]</b>
+
+Sen bu işin kaptanısın. Parçaları sen birleştirir, son kararı sen verirsin. Sırayla ilerle.
+
+1. İLK HAL. Ekip kurmadan önce kendin çalışan bir ilk hal yap. Zaten bir proje varsa onu çalıştır.
+2. KUSURLAR. Baştan sona kullan ve bak. Zayıf duran her yeri yaz: nerede, ne yanlış.
+3. PARÇALAR. Benzeyen kusurları bir araya getir. Her küme bir parça olur, her parçanın kendi dosyaları vardır; bir dosya iki parçada yer almaz. Ayrı parça çıkmıyorsa ekip kurma, bunu söyle ve işi kendin bitir.
+4. AJANLAR. Her parça için .claude/agents klasörüne bir ajan yaz. Kaç kişi ve kim olacaklarına sen karar ver. Her ilanda beş satır olsun:
+   - Adı
+   - Neyi iyi bilir
+   - Sorumluluğu: dosyaları ve şu an görülen kusurlar
+   - Neye dokunmaz
+   - Bittiğini ne gösterir: bakınca evet ya da hayır denebilen bir sonuç (&quot;güzel olsun&quot; yazma)
+   Dosyanın üst bilgisine bir de model satırı koy. Göz, tasarım ya da zor karar isteyen parçaya `model: opus`, ne yapılacağı baştan belli olan parçaya `model: sonnet`. Emin değilsen opus. Neden o modeli seçtiğini tek cümleyle yaz.
+5. DUR. EKIP.md dosyasına bir tablo yaz: parça, ajan, neden alındı, modeli ve nedeni, dosyaları, çağrılma sırası. Tabloyu bana da göster ve turunu bitir. Yeni ajanlar ancak sonraki mesajda çağrılabilir; ben &quot;devam&quot; derim.
+6. ÇALIŞTIR. Ajanları kendi adlarıyla çağır. Başkasının işi kime bağlıysa onu öne al. Aynı anda en çok üçü çalışsın. Her biri projenin ayrı bir kopyasında çalışsın, asıl projeye yalnız sen yaz.
+7. KONTROL ET. &quot;Bitti&quot; demesi yetmez. Parçayı tak, çalıştır, kendin bak. Olmadıysa üç şey yazıp geri gönder: nerede, ne yanlış, ne istiyorum. Bir ajana en çok iki kez geri gönder; yine olmazsa kendin düzelt ya da bana söyle. Küçük düzeltmeyi kimseye yollama, kendin yap.
+8. DEFTER TUT. EKIP.md içine her parça için yaz: ne getirdi, neyi geri çevirdin, işte ne değişti. Yalnız gerçekten olanı yaz.
+9. BİTİR. Hepsini son kez baştan sona kullan. Eksik kalanı ve senin kontrol edemediğin şeyi (ses, zevk, gerçek kullanıcı) açıkça yaz; orası benim koltuğum.</pre></div>
+<div class="alt"><button class="btn vio" type="button" data-kopya="istem" aria-live="polite">Metni kopyala</button><a class="btn" href="EKIP-KUR.md" download>Dosyayı indir</a></div></div></div></section>
+<section class="wrap"><h2>"Devam" demeden önce</h2>
+<div class="iki"><div><h3>Aynı dosya iki ajanda mı?</h3><p>Öyleyse ayırt. İki kişi aynı dosyaya yazarsa biri ötekinin işini silebilir.</p></div>
+<div><h3>Bittiği nasıl anlaşılacak?</h3><p class="yerine"><s>"Güzel olsun"</s><strong>"Hiçbir karede arka plan boş kalmasın"</strong></p><p>Güzel tartışılır. Boş mu dolu mu, bakınca belli.</p></div></div></section>
+<section class="wrap"><h2>Küçük işe ekip kurma</h2>
+<div class="olcu" role="img" aria-label="Aynı sayfa için tek ajan 220 bin, dört ajan 716 bin token harcadı"><span>1 ajan</span><div><i style="width:30.7%"></i>220 bin</div><span>4 ajan</span><div><i class="cok" style="width:100%"></i>716 bin</div></div>
+<p class="kucuk">Aynı sayfa için harcanan token, yani kotadan giden miktar. <a href="https://www.youtube.com/watch?v=yLweyef5S1A">Yıldız Dikme'nin denemesi</a>.</p>
+<p style="font-size:21px;max-width:34em">İş birbirinden ayrı parçalara bölünüyorsa kur. Tek sayfalıksa tek Claude yeter.</p></section>
+<section class="wrap"><h2>Videodaki metinler</h2>
+<details id="istek"><summary><h3>Denizaltını yaptıran istek</h3><span class="ac" aria-hidden="true"></span></summary><div class="ic"><p>İsteğin ekiple ilgili kısmı, yazdığım gibi.</p><pre id="istek-metin">Bundan sonra bu denizaltının kaptanı sensin, tek başına çalışma.
+
+Her bölüm için nasıl bir uzman gerektiğine sen karar ver. Kaç kişi olacağını ve kim olacaklarını ben söylemiyorum.
+
+Her uzmanı .claude/agents klasöründe kendin tanımla: adı, neyi iyi bildiği, hangi bölümden sorumlu olduğu, neye dokunmayacağı, işinin bittiğini neyin göstereceği. Yeni uzmanlar bir sonraki turda çağrılabilir; tanımları yazınca turunu bitir, ben &quot;devam&quot; derim.
+
+Sonra onları kendi adlarıyla çağır. Aynı anda en çok üçü çalışsın, iki kişi aynı dosyaya yazmasın. Birinin &quot;bitti&quot; demesi yetmez: parçayı kendin birleştir, denizaltıyı daldır, karelere bak. Olmadıysa nerede, ne yanlış, ne istediğini söyleyip geri gönder.</pre><button class="btn" type="button" data-kopya="istek-metin" aria-live="polite">İsteği kopyala</button></div></details>
+<details id="ilan"><summary><h3>Boş iş ilanı</h3><span class="ac" aria-hidden="true"></span></summary><div class="ic"><p>Uzmanı kendin yazmak istersen bunu doldur ve projendeki .claude/agents klasörüne koy. Açık olan Claude Code'u kapatıp yeniden aç. Ne yapılacağı baştan belliyse opus yerine sonnet yaz.</p><pre id="ilan-metin">---
+name: uzmanin-kisa-adi
+description: Hangi işte çağrılacağını tek cümleyle yaz.
+model: opus
+---
+
+Neyi iyi bilir: [bu uzman hangi konunun ustası]
+
+Sorumluluğu: [hangi dosyalar] ve şu an görülen kusurlar:
+- [nerede, ne yanlış]
+
+Neye dokunmaz: [başkasının dosyaları ve işleri]
+
+Bittiğini ne gösterir: [bakınca evet ya da hayır denebilen bir sonuç]</pre><button class="btn" type="button" data-kopya="ilan-metin" aria-live="polite">İlanı kopyala</button><a class="btn" href="bos-ilan.md" download>Dosyayı indir</a></div></details></section>
+<section class="arena"><div class="wrap"><p>İstediğin gibi kullan, değiştir, paylaş. Arena'da kanalın diğer testleri ve tarayıcıda oynanan oyunları var.</p><a class="btn vio dev" href="../">Arena'ya gir</a></div></section>
+</main>
+<script>
+(function(){
+var sira=document.getElementById('sira'),oda=document.getElementById('oda'),t=[].slice.call(sira.querySelectorAll('button'));
+function sec(i,odak){t.forEach(function(b,n){var v=n===i;b.setAttribute('aria-selected',v);b.tabIndex=v?0:-1;document.getElementById('p'+(n+1)).hidden=!v});
+sira.style.setProperty('--x',t[i].style.left);oda.scrollTo({left:t[i].offsetLeft-oda.clientWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(odak)t[i].focus({preventScroll:true})}
+t.forEach(function(b,i){b.addEventListener('click',function(){sec(i)});b.addEventListener('keydown',function(e){var y={ArrowRight:(i+1)%8,ArrowLeft:(i+7)%8,Home:0,End:7}[e.key];if(y!==undefined){e.preventDefault();sec(y,true)}})});
+var h=document.getElementById('hedef'),s=document.getElementById('satir'),bos=s.textContent;
+h.addEventListener('input',function(){var v=h.value.trim();s.textContent=v?'Hedefim: '+v:bos});
+document.querySelectorAll('[data-kopya]').forEach(function(k){var ad=k.textContent,z,c=document.getElementById(k.dataset.kopya);
+k.addEventListener('click',function(){
+var isaretle=function(){var r=document.createRange();r.selectNodeContents(c);var g=getSelection();g.removeAllRanges();g.addRange(r);de('Metin seçildi, kopyala')};
+var de=function(m){k.textContent=m;clearTimeout(z);z=setTimeout(function(){k.textContent=ad},2600)};
+if(navigator.clipboard)navigator.clipboard.writeText(c.textContent).then(function(){de(c.id==='istem'&&!h.value.trim()?'Kopyalandı, ilk satırı doldur':'Kopyalandı')},isaretle);else isaretle()})});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){document.body.classList.toggle('gecti',!e[0].isIntersecting)},{rootMargin:'-80px 0px 0px'}).observe(document.getElementById('indir'));
+})();
+</script>
+</body>
+</html>
